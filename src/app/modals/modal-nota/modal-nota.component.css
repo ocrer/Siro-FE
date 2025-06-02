@@ -1,0 +1,12 @@
+.modal-header {
+    background-color: var(--main);
+    color: white;
+}
+
+p {
+    text-align: center;
+}
+
+.modal-footer {
+    justify-content: center;
+}

@@ -1,0 +1,183 @@
+<div class="user-form-component">
+    <div class="close-button" (click)="onClose()">
+      <span>&times;</span>
+    </div>
+    <h2 mat-dialog-title class="dialog-title">Información del usuario</h2>
+    <div *ngIf="isLoading" class="d-flex justify-content-center align-items-center vh-100">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="card col-12">
+        <div class="card-body" *ngIf="!isLoading">
+          <form [formGroup]="userForm" (ngSubmit)="onClickGuardar()">
+            <div class="row px-5">
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">Primer Nombre</label>
+                <input type="text" class="form-control form-control-lg form-control-solid" formControlName="primer_nombre">
+                <div
+                      *ngIf="
+                        userForm.get('primer_nombre')?.hasError('required') &&
+                        userForm.get('primer_nombre')?.touched
+                      "
+                      class="fv-plugins-message-container invalid-feedback">
+                      Primer Nombre es un campo necesario
+                    </div>
+              </div>
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">Segundo Nombre</label>
+                <input type="text" class="form-control form-control-lg form-control-solid" formControlName="segundo_nombre">
+              </div>
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">Otros nombres</label>
+                <input type="text" class="form-control form-control-lg form-control-solid" formControlName="otros_nombres">
+              </div>
+  
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">Primer Apellido</label>
+                <input type="text" class="form-control form-control-lg form-control-solid" formControlName="primer_apellido">
+                <div
+                      *ngIf="
+                        userForm.get('primer_apellido')?.hasError('required') &&
+                        userForm.get('primer_apellido')?.touched
+                      "
+                      class="fv-plugins-message-container invalid-feedback">
+                      Primer Apellido es un campo necesario
+                    </div>
+              </div>
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">Segundo Apellido</label>
+                <input type="text" class="form-control form-control-lg form-control-solid" formControlName="segundo_apellido">
+              </div>
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">Apellido Casada</label>
+                <input type="text" class="form-control form-control-lg form-control-solid" formControlName="apellido_casada">
+              </div>
+  
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">NIT</label>
+                <input type="text" class="form-control form-control-lg form-control-solid" formControlName="nit" (input)="validateNITInput($event)">
+                <div
+                      *ngIf="
+                        userForm.get('nit')?.hasError('required') &&
+                        userForm.get('nit')?.touched
+                      "
+                      class="fv-plugins-message-container invalid-feedback">
+                      El NIT es un campo necesario
+                    </div>
+              </div>
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">Correo electrónico</label>
+                <input type="text" class="form-control form-control-lg form-control-solid" formControlName="email">
+                <div
+                      *ngIf="
+                        userForm.get('email')?.hasError('required') &&
+                        userForm.get('email')?.touched
+                      "
+                      class="fv-plugins-message-container invalid-feedback">
+                      Correo electrónico es un campo necesario
+                    </div>
+              </div>
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">DPI o CUI</label>
+                <input type="text" class="form-control form-control-lg form-control-solid" formControlName="dpi">
+                <div
+                      *ngIf="
+                        userForm.get('dpi')?.hasError('required') &&
+                        userForm.get('dpi')?.touched
+                      "
+                      class="fv-plugins-message-container invalid-feedback">
+                      DPI es un campo necesario
+                    </div>
+              </div>
+              
+              <div class="col-md-4 fv-row pe-md-10">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">Departamento/Area/Dirección</label>
+                <select class="form-select form-select-solid" formControlName="direccion" (change)="onDireccionChange($event)">
+                  <option value="">Seleccionar</option>
+                  <option *ngFor="let direccion of direcciones" [value]="direccion.direccion_id">{{ direccion.descripcion }}</option>
+                </select>
+                <div
+                      *ngIf="
+                        userForm.get('direccion')?.hasError('required') &&
+                        userForm.get('direccion')?.touched
+                      "
+                      class="fv-plugins-message-container invalid-feedback">
+                      Seleccione un direccion
+                    </div>
+              </div>
+              <!-- <div class="col-md-4 fv-row pe-md-10" *ngIf="data.type === 'IN'">
+                <label class="d-flex align-items-center fs-6 fw-bold form-label mb-2">Renglón Presupuestario</label>
+                <select class="form-select form-select-solid" formControlName="renglon">
+                  <option value="">Seleccionar</option>
+                  <option *ngFor="let renglon of renglones" [value]="renglon.id">{{ renglon.nombre }}</option>
+                </select>
+                <div
+                      *ngIf="
+                        userForm.get('renglon')?.hasError('required') &&
+                        userForm.get('renglon')?.touched
+                      "
+                      class="fv-plugins-message-container invalid-feedback">
+                      Renglón es un campo necesario
+                    </div>
+              </div> -->
+  
+            </div>
+            <div class="row px-5 mt-5">
+              <div class="col-6">
+                <h4 class="col-12 title-select">Permisos</h4>
+              </div>
+              <div class="col-6">
+                <h4 class="col-12 title-select">Bandejas</h4>
+              </div>
+  
+              <div class="container">
+                <app-drop-list
+                [source]="source" 
+                [destination]="destination"
+                (destinationChange)="onDestinationChange($event)"
+                formControlName="customListboxControl"
+                >
+                </app-drop-list>
+                <div
+                      *ngIf="
+                        userForm.get('customListboxControl')?.hasError('required') &&
+                        userForm.get('customListboxControl')?.touched
+                      "
+                      class="fv-plugins-message-container invalid-feedback">
+                      Please make a selection.
+                    </div>
+                <!-- <div *ngIf="userForm.controls['customListboxControl'].errors?.required">
+                  Please make a selection.
+                </div> -->
+              </div>
+  
+              <div class="col-xxl-2 offset-xxl-8 col-xl-2 offset-xl-8 col-lg-2 offset-lg-8 col-md-12 col-sm-12 col-xs-12">
+                <button type="button" class="btn button-custom-reset" (click)="onClose();">
+                  Cerrar
+                </button>
+              </div>
+              <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-12 col-sm-12 col-xs-12">
+                <button type="button" class="btn button-custom-info" (click)="onClickGuardar()" [disabled]="!userForm.valid">
+                  Guardar
+                </button>
+              </div>
+  
+            </div>
+  
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-12">
+        <div *ngIf="showMessage" class="alert alert-success">
+          {{ successMessage }}
+        </div>
+        <div *ngIf="errorMessage" class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+      </div>
+    </div>
+  </div>

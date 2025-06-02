@@ -1,0 +1,172 @@
+<div *ngIf="isLoading" class="loading text-center">
+  <p>Loading...</p>
+</div>
+
+<div *ngIf="!isLoading && accountTypeData" class="form-container">
+  <form [formGroup]="externalUserForm" class="external-user-form">
+    <div class="form-grid">
+
+      <!-- Personal Information Section (Common for PI and PJ Representative) -->
+      <div class="form-section section-wide" *ngIf="accountTypeData.tipo_cuenta === 'PI'">
+        <h2 class="form-title">Información personal</h2>
+        <div class="form-group">
+          <label for="primer_nombre">Primer nombre:</label>
+          <input type="text" id="primer_nombre" formControlName="primer_nombre" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="segundo_nombre">Segundo nombre:</label>
+          <input type="text" id="segundo_nombre" formControlName="segundo_nombre" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="otros_nombres">Otros nombres:</label>
+          <input type="text" id="otros_nombres" formControlName="otros_nombres" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="primer_apellido">Primer apellido:</label>
+          <input type="text" id="primer_apellido" formControlName="primer_apellido" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="segundo_apellido">Segundo apellido:</label>
+          <input type="text" id="segundo_apellido" formControlName="segundo_apellido" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="apellido_casada">Apellido de casada:</label>
+          <input type="text" id="apellido_casada" formControlName="apellido_casada" class="form-control">
+        </div>
+        <div class="button-group">
+          <button *ngIf="!editMode['personalInfo']" type="button" class="btn btn-primary" (click)="editSection('personalInfo')">Editar</button>
+          <button *ngIf="editMode['personalInfo']" type="button" class="btn btn-success" (click)="saveSection('personalInfo')">Guardar</button>
+          <button *ngIf="editMode['personalInfo']" type="button" class="btn btn-secondary" (click)="cancelEdit('personalInfo')">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- PJ (Persona Jurídica) Section -->
+      <div *ngIf="accountTypeData.tipo_cuenta === 'PJ'" class="form-section section-wide">
+        <h2 class="form-title">Información de la Sociedad</h2>
+        <div class="form-group">
+          <label for="nombre_sociedad">Nombre de la sociedad:</label>
+          <input type="text" id="nombre_sociedad" formControlName="nombre_sociedad" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="nombre_comercial">Nombre comercial:</label>
+          <input type="text" id="nombre_comercial" formControlName="nombre_comercial" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="nit_sociedad">NIT de la sociedad:</label>
+          <input type="text" id="nit_sociedad" formControlName="nit_sociedad" class="form-control" (input)="validateNITInput($event)">
+        </div>
+
+        <!-- PJ Representative Information -->
+        <h3>Información del Representante Legal</h3>
+        <div class="form-group">
+          <label for="primer_nombre_representante">Primer nombre del representante:</label>
+          <input type="text" id="primer_nombre_representante" formControlName="primer_nombre_representante" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="primer_apellido_representante">Primer apellido del representante:</label>
+          <input type="text" id="primer_apellido_representante" formControlName="primer_apellido_representante" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="nacionalidad_representante">Nacionalidad del representante:</label>
+          <input type="text" id="nacionalidad_representante" formControlName="nacionalidad_representante" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="pais_residencia_representante">País de residencia del representante:</label>
+          <input type="text" id="pais_residencia_representante" formControlName="pais_residencia_representante" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="numero_telefono_representante">Número de teléfono del representante:</label>
+          <input type="text" id="numero_telefono_representante" formControlName="numero_telefono_representante" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="correo_electronico_representante">Correo electrónico del representante:</label>
+          <input type="email" id="correo_electronico_representante" formControlName="correo_electronico_representante" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="dpi_representante">DPI del representante:</label>
+          <input type="text" id="dpi_representante" formControlName="dpi_representante" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="nit_representante">NIT del representante:</label>
+          <input type="text" id="nit_representante" formControlName="nit_representante" class="form-control" (input)="validateNITInput($event)">
+        </div>
+        <div class="button-group">
+          <button *ngIf="!editMode['pjInfo']" type="button" class="btn btn-primary" (click)="editSection('pjInfo')">Editar</button>
+          <button *ngIf="editMode['pjInfo']" type="button" class="btn btn-success" (click)="saveSection('pjInfo')">Guardar</button>
+          <button *ngIf="editMode['pjInfo']" type="button" class="btn btn-secondary" (click)="cancelEdit('pjInfo')">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Contact Information Section -->
+      <div class="form-section section-narrow">
+        <h2 class="form-title">Información de contacto</h2>
+        <div class="form-group">
+          <label for="numero_telefono">Número de teléfono:</label>
+          <input type="number" id="numero_telefono" formControlName="numero_telefono" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico:</label>
+          <input type="email" id="email" formControlName="email" class="form-control">
+        </div>
+        <div class="button-group">
+          <button *ngIf="!editMode['contactInfo']" type="button" class="btn btn-primary" (click)="editSection('contactInfo')">Editar</button>
+          <button *ngIf="editMode['contactInfo']" type="button" class="btn btn-success" (click)="saveSection('contactInfo')">Guardar</button>
+          <button *ngIf="editMode['contactInfo']" type="button" class="btn btn-secondary" (click)="cancelEdit('contactInfo')">Cancelar</button>
+        </div>
+
+        <!-- Password Reset -->
+        <div class="form-group" style="margin-top: 50px;">
+          <h2 class="form-title">Contraseña:</h2>
+          <div class="form-section section-wide">
+            <button type="button" class="btn btn-danger" (click)="confirmResetPassword()">Restablecer contraseña</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Birth Information Section -->
+      <div class="form-section section-narrow" *ngIf="accountTypeData.tipo_cuenta === 'PI'">
+        <h2 class="form-title">Información de nacimiento</h2>
+        <div class="form-group">
+          <label for="nacionalidad">Nacionalidad:</label>
+          <select class="form-control" id="nacionalidad" formControlName="nacionalidad">
+            <option *ngFor="let country of countryList" [value]="country.name">{{ country.name }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pais_residencia">País de residencia:</label>
+          <select class="form-control" id="pais_residencia" formControlName="pais_residencia">
+            <option *ngFor="let country of countryList" [value]="country.name">{{ country.name }}</option>
+          </select>
+        </div>
+        <div class="button-group">
+          <button *ngIf="!editMode['birthInfo']" type="button" class="btn btn-primary" (click)="editSection('birthInfo')">Editar</button>
+          <button *ngIf="editMode['birthInfo']" type="button" class="btn btn-success" (click)="saveSection('birthInfo')">Guardar</button>
+          <button *ngIf="editMode['birthInfo']" type="button" class="btn btn-secondary" (click)="cancelEdit('birthInfo')">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Document Information Section -->
+      <div class="form-section section-wide" *ngIf="accountTypeData.tipo_cuenta === 'PI'">
+        <h2 class="form-title">Información de documentos</h2>
+        <div class="form-group">
+          <label for="dpi">DPI:</label>
+          <input type="number" id="dpi" formControlName="dpi" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="nit">NIT:</label>
+          <input type="text" id="nit" formControlName="nit" class="form-control" (input)="validateNITInput($event)">
+        </div>
+        <div class="form-group">
+          <label for="pasaporte">Pasaporte:</label>
+          <input type="text" id="pasaporte" formControlName="pasaporte" class="form-control">
+        </div>
+        <div class="button-group">
+          <button *ngIf="!editMode['documentInfo']" type="button" class="btn btn-primary" (click)="editSection('documentInfo')">Editar</button>
+          <button *ngIf="editMode['documentInfo']" type="button" class="btn btn-success" (click)="saveSection('documentInfo')">Guardar</button>
+          <button *ngIf="editMode['documentInfo']" type="button" class="btn btn-secondary" (click)="cancelEdit('documentInfo')">Cancelar</button>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

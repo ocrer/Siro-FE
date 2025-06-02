@@ -1,0 +1,69 @@
+<!--<div class="container-lg mt-4">
+    <h1>Convenios Registrados</h1>
+</div>
+<div class="container-lg listado mt-4 mb-3" (scroll)="scrollPagina($event)">
+    <div ngbAccordion>
+        <div ngbAccordionItem class="mb-2" *ngFor="let convenio of convenios">
+            <div ngbAccordionHeader>
+                <button ngbAccordionButton class="convenio-header" [ngClass]="{ 'grayscale': !convenio.esActivo}">
+                    <div class="d-flex flex-row w-100 justify-content-between me-2">
+                        <h4 class="mb-0">Convenio {{convenio.no_convenio}}</h4>
+                        <h5 *ngIf="convenio.esActivo"><i class="fa-solid fa-circle-check"></i>Vigente</h5>
+                        <h5 *ngIf="!convenio.esActivo"><i class="fa-solid fa-circle-xmark"></i>Vencido</h5>
+                    </div>
+                </button>
+            </div>
+            <div ngbAccordionCollapse>
+                <div ngbAccordionBody>
+                    <ng-template>
+                        <div class="convenio-body">
+                            <div class="row mb-3">
+                                <div class="col-lg-6">
+                                    <div class="label">Fecha de suscripción</div>
+                                    <div class="form-control">
+                                        {{fechaService.getFechaNum(convenio.fecha_suscripcion!)}}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="label">Plazo</div>
+                                    <div class="form-control">{{convenio.plazo}}</div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="label">Fecha de vencimiento</div>
+                                    <div class="form-control">
+                                        {{fechaService.getFechaNum(convenio.fecha_vencimiento!)}}
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="label">Partes</div>
+                                    <div class="form-control">{{convenio.partes}}</div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="label">Comentario</div>
+                                    <div class="form-control" *ngIf="convenio.comentarios">{{convenio.comentarios}}</div>
+                                    <div class="form-control" *ngIf="!convenio.comentarios">(Sin comentarios)</div>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <div class="label">Objeto</div>
+                                    <div class="form-control">{{convenio.objeto}}</div>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100" (click)="abrirLinkConvenio(convenio.id_convenio)">
+                                        <i class="fa-solid fa-file-lines"></i>Abrir Convenio
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="convenio-header msj-carga" *ngIf="!cargandoPagina && !esUltimaPagina()">
+        <h4 class="text-center">Desliza para cargar más convenios</h4>
+    </div>
+    <div class="convenio-header msj-carga" *ngIf="cargandoPagina">
+        <h4 class="text-center">Cargando convenios, un momento por favor...</h4>
+        <div class="w-100 mt-3" id="spinner-pagina"></div>
+    </div>
+</div>-->

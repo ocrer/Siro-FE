@@ -1,0 +1,26 @@
+<div cdkDropListGroup>
+    <div class="example-container">
+      <h2>Campos disponibles</h2>
+      <div class="controls">
+        <button type="button" (click)="moveSelectedToDestination()">→</button>
+      </div>
+      <div cdkDropList [cdkDropListData]="source" class="example-list" cdkDropListSortingDisabled (cdkDropListDropped)="drop($event)">
+        <div *ngFor="let item of source" cdkDrag class="example-box" (click)="selectSourceItem(item)" [class.selected]="item === selectedSourceItem">
+          {{ item._name }}
+        </div>
+      </div>
+    </div>
+    <div class="example-container">
+      <h2>Campos Asignados</h2>
+      <div class="controls">
+        <button type="button" (click)="moveSelectedToSource()">←</button>
+        <button type="button" (click)="moveUp()">↑</button>
+        <button type="button" (click)="moveDown()">↓</button>
+      </div>
+      <div cdkDropList [cdkDropListData]="destination" class="example-list" (cdkDropListDropped)="drop($event)">
+        <div *ngFor="let item of destination" cdkDrag class="example-box" (click)="selectDestinationItem(item)" [class.selected]="item === selectedDestinationItem">
+          {{ item._name }}
+        </div>
+      </div>
+    </div>
+</div>

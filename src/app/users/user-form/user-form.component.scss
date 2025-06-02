@@ -1,0 +1,56 @@
+.user-form-component {
+    position: relative;
+    padding: 20px; /* Adjust based on your needs */
+  }
+  
+  .user-form-component .card {
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: calc(100vh - 100px); /* Adjust according to your header/footer height */
+  }
+  
+  .user-form-component .card-body {
+    padding: 15px;
+  }
+  
+  .user-form-component .row {
+    margin: 0 -15px;
+  }
+  
+  .user-form-component .row > div {
+    padding: 0 15px;
+  }
+  
+  .close-button {
+    position: absolute;
+    top: 10px; /* Adjust based on your needs */
+    right: 10px; /* Adjust based on your needs */
+    font-size: 30px; /* Adjust based on your needs */
+    font-weight: bold;
+    cursor: pointer;
+    color: #ffffff; /* Adjust based on your needs */
+  }
+  
+  .close-button:hover {
+    color: rgb(100, 100, 100); /* Adjust based on your needs */
+  }
+  
+  .dialog-title {
+    background-color: #052c65; /* Change to your desired color */
+    color: white;
+    padding: 10px;
+    border-radius: 5px 5px 0 0; /* Rounded top corners */
+    margin: -20px -20px 20px -20px; /* Adjust based on your needs */
+    
+  }
+
+  .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.3em;
+  }
+  
+  .vh-100 {
+    height: 100vh;
+  }
+  

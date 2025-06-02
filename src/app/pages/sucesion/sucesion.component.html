@@ -1,0 +1,879 @@
+<div *ngIf="loading" class="loading-screen">
+    <div class="mensaje fs-3">
+        <div>Enviando solicitud, espere un momento. No recargue la página o se salga hasta recibir la confirmación...</div>
+        <div class="spinner-border text-primary mt-3" role="status"></div>
+    </div>
+</div>
+<div class="container-lg bg-white py-2 px-5">
+    <div class="contenedor-form w-100 mt-3 mb-3">
+        <h2 class="text-primary mb-4 colort bordert">
+            <i class="fa-solid fa-book ms-2 me-3"></i><span class="border-bottom border-primary py-2 bordert">4. Solicitud de Sucesión por Causa de Muerte</span>
+        </h2>
+
+        <mat-stepper #stepper [linear]="true">
+            <mat-step label="Datos del Solicitante" [stepControl]="form">
+                <form [formGroup]="form">
+                    <div class="row">
+                        <div class="col">
+                            <div class="mb-2">Tipo de persona, según aplique:</div>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" value="1" class="btn-check" formControlName="persona" id="btnradio1"
+                                       [checked]="form.get('persona')?.value === 1" [disabled]="true">
+                                <label class="btn btn-outline-primary w-50" for="btnradio1">Persona Individual</label>
+                            
+                                <input type="radio" value="3" class="btn-check" formControlName="persona" id="btnradio2"
+                                       [checked]="form.get('persona')?.value === 3" [disabled]="true">
+                                <label class="btn btn-outline-primary w-50" for="btnradio2">Persona Jurídica</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <form [formGroup]="personalUser">
+                    <div class="row mt-3">
+                        <h4 class="mb-4 text-primary">
+                            <span class="border-bottom border-primary py-2" *ngIf="personalUser.value.solicitant_type == 1">Datos del solicitante</span>
+                            <span class="border-bottom border-primary py-2" *ngIf="personalUser.value.solicitant_type == 3">Razón o denominación social</span>
+                        </h4>
+
+                        <div class="row" *ngIf="form.value.persona == 3">
+                            <div class="col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="company_name" placeholder="Sociedad"
+                                        [class.is-invalid]="uf['company_name'].errors?.['required'] && uf['company_name'].touched">
+                                    <label for="company_name" class="d-block text-truncate w-100">Nombre de la
+                                        Sociedad</label>
+                                    <div class="invalid-feedback">Ingrese el nombre de la sociedad.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" *ngIf="form.value.persona == 3">
+                            <div class="col-md-12 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="trade_name"
+                                        placeholder="Nombre Comercial" formControlName="trade_name"
+                                        [class.is-invalid]="uf['trade_name'].errors?.['required'] && uf['trade_name'].touched">
+                                    <label for="trade_name" class="d-block text-truncate w-100">Nombre
+                                        Comercial</label>
+                                    <div class="invalid-feedback">Ingrese el nombre comercial.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" *ngIf="form.value.persona == 3">
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="company_nit" placeholder="NIT"
+                                        formControlName="company_nit"
+                                        [class.is-invalid]="uf['company_nit'].errors?.['required'] && uf['company_nit'].touched" (input)="validateNITInput($event)">
+                                    <label for="company_nit" class="d-block text-truncate w-100">NIT de la
+                                        Sociedad</label>
+                                    <div class="invalid-feedback">Ingrese el NIT de la sociedad.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 class="mb-4 text-primary">
+                            <span class="border-bottom border-primary py-2" *ngIf="personalUser.value.solicitant_type == 3">Datos del representante legal</span>
+                        </h4>
+
+                        <div class="row">
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="first_name" placeholder="Nombres"
+                                        formControlName="first_name"
+                                        [class.is-invalid]="uf['first_name'].errors?.['required'] && uf['first_name'].touched">
+                                    <label for="first_name" class="d-block text-truncate w-100">Nombres</label>
+                                    <div class="invalid-feedback">Ingrese su nombre completo.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="last_name" placeholder="Apellidos"
+                                        formControlName="last_name"
+                                        [class.is-invalid]="uf['last_name'].errors?.['required'] && uf['last_name'].touched">
+                                    <label for="last_name" class="d-block text-truncate w-100">Apellidos</label>
+                                    <div class="invalid-feedback">Ingrese sus apellidos.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-2">Tipo de documento de Identificación</div>
+                                <div class="btn-group w-100" role="group">
+                                  <input type="radio" value="1" class="btn-check" formControlName="id_type" id="type_dpi"
+                                        [checked]="personalUser.get('id_type')?.value === 1" 
+                                        [disabled]="true"
+                                        (change)="onDpiSelected()"
+                                        >
+                                  <label class="btn btn-outline-primary w-50" for="type_dpi">DPI</label>
+                              
+                                  <input type="radio" value="2" class="btn-check" formControlName="id_type" id="passport"
+                                         [checked]="personalUser.get('id_type')?.value === 2" [disabled]="true"
+                                         [disabled]="true"
+                                         (change)="onPassportSelected()"
+                                         >
+                                  <label class="btn btn-outline-primary w-50" for="passport">Pasaporte</label>
+                                </div>
+                              </div>
+                        </div>
+
+                        <div class="row mt-3" *ngIf="personalUser.get('id_type')?.value == 1">
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="number" class="form-control" id="dpi_number" placeholder="dpi_number"
+                                        formControlName="dpi_number"
+                                        [class.is-invalid]="uf['dpi_number'].errors?.['required'] && uf['dpi_number'].touched">
+                                    <label for="dpi_number" class="d-block text-truncate w-100">
+                                        Documento Personal de Identificación (DPI)
+                                    </label>
+                                    <div class="invalid-feedback">Ingrese el número de DPI</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3" *ngIf="personalUser.get('id_type')?.value == 2">
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="number" class="form-control" id="passport_number"
+                                        placeholder="Pasaporte" formControlName="passport_number"
+                                        [class.is-invalid]="uf['passport_number'].errors?.['required'] && uf['passport_number'].touched">
+                                    <label for="passport_number" class="d-block text-truncate w-100">
+                                        Número de Pasaporte
+                                    </label>
+                                    <div class="invalid-feedback">Ingrese el número de pasaporte</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <select
+                                    class="form-control"
+                                    id="nationality"
+                                    formControlName="nationality"
+                                    [disabled]="personalUser.get('id_type')?.value === 1 || currentlyEditing === 0"
+                                    (change)="onNationalityChange($event)"
+                                    [value]="personalUser.get('nationality')?.value"
+                                    [class.is-invalid]="uf['nationality'].errors?.['required'] && uf['nationality'].touched">
+                                    <option value="">-- Seleccione --</option>
+                                    <option *ngFor="let country of countries" [value]="country.code">
+                                      {{ country.name }}
+                                    </option>
+                                  </select>                              
+                                  <label for="nationality" class="d-block text-truncate w-100">Nacionalidad</label>
+                                  <div class="invalid-feedback">Seleccione la nacionalidad.</div>
+                                </div>
+                            </div>
+                                                                              
+    
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                  <select
+                                    class="form-control"
+                                    id="country_birth"
+                                    (change)="onCountryChange($event)"
+                                    [value]="personalUser.get('country_birth')?.value"
+                                    [class.is-invalid]="uf['country_birth'].errors?.['required'] && uf['country_birth'].touched"
+                                  >
+                                    <option value="">-- Seleccione --</option>
+                                    <option *ngFor="let country of countries" [value]="country.code">
+                                      {{ country.name }}
+                                    </option>
+                                  </select>
+                                  <label for="country_birth" class="d-block text-truncate w-100">País de Nacimiento</label>
+                                  <div class="invalid-feedback">Ingrese su país de nacimiento</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="nit_number" placeholder="NIT"
+                                        formControlName="nit_number"
+                                        [class.is-invalid]="uf['nit_number'].errors?.['required'] && uf['nit_number'].touched" (input)="validateNITInput($event)">
+                                    <label for="nit_number" class="d-block text-truncate w-100">Número de
+                                        Identificación Tributaria (NIT)</label>
+                                    <div class="invalid-feedback">Ingrese el número de NIT</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="date" class="form-control" id="day_of_birth" placeholder="dd/mm/YYYY" 
+                                        formControlName="day_of_birth"
+                                        [max]="maxDate"
+                                        [class.is-invalid]="uf['day_of_birth'].errors?.['required'] && uf['day_of_birth'].touched">
+                                    <label for="day_of_birth" class="d-block text-truncate w-100">Fecha de Nacimiento</label>
+                                    <div class="invalid-feedback">Seleccione su fecha de nacimiento</div>
+                                </div>                                
+                            </div>
+                        </div>
+
+                        <div class="row" *ngIf="personalUser.get('id_type')?.value == 1">
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <select name="department_of_birth_id" class="form-control" id="department_of_birth_id"
+                                        formControlName="department_of_birth_id"
+                                        [class.is-invalid]="uf['department_of_birth_id'].errors?.['required'] && uf['department_of_birth_id'].touched"
+                                        (change)="getMunicipality($event, 'birthday_')">
+                                        <option value="">-- Seleccione --</option>{{ departments }}
+                                        <option *ngFor="let item of departments" value="{{ item.id }}">{{
+                                            item.departamento_name }}</option>
+                                    </select>
+                                    <label for="department_of_birth_id" class="d-block text-truncate w-100">Departamento de
+                                        nacimiento</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <select name="municipality_of_birth_id" class="form-control" id="municipality_of_birth_id"
+                                        formControlName="municipality_of_birth_id"
+                                        [class.is-invalid]="uf['municipality_of_birth_id'].errors?.['required'] && uf['municipality_of_birth_id'].touched">
+                                        <option value="">-- Seleccione --</option>
+
+                                        <option *ngFor="let muni of lstMunicipalities" value="{{ muni.id }}">{{ muni.nombre_municipio }}</option>
+
+                                    </select>
+                                    <label for="municipality_of_birth_id" class="d-block text-truncate w-100">Municipio
+                                        de nacimiento</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="number" class="form-control" id="telefono" placeholder="Teléfono"
+                                        formControlName="telephone"
+                                        [class.is-invalid]="uf['telephone'].errors?.['required'] && uf['telephone'].touched">
+                                    <label for="telefono" class="d-block text-truncate w-100">Teléfono</label>
+                                    <div class="invalid-feedback">Ingrese el número de teléfono</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-floating mb-3 w-100">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="gender" id="female" value="1"
+                                            formControlName="gender">
+                                        <label class="form-check-label" for="female">Femenino</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="gender" id="male" value="2"
+                                            formControlName="gender">
+                                        <label class="form-check-label" for="male">Masculino</label>
+                                    </div>
+                                    <div class="invalid-feedback">Seleccione el género del solicitante</div>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="email" placeholder="usuario@correo.me"
+                                        formControlName="email"
+                                        [class.is-invalid]="uf['email'].errors?.['required'] && uf['email'].touched">
+                                    <label for="email" class="d-block text-truncate w-100">Correo
+                                        Electrónico</label>
+                                    <div class="invalid-feedback">Ingrese el correo electrónico del solicitante.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-3">
+                        <h4 class="mb-4 text-primary">
+                            <span class="border-bottom border-primary py-2" *ngIf="extUserPI">Dirección del domicilio del solicitante</span>
+                            <span class="border-bottom border-primary py-2" *ngIf="extUserPJ">Dirección del domicilio del representante legal</span>
+                        </h4>
+
+                        <div class="row">
+                            <div class="col-md-12 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="address_avenue"
+                                        placeholder="Avenida / Calle" formControlName="address_avenue"
+                                        [class.is-invalid]="uf['address_avenue'].errors?.['required'] && uf['address_avenue'].touched">
+                                    <label for="address_avenue" class="d-block text-truncate w-100">(Avenida/ Calle/
+                                        Boulevar/ Calzada/ Callejón/ Cantòn/ Aldea/ Caserio/ Manzana)</label>
+                                    <div class="invalid-feedback">Ingrese la dirección.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="no_apto"
+                                        placeholder="Número de apartamento" formControlName="no_apto"
+                                        [class.is-invalid]="uf['no_apto'].errors?.['required'] && uf['no_apto'].touched">
+                                    <label for="no_apto" class="d-block text-truncate w-100">(No. de Apto/ Casa /
+                                        Lote)</label>
+                                    <div class="invalid-feedback">Ingrese el No. de Apartamento.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-6">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="number" class="form-control" id="zone" placeholder="Zona"
+                                        formControlName="zone"
+                                        [class.is-invalid]="uf['zone'].errors?.['required'] && uf['zone'].touched">
+                                    <label for="zone" class="d-block text-truncate w-100">Zona</label>
+                                    <div class="invalid-feedback">Ingrese la zona.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 col-6">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="colonia" placeholder="Colonia"
+                                        formControlName="colonia"
+                                        [class.is-invalid]="uf['colonia'].errors?.['required'] && uf['colonia'].touched">
+                                    <label for="colonia" class="d-block text-truncate w-100">(Residencia/ Colonia/
+                                        Condominio)</label>
+                                    <div class="invalid-feedback">Ingrese la Colonia.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="finca" placeholder="Finca / Parcela"
+                                        formControlName="finca"
+                                        [class.is-invalid]="uf['finca'].errors?.['required'] && uf['finca'].touched">
+                                    <label for="finca" class="d-block text-truncate w-100">(Finca / Parcela)</label>
+                                    <div class="invalid-feedback">Ingrese la Finca o Parcela.</div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <select name="department_residence" class="form-control" id="department_residence"
+                                        formControlName="department_residence"
+                                        [class.is-invalid]="uf['department_residence'].errors?.['required'] && uf['department_residence'].touched"
+                                        (change)="getMunicipality($event, 'residence_')">
+                                        <option value="">-- Seleccione --</option>{{ departments }}
+                                        <option *ngFor="let item of departments" value="{{ item.id }}">{{
+                                            item.departamento_name }}</option>
+                                    </select>
+                                    <label for="department_residence" class="d-block text-truncate w-100">Departamento
+                                        de Residencia</label>
+                                    <div class="invalid-feedback">Seleccione el departamento de residencia.</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 col-12">
+                                <div class="form-floating mb-3 w-100">
+                                    <select name="residence_municipality" class="form-control"
+                                        id="residence_municipality" formControlName="residence_municipality"
+                                        [class.is-invalid]="uf['residence_municipality'].errors?.['required'] && uf['residence_municipality'].touched">
+                                        <option value="">-- Seleccione --</option>
+                                        <option *ngFor="let muni of lstMunicipalitiesResidence" value="{{ muni.id }}">{{
+                                                muni.nombre_municipio }}</option>
+                                    </select>
+                                    <label for="residence_municipality" class="d-block text-truncate w-100">Municipio de
+                                        Residencia</label>
+                                    <div class="invalid-feedback">Seleccione el municipio de residencia.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- refactored code as of 10/16/2024 -->
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <button type="button" class="btn btn-sm btn-primary" style="margin-right: 5px;"
+                            (click)="addSolicitant()">Agregar solicitante</button>
+                            <button type="button" class="btn btn-sm btn-primary" 
+                            (click)="addFiador()" *ngIf="canAddGuarantor">Agregar fiador</button>
+
+                            <!-- <app-file-upload (fileUploaded)="onFileUploaded($event)"
+                            >
+                            </app-file-upload>
+                            <button type="button" class="btn btn-sm btn-warning" (click)="manualUploadTest()"
+                            *ngIf="form.value.persona < 3">Agregar Archivos</button> -->
+                        </div>
+                    </div>
+                    <!-- refactored code as of 10/16/2024 ends -->
+                </form>
+
+                <div class="row mt-3 pt-2">
+                    <div class="col-12">
+                        <table class="table table-striped table-info">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Tipo de Solicitante</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let solicitant of lstSolicitants; let i = index">
+                                    <td>
+                                        {{ solicitant.first_name }} {{ solicitant.last_name }}
+                                    </td>
+                                    <td>{{ getSolicitantTypeDescription(solicitant.solicitant_type) }}</td>
+                                    <td>
+                                        <button class="btn btn-info btn-sm me-2" (click)="editSolicitant(i)">Editar</button>
+                                        <button class="btn btn-danger btn-sm" (click)="removeSolicitant(i)">Remover</button>
+                                      </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="row mt-4 pt-3 border-secondary border-top">
+                    <div class="col-12  d-flex justify-content-between">
+                        <button mat-button class="btn btn-primary text-white" (click)="goRate(stepper)">Siguiente &rarr;</button>
+                    </div>
+                </div>
+            </mat-step>
+            <mat-step label="Fines de uso" [stepControl]="enquiryArea">
+                <h4 class="my-4 text-primary">
+                    <span class="border-bottom border-primary py-2">Expongo</span>
+                </h4>
+
+                <form [formGroup]="sucesionDetails">
+                    <div class="row">
+                      <h5>Que adquirí por sucesión Hereditaria:</h5>
+                      <div>
+                        <p class="text-secondary mb-3">
+                            Según certificación de auto de declaratoria de herederos de fecha:
+                          </p>                  
+                          <!-- Fecha de certificación -->
+                          <div class="col-md-4 col-12">
+                            <div class="form-floating mb-3 w-100">
+                              <input 
+                                type="date" 
+                                class="form-control" 
+                                matInput 
+                                formControlName="fecha" 
+                                [value]="sucesionDetails.get('fecha')?.value | date:'yyyy-MM-dd'" 
+                                />
+                              <!-- <label class="d-block w-100 text-truncate">Fecha según certificación</label>
+                              <div class="invalid-feedback">Seleccione la fecha según certificación.</div> -->
+                            </div>
+                          </div>
+                      </div>                      
+                  
+                      <!-- Emitido Por -->
+                      <div class="col-md-6 col-12">
+                        <div class="form-floating mb-3 w-100">
+                          <input type="text" class="form-control" id="emitido_por" placeholder="Emitido Por" formControlName="emitido_por" />
+                          <label for="emitido_por" class="d-block text-truncate w-100">Emitido por (Nombre completo)</label>
+                        </div>
+                      </div>
+                  
+                    <!-- Notario and Número de Colegiado (in a single row) -->
+                    <div class="col-md-12 col-12">
+                        <div class="row">
+                            <!-- Notario Checkbox -->
+                            <div class="col-md-2 col-12">
+                                <div class="form-check mb-3 w-100">
+                                    <input type="checkbox" class="form-check-input" formControlName="notario" id="notario" (change)="onNotarioSelected()" />
+                                    <label for="notario" class="form-check-label">Notario</label>
+                                </div>
+                            </div>
+                            <!-- Número de Colegiado -->
+                            <div class="col-md-4 col-12" *ngIf="sucesionDetails.get('notario')?.value">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="colegiado_no" placeholder="Colegiado No"
+                                        formControlName="colegiado_no" />
+                                    <label for="colegiado_no" class="d-block text-truncate w-100">Colegiado No</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12"><hr></div>
+                    <!-- Juez and Órgano Jurisdiccional (in a single row) -->
+                    <div class="col-md-12 col-12">
+                        <div class="row">
+                            <!-- Juez Checkbox -->
+                            <div class="col-md-2 col-12">
+                                <div class="form-check mb-3 w-100">
+                                    <input type="checkbox" class="form-check-input" formControlName="juez" id="juez" (change)="onJuezSelected()" />
+                                    <label for="juez" class="form-check-label">Juez</label>
+                                </div>
+                            </div>
+                            <!-- Órgano Jurisdiccional -->
+                            <div class="col-md-4 col-12" *ngIf="sucesionDetails.get('juez')?.value">
+                                <div class="form-floating mb-3 w-100">
+                                    <input type="text" class="form-control" id="organo_jurisdiccional" placeholder="Órgano Jurisdiccional"
+                                        formControlName="organo_jurisdiccional" />
+                                    <label for="organo_jurisdiccional" class="d-block text-truncate w-100">Órgano Jurisdiccional</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12"><hr></div>                  
+                      <!-- Heredero Anterior -->
+                      <div class="col-md-12 col-12">
+                        <div class="form-floating mb-3 w-100">
+                          <input type="text" class="form-control" id="heredero_anterior" placeholder="Nombre del heredero anterior" formControlName="heredero_anterior" />
+                          <label for="heredero_anterior" class="d-block text-truncate w-100">Fui(mos) declarado(s) heredero(s) de los Derechos de Arrendamiento otorgados a:</label>
+                        </div>
+                      </div>
+                      <!-- Button to submit the form -->
+                      <!-- <div class="col-md-12 col-12">
+                        <button type="submit" class="btn btn-primary" (click)="submitSucesionDetails()">Guardar Detalles de Sucesión</button>
+                      </div> -->
+                    </div>
+                  </form>
+                  <form [formGroup]="herederoForm">
+                    <div class="row">
+                      <h5 class="mb-4 text-primary">
+                        <span class="border-bottom border-primary py-2">Datos del Heredero</span>
+                      </h5>
+                      <div class="col-md-12 col-12">
+                        <div class="form-floating mb-3 w-100">
+                          <input type="text" class="form-control" id="full_name" placeholder="Nombre Completo del Heredero"
+                                 formControlName="full_name"
+                                 [class.is-invalid]="herederoForm.get('full_name')?.errors?.['required'] && herederoForm.get('full_name')?.touched">
+                          <label for="full_name" class="d-block text-truncate w-100">Nombre Completo del Heredero</label>
+                          <div class="invalid-feedback">Ingrese el nombre completo del heredero.</div>
+                        </div>
+                      </div>
+                      <div class="col-12">
+                        <button type="button" class="btn btn-sm btn-primary" (click)="addHeredero()">Agregar Heredero</button>
+                      </div>
+                    </div>
+                  </form>
+                  
+                  <!-- List of Herederos -->
+                  <div class="row mt-3 pt-2">
+                    <div class="col-12">
+                      <table class="table table-striped table-info" *ngIf="lstHerederos.length > 0">
+                        <thead>
+                          <tr>
+                            <th>Nombre Completo</th>
+                            <th>Acción</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let heredero of lstHerederos; let i = index">
+                            <td>{{ heredero.full_name }}</td>
+                            <td>
+                              <button class="btn btn-info btn-sm me-2" (click)="editHeredero(i)">Editar</button>
+                              <button class="btn btn-danger btn-sm" (click)="removeHeredero(i)">Remover</button>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>                                        
+
+                <div class="col-12"></div>
+                <div class="col-12"><hr></div>  
+                <form [formGroup]="enquiryArea">
+                    <div class="row">
+                        <div class="row">                           
+
+                            <div class="row">
+                                <p class="text-secondary mb-3">
+                                    Sobre el Inmueble dentro de la Áreas de Reservas Territoriales de Estado ubicado en:
+                                </p>
+                                <div class="col-md-12 col-12">
+                                    <div class="form-floating mb-3 w-100">
+                                        <input type="text" class="form-control" id="avenue"
+                                            placeholder="Avenida / Calle" formControlName="avenue"
+                                            [class.is-invalid]="er['avenue'].errors?.['required'] && er['avenue'].touched">
+                                        <label for="avenue" class="d-block text-truncate w-100">(Avenida/
+                                            Calle/ Boulevar/ Calzada/ Callejón/ Cantòn/ Aldea/ Caserio/
+                                            Manzana)</label>
+                                        <div class="invalid-feedback">Ingrese la dirección.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-12">
+                                    <div class="form-floating mb-3 w-100">
+                                        <input type="text" class="form-control" id="no_apto"
+                                            placeholder="Número de apartamento" formControlName="no_apto"
+                                            [class.is-invalid]="er['no_apto'].errors?.['required'] && er['no_apto'].touched">
+                                        <label for="no_apto" class="d-block text-truncate w-100">(No. de Apto/ Casa
+                                            / Lote)</label>
+                                        <div class="invalid-feedback">Ingrese el No. de Apartamento.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="form-floating mb-3 w-100">
+                                        <input type="number" class="form-control" id="zone" placeholder="Zona"
+                                            formControlName="zone"
+                                            [class.is-invalid]="er['zone'].errors?.['required'] && er['zone'].touched">
+                                        <label for="zone" class="d-block text-truncate w-100">Zona</label>
+                                        <div class="invalid-feedback">Ingrese la zona.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-5 col-6">
+                                    <div class="form-floating mb-3 w-100">
+                                        <input type="text" class="form-control" id="colonia" placeholder="Colonia"
+                                            formControlName="colonia"
+                                            [class.is-invalid]="er['colonia'].errors?.['required'] && er['colonia'].touched">
+                                        <label for="colonia" class="d-block text-truncate w-100">(Residencia/
+                                            Colonia/ Condominio)</label>
+                                        <div class="invalid-feedback">Ingrese la Colonia.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6 col-12">
+                                    <div class="form-floating mb-3 w-100">
+                                        <input type="text" class="form-control" id="finca" placeholder="Finca / Parcela"
+                                            formControlName="finca"
+                                            [class.is-invalid]="er['finca'].errors?.['required'] && er['finca'].touched">
+                                        <label for="finca" class="d-block text-truncate w-100">(Finca /
+                                            Parcela)</label>
+                                        <div class="invalid-feedback">Ingrese la Finca o Parcela.</div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-6 col-12">
+                                    <div class="form-floating mb-3 w-100">
+                                        <select name="department_residence" class="form-control"
+                                            id="department_residence" formControlName="department_residence"
+                                            [class.is-invalid]="er['department_residence'].errors?.['required'] && er['department_residence'].touched"
+                                            (change)="getMunicipality($event, 'residence_')">
+                                            <option value="">-- Seleccione --</option>{{ departments }}
+                                            <option *ngFor="let item of departments" value="{{ item.id }}">{{
+                                                item.departamento_name }}</option>
+                                        </select>
+                                        <label for="department_residence"
+                                            class="d-block text-truncate w-100">Departamento de Residencia</label>
+                                        <div class="invalid-feedback">Ingrese el departamento de ubicación del terreno.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 col-12">
+                                    <div class="form-floating mb-3 w-100">
+                                        <select name="residence_municipality" class="form-control"
+                                            id="residence_municipality" formControlName="residence_municipality"
+                                            [class.is-invalid]="er['residence_municipality'].errors?.['required'] && er['residence_municipality'].touched">
+                                            <option value="">-- Seleccione --</option>
+                                            <option *ngFor="let muni of lstMunicipalitiesResidence" value="{{ muni.id }}">{{
+                                                muni.nombre_municipio }}</option>
+                                        </select>
+                                        <label for="residence_municipality"
+                                            class="d-block text-truncate w-100">Municipio de Residencia</label>
+                                        <div class="invalid-feedback">Ingrese el municipio de ubicación del terreno.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="row mt-3">
+                    <p class="text-secondary">
+                        Fines y metros cuadrados:
+                    </p>
+                    <form [formGroup]="limitRate">
+                        <div class="row mt-3">
+                            <div class="alert alert-warning mt-2" *ngIf="!isLimitRateValid">
+                                <p class="text-danger">
+                                    <i class="fa-solid fa-warning"></i> 
+                                    Debe seleccionar al menos un monto de arrendamiento.
+                                </p>
+                            </div>
+                            <div class="col-md-2 col-12">
+                                <select name="typeRate" class="form-control" formControlName="typeRate"
+                                    [class.is-invalid]="lr['typeRate'].errors?.['required'] && lr['typeRate'].touched" (change)="selectRateType($event)">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="1">Océanos</option>
+                                    <option value="2">Lagos y Ríos</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 col-12">
+                                <!-- <select name="limitFine" class="form-control" formControlName="limitFine"
+                                    [class.is-invalid]="lr['limitFine'].errors?.['required'] && lr['limitFine'].touched"
+                                    id="limitFine">
+                                    <option value="">-- Seleccione --</option>
+                                    <option *ngFor="let item of lstRatesFilter" [ngValue]="item">{{ item.rate }} - {{ item.limit_rate }}</option>
+                                </select> -->
+                                <select name="limitFine" class="form-control" formControlName="limitFine"
+                                    [class.is-invalid]="lr['limitFine'].errors?.['required'] && lr['limitFine'].touched">
+                                    <option value="">-- Seleccione --</option>
+                                    <option *ngFor="let item of lstRatesFilter" [ngValue]="item">{{ item.rate }} - {{ item.limit_rate }}</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 col-12">
+                                <input type="number" class="form-control" placeholder="Metros Cuadrados"
+                                    name="metros_ocean" formControlName="meassureRate"
+                                    [class.is-invalid]="lr['meassureRate'].errors?.['required'] && lr['meassureRate'].touched" />
+                            </div>
+                            <div class="col-md-3 col-12">
+                                <button class="btn btn-primary btn-sm" (click)="addLimitRate()">Agregar</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="row mt-3">
+                        <div class="col-md-12 col-12">
+                          <table class="table table-striped" *ngIf="limitRentals.length > 0">
+                            <thead>
+                              <tr>
+                                <th>Tipo</th>
+                                <th>Finalidad</th>
+                                <th>Límite de Extensión</th>
+                                <th>Metros Cuadrados</th>
+                                <th>Acciones</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr *ngFor="let rateTemp of limitRentals; let i = index">
+                                <td>{{ typeRateMap[rateTemp.type] }}</td>
+                                <td>{{ rateTemp.rate }}</td> <!-- This should map to the 'rate' field -->
+                                <td>{{ rateTemp.limit_rate }}</td> <!-- This should map to the 'limit_rate' field -->
+                                <td>{{ rateTemp.meassure }}</td> <!-- This should map to the 'meassure' field -->
+                                <td>
+                                  <button class="btn btn-info btn-sm me-2" (click)="editLimitRate(i)">Editar</button>
+                                  <button class="btn btn-danger btn-sm" (click)="removeLimitRate(i)">Eliminar</button>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div> 
+                    <!-- QA Siro 18. -->
+                    <div class="col-md-6 col-12">
+                        <div class="form-floating mb-3 w-100">
+                            Con un área total en metros cuadrados de:
+                            <input type="number" class="form-control" id="area_total" placeholder="Área total" [value]="getTotalOfAllLimits()" disabled />
+                        </div>
+                    </div> 
+                    <!-- QA Siro 18. ends -->
+                </div>
+
+                <div class="row mt-4 pt-3 border-secondary border-top">
+                    <div class="col-12  d-flex justify-content-between">
+                        <button mat-button matStepperPrevious class="btn btn-primary text-white">&larr; Anterior</button>
+                        <button mat-button class="btn btn-primary text-white" (click)="goDocuments(stepper)">Siguiente
+                            &rarr;</button>
+                    </div>
+                </div>
+            </mat-step>
+            <mat-step label="Documentos">
+                <h4 class="my-4 text-primary">
+                    <span class="border-bottom border-primary py-2">Requisitos y Documentos Adjuntos</span>
+                </h4>
+
+                <app-file-upload (fileUploaded)="onFileUploaded($event)"
+                >
+                </app-file-upload>
+
+                <div class="row mt-4 pt-3 border-secondary border-top">
+                    <div class="col-12  d-flex justify-content-between">
+                        <button mat-button matStepperPrevious class="btn btn-primary">&larr; Anterior</button>
+                        <button mat-button class="btn btn-primary" matStepperNext>Siguiente &rarr;</button>
+                    </div>
+                </div>
+            </mat-step>
+            <mat-step label="Pertenencia Sociolingüistica y Referencias" [stepControl]="ethnicForm">
+                <h5 class="my-4 text-secondary">
+                    <span class="border-bottom border-primary py-2">Seleccione su pertenencia Sociolingüistica</span>
+                </h5>
+
+                <form [formGroup]="ethnicForm">
+                    <div class="row mt-3">
+                        <div class="col-md-6 col-6">
+                            <select name="ethnic_group" formControlName="ethnic_group" class="form-control"
+                                [class.is-invalid]="ethnicForm.controls['ethnic_group'].errors?.['required'] && ethnicForm.controls['ethnic_group'].touched">
+                                <option value="">-- Seleccione --</option>
+                                <option *ngFor="let ethnic of lstEthnicGroups" [ngValue]="ethnic">{{ ethnic.ethnic }}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+
+                <h5 class="my-4 text-secondary">
+                    <span class="border-bottom border-primary py-2">Referencias Personales</span>
+                </h5>
+
+                <form [formGroup]="references" class="mt-3">
+                    <div class="row mt-3">
+                        <div class="col-md-6 col-12">
+                            <div class="form-floating w-100">
+                                <input type="text" name="full_name" class="form-control" formControlName="full_name"
+                                    [class.is-invalid]="references.controls['full_name'].errors?.['required'] && references.controls['full_name'].touched" />
+                                <label class="text-block w-100">Nombre Completo</label>
+                                <div class="invalid-feedback">Ingrese el nombre completo del referido.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-12">
+                            <div class="form-floating w-100">
+                                <input type="number" name="telephone_reference" class="form-control"
+                                    formControlName="telephone_reference"
+                                    [class.is-invalid]="references.controls['telephone_reference'].errors?.['required'] && references.controls['telephone_reference'].touched">
+                                <label class="text-block w-100">Teléfono</label>
+                                <div class="invalid-feedback">Ingrese el número telefónico del referido.</div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Radio buttons for reference type -->
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Tipo de Referencia</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="familiar" formControlName="type" value="F">
+                                <label class="form-check-label" for="familiar">Familiar</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" id="personal" formControlName="type" value="P">
+                                <label class="form-check-label" for="personal">Personal</label>
+                            </div>                            
+                            <div class="invalid-feedback" *ngIf="references.controls['type'].errors?.['required'] && references.controls['type'].touched">
+                                Seleccione el tipo de referencia.
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="row mt-3">
+                        <div class="col-md-2 col-12">
+                            <button class="btn btn-primary btn-lg" type="button" (click)="addReference()">
+                                <i class="fa-solid fa-plus"></i>
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <table class="table table-striped mt-3" *ngIf="lstReferences.length > 0">
+                    <thead>
+                      <tr>
+                        <th>Nombre Completo</th>
+                        <th>Teléfono</th>
+                        <th>Tipo</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let reference of lstReferences; let i = index">
+                        <td>{{ reference.full_name }}</td>
+                        <td>{{ reference.telephone_reference }}</td>
+                        <td>{{ reference.type === 'F' ? 'Familiar' : 'Personal' }}</td>
+                        <td>
+                          <button class="btn btn-info btn-sm me-2" (click)="editReference(i)">Editar</button>
+                          <button class="btn btn-danger btn-sm" (click)="removeReference(i)">Eliminar</button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                <div class="text-center mb-3" style="font-weight: 700; padding-top:7rem">Declaro que la información consignada de la presente solicitud, es verídica y correcta a la fecha de hoy. Entiendo y Acepto que la Oficina de Control de Áreas de Reserva del Estado "Ocret" del Ministerio de Agricultura, Ganadería y Alimentación -MAGA- NO es responsable de información errónea, incongruente y/o inconsistente proporcionada por el compareciente de manera directa o indirecta que pudiera inducir a error en el trámite solicitado.</div>
+            </mat-step>
+        </mat-stepper>
+    </div>
+
+    <div class="row mt-3">
+        <div class="text-center mb-3">Antes de enviarlo, confirme que toda la información es correcta.</div>
+        <div class="text-center">
+            <button class="btn btn-success" (click)="submitForm()"
+                [disabled]="lstSolicitants.length == 0 || !enquiryArea.valid || limitRentals.length == 0">
+                <span *ngIf="loading" class="spinner-border spinner-border-md"></span>
+                <span *ngIf="!loading"><i class="fa-solid fa-circle-check"></i> Enviar Solicitud</span>
+            </button>
+        </div>
+    </div>
+</div>

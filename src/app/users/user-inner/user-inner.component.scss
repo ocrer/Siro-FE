@@ -1,0 +1,161 @@
+h1{
+    color: #164785;
+  }
+  
+  h3{
+    color: #003654;
+    font-size: 12px;
+  }
+  
+  form h1{
+    color: #164785;
+    padding-top: 40px;
+  }
+  
+  form h4{
+    color: #808080;
+    font-size: 13px;
+    font-weight: 400;
+    padding-bottom: 17px
+  }
+  
+  form h4 span{
+    font-weight: 700;
+  }
+  
+  span{
+    font-size: 12.6px;
+    padding-bottom: 10px;
+  }
+  
+  input{
+    border: none;
+    background-color: #E6E6E6;
+    border-radius: 4px;
+  
+    //height: 27.34px;
+  }
+  
+  input,
+  .input-custom,
+  .input-custom2,
+  .input-custom3,
+  .input-extra-grande {
+    padding-left: 4px;
+    text-indent: 4px;
+  }
+  
+  .col-4{
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .boton-custom{
+    border: none;
+    background-color: #164785;
+    color: #FFFFFF;
+    float: right;
+    margin-top: 50px;
+    width: 111.12px;
+  }
+  
+  .boton-custom:hover {
+    background-color: #164785;
+    color: #FFFFFF;
+  }
+  
+  #noValidar{
+    background-color: #F8F8F8;
+    color: #000000;
+    margin-right: 15px;
+    width: 111.12px;
+  }
+  
+  div input:focus {
+    border-color: transparent;
+    box-shadow: none;
+    outline: none;
+  }
+  
+  .input-custom{
+    width: 150px;
+    height: 27.34px;
+  }
+  
+  .input-custom2{
+    width: 90px;
+    height: 27.34px;
+  }
+  
+  .input-custom3{
+    width: 190px;
+    height: 27.34px;
+  }
+  
+  .input-custom4{
+    width: 142px;
+    height: 27.34px;
+  }
+  
+  .input-extra-grande{
+    width: 386px
+  }
+  
+  .celdas-custom{
+    padding-top: 20px;
+  }
+  
+  .btn-icono {
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .btn-icono i {
+    line-height: 1;
+    vertical-align: middle;
+    margin-left: 3px;
+    font-size: 20px;
+  }
+  
+  
+  .btn-icono:not(:last-child) {
+    margin-right: 5px;
+  }
+  
+  .btn-icon-ojo {
+    background-color: #F8F8F8;
+  }
+  
+  .btn-icon-ojo:hover {
+    background-color: #F8F8F8;
+  }
+  
+  .btn-icono-chequesito {
+    background-color: #2FE900;
+  }
+  
+  .btn-icono-chequesito:hover {
+    background-color: #2FE900;
+  
+  }
+  
+  .btn-icono-cancelar {
+    background-color: #DF3723;
+  }
+  
+  .btn-icono-cancelar:hover {
+    background-color: #DF3723;
+  }
+  
+  .btn-icon-ojo,
+  .btn-icono-chequesito,
+  .btn-icono-cancelar {
+    width: 35px;
+    height: 31px;
+  }
+  
+  
+  

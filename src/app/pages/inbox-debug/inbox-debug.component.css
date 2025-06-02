@@ -1,0 +1,118 @@
+@media (min-width: 1580px) {
+    .contenedor-pagina {
+        width: 1500px;
+    }
+}
+
+@media (max-width: 1579.92px) {
+    .contenedor-pagina {
+        width: 100%;
+    }
+}
+
+.bandeja {
+    background-color: #fff8;
+    height: 78.5vh;
+    max-height: 78.5vh;
+    overflow-y: auto;
+}
+
+.panel {
+    border-radius: 0px 5px 5px 0px;
+    min-height: 83vh;
+    max-height: 83vh;
+    overflow-y: scroll;
+}
+
+@media (max-width: 991.98px) {
+    .panel {
+        min-height: calc(100vh - 11rem);
+        max-height: calc(100vh - 11rem);
+    }
+
+    .bandeja {
+        min-height: calc(100vh - 13.4rem);
+        max-height: calc(100vh - 13.4rem);
+    }
+}
+
+.panel-insumos {
+    max-height: 12rem;
+    border: 1px solid #e8e8e8;
+}
+
+.tab-bar {
+    background-color: #bae9f7;
+}
+
+.btn-bandeja {
+
+    --bs-btn-bg: white;
+    --bs-btn-border-color: white;
+
+    --bs-btn-hover-color: var(--main-2);
+    --bs-btn-hover-bg: var(--main-lighter);
+    --bs-btn-hover-border-color: var(--main-lighter);
+
+    --bs-btn-active-color: var(--main-2);
+    --bs-btn-active-bg: var(--main-light);
+    --bs-btn-active-border-color: var(--main-light);
+
+    --bs-btn-focus-shadow-rgb: 39, 188, 242;
+    --bs-btn-disabled-color: var(--main-2);
+    --bs-btn-disabled-bg: var(--main-lighter);
+    --bs-btn-disabled-border-color: var(--main-lighter);
+    --bs-btn-disabled-opacity: 1;
+}
+
+.tab {
+    --bs-btn-bg: #bae9f7;
+    --bs-btn-border-color: #bae9f7;
+    --bs-btn-color: var(--main-2);
+
+    --bs-btn-disabled-bg: white;
+    --bs-btn-disabled-border-color: white;
+    --bs-btn-disabled-color: var(--main-2);
+
+
+    --bs-btn-hover-bg: var(--main-light);
+    --bs-btn-hover-border-color: var(--main-light);
+    --bs-btn-hover-color: var(--main-2);
+
+    --bs-btn-active-bg: white;
+    --bs-btn-active-border-color: white;
+    --bs-btn-active-color: var(--main-2);
+
+    --bs-btn-focus-shadow-rgb: 39, 188, 242;
+    --bs-btn-disabled-opacity: 1;
+    border-radius: 5px 5px 0px 0px;
+}
+
+::ng-deep .bg-secondary {
+    background-color: var(--secundario) !important;
+}
+
+.btn.btn-panel {
+    background-color: var(--main-lighter);
+    border: 1px solid var(--main-lighter);
+    color: var(--main);
+}
+
+.btn.btn-panel:disabled, .btn.btn-panel:disabled:hover {
+    background-color: var(--main);
+    border: 1px solid var(--main);
+    color: white;
+    opacity: 1;
+}
+
+.btn.btn-panel:hover {
+    background-color: var(--main-light);
+    border: 1px solid var(--main-light);
+}
+
+.btn.btn-panel:first-child:active,
+:not(.btn-check)+.btn.btn-panel:active {
+    background-color: var(--main);
+    border: 1px solid var(--main);
+    color: white;
+}

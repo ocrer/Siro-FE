@@ -1,0 +1,223 @@
+<!--<div *ngIf="formSubmitted" class="loading-screen">
+    <div class="mensaje fs-3">
+        <div>Guardando cambios, un momento por favor...</div>
+        <div class="spinner-border text-primary mt-3" role="status"></div>
+    </div>
+</div>
+<div class="container-lg">
+    <div class="contenedor-form w-100 mt-3 mb-3">
+        <h2>Solicitud de Arrendamiento</h2>
+        <p>Llene el siguiente formulario sin dejar espacios en blanco. Esto iniciará el flujo de la solicitud.</p>
+        <hr>
+        <form [formGroup]="form">
+            <div class="row">
+                <div class="col">
+                    <div class="mb-2">Tipo de persona, según aplique:</div>
+                    <div class="btn-group w-100" role="group">
+                        <input type="radio" value="1" class="btn-check" formControlName="persona" id="btnradio1">
+                        <label class="btn btn-outline-primary w-50" for="btnradio1">Persona Jurídica</label>
+                        <input type="radio" value="2" class="btn-check" formControlName="persona" id="btnradio2">
+                        <label class="btn btn-outline-primary w-50" for="btnradio2">Persona Individual</label>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <hr>
+        <div class="row mt-3">
+            <h4 class="mb-3">Documentación</h4>
+            <p>Adjunte los siguientes documentos según aplique:</p>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 1)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia del DPI del solicitante o solicitantes
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(1)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 2)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia del DPI del fiador
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(2)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 3)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia del documento que acredite la posesión del terreno
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(3)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 4)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia de planos de ubicación
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(4)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 5)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia de planos de localización
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(5)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 6)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia de boleta de pago de inspección de campo
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(6)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+        </div>
+        <div class="row" *ngIf="form.value.persona == '1'">
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 7)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia de la Constitución de la Sociedad Anónima
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(7)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 8)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia del acta notarial del nombramiento del representante legal
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(8)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 9)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia de la inscripción del representante legal en el registro mercantil
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(9)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 10)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Acta de punto resolutivo
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(10)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 11)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia de la patente de comercio de sociedad
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(11)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+            <div class="col-md-6 mb-3">
+                <ngx-dropzone class="custom-dropzone" accept="application/pdf" (change)="upload($event, 12)">
+                    <ngx-dropzone-label>
+                        <div>
+                            <h4>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                Copia de la patente de comercio de empresa
+                            </h4>
+                        </div>
+                    </ngx-dropzone-label>
+                    <ngx-dropzone-preview *ngFor="let f of getTiposDoc(12)" [removable]="true" (removed)="onRemove(f)">
+                        <ngx-dropzone-label>{{ f.archivo.name }} ({{ f.archivo.type }})</ngx-dropzone-label>
+                    </ngx-dropzone-preview>
+                </ngx-dropzone>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="text-center mb-3">Antes de enviar la solicitud, confirme que toda la información es correcta.</div>
+            <div class="text-center">
+                <button class="btn btn-success"
+                    [disabled]="!form.valid  || (form.value.persona == '2' && documentos.length != 6) || (form.value.persona == '1' && documentos.length != 12) || formSubmitted"
+                    (click)="submitSolicitud()">
+                    <i class="fa-solid fa-circle-check"></i>Confirmar y enviar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>-->

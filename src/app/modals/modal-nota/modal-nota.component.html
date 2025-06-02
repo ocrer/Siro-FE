@@ -1,0 +1,29 @@
+<div *ngIf="formSubmitted" id="spinner-submit" class="loading-screen">
+    <div class="mensaje">Adjuntando la nota, un momento por favor...</div>
+</div>
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-title">Adjuntar nota</h4>
+    <button type="button" class="btn-close" aria-describedby="modal-title"
+        (click)="modal.dismiss('Cross click')"></button>
+</div>
+<form [formGroup]="form" (ngSubmit)="submitSeguimiento()">
+    <div class="modal-body">
+        <div class="form-floating mb-3 w-100">
+            <input type="text" formControlName="titulo" class="form-control" id="titulo" placeholder="Denominación">
+            <label for="titulo" class="d-block text-truncate w-100">
+                Título
+            </label>
+        </div>
+
+        <div class="form-floating mb-3 w-100">
+            <input type="text" formControlName="descripcion" class="form-control" id="descripcion" placeholder="Denominación">
+            <label for="descripcion"  class="d-block text-truncate w-100">
+                Descripción
+            </label>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.dismiss('cancel click')">Cancelar</button>
+        <button type="submit" class="btn btn-success" [disabled]="formSubmitted || !form.valid || !tramite">Guardar</button>
+    </div>
+</form>

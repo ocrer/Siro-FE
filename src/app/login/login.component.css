@@ -1,0 +1,169 @@
+.login-container {
+    display: flex;
+    
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+  }  
+  
+  .login-content {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }  
+ 
+
+  .cabecera{
+    width: 100%;
+    max-width: 650px;
+    height: 350px;
+  }
+
+  .logos{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 650px;
+    padding-left: 15px;
+  }
+  
+  .login-form {
+    display: flex;    
+   flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  
+  .login-form-inner {
+    max-width: 590px;
+    width: 100%;
+  }
+  
+  .login-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* padding: 20px; */
+    padding-right: 0px;
+    padding-left: 0px;
+  }
+  
+  .login-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0 10px 10px 0;
+  }
+  
+  .login-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+  }
+  
+  .login-subtitle {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+  }
+  
+  .full-width {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  
+  .error-message {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+  }
+  
+  .additional-options {
+    text-align: center;
+    margin-top: 20px;
+  }
+  
+  .additional-options a {
+    color: #007bff;
+    text-decoration: none;
+  }
+  
+  .additional-options span {
+    margin: 0 5px;
+  }
+  
+  button {
+    width: 100%;
+    padding: 10px;
+  }
+  
+  @media (max-width: 990px) {
+    .login-content {
+      flex-direction: column;
+    }
+  
+    .login-form {
+      margin-right: 0;
+      margin-bottom: 20px; 
+    }
+
+  
+  
+    .login-image img {
+      border-radius: 10px 10px 0 0;
+    }
+    .logos{     
+      margin-top: 50px;
+      max-width: 450px;
+      
+    }
+    .cabecera{
+      margin-top: 50px;
+      height: 200px;
+      max-width: 450px;
+    }
+
+    .col-md-6 {
+      margin-top: 50px;
+      flex: 0 0 auto;
+      width: 65%;
+  }
+
+
+    @media (max-width: 768px) {
+      .login-content {
+        flex-direction: column;
+      }
+    
+      .login-form {
+        margin-right: 0;
+        margin-bottom: 20px; 
+      }
+    
+      .login-image img {
+        border-radius: 10px 10px 0 0;
+      }
+      .logos{     
+        margin-top: 10px;
+        max-width: 400px;
+        
+      }
+      .cabecera{
+        height: 225px;
+        max-width: 400px;
+      }
+
+      .col-md-6 {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    }
+
+  }
+  

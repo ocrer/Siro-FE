@@ -1,0 +1,395 @@
+<!--<div *ngIf="formSubmitted" id="spinner-submit" class="loading-screen">
+    <div class="mensaje">Guardando cambios, un momento por favor...</div>
+</div>
+<div class="container-xxl mt-3">
+    <h2 class="mb-2">Bandeja de Registrador de Telecomunicaciones</h2>
+    <div class="row mb-4">
+        <button class="col-lg-1 col-2 btn btn-busqueda first" [ngbTooltip]="'Actualizar'" placement="bottom"
+            container="body" triggers="hover" (click)="actualizar()">
+            <i class="bi bi-arrow-clockwise me-0"></i>
+        </button>
+        <button class="col-lg-4 col-8 btn btn-busqueda last text-truncate" triggers="manual">
+            <i class="bi bi-search"></i>Búsqueda de trámites
+        </button>
+    </div>
+
+    <div class="row mb-1">
+        <div class="col-lg-4">
+            <div class="d-flex flex-row">
+                <button class="btn tab" [disabled]="vista == 0" (click)="setVista(0)">Nuevo ingreso</button>
+                <button class="btn tab" [disabled]="vista == 1" (click)="setVista(1)">Expediente aprobado</button>
+                <button class="btn tab" [disabled]="vista == 2" (click)="setVista(2)">Envío de certificado</button>
+            </div>
+        </div>
+        <div class="col-8 d-none d-lg-block"></div>
+        <div class="col-lg-4 bandeja" *ngIf="(!tramiteActual || innerWidth > 992)" (scroll)="scrollPagina($event)">
+            <div *ngIf="!cargandoBandeja">
+                <div *ngIf="vista == 0">
+                    <div *ngFor="let elemento of tramites">
+                        <button class="btn elemento d-flex flex-row" (click)="colapsarTramite(elemento)"
+                            *ngIf="elemento"
+                            [disabled]="tramiteActual && tramiteActual!.id_solicitud == elemento.id_solicitud">
+                            <div class="d-flex flex-column gap-1 badge-tray">
+                                <i class="fa-solid fa-circle-plus nuevo" *ngIf="elemento.estado.tipo == 1"></i>
+                            <i class="fa-solid fa-circle-check asignado" *ngIf="elemento.estado.tipo == 2"></i>
+                            <i class="fa-solid fa-circle-xmark inactivo" *ngIf="!elemento.convenio.esActivo"></i>
+                            </div>
+                            <div class="name-tray">
+                                <div class="d-flex flex-row">
+                                    <div class="w-100 d-block text-truncate">
+                                        {{elemento.nombre_encargado}}
+                                    </div>
+                                    <div class="w-50 label mt-0 mb-0 d-block text-end text-truncate">
+                                        {{fechaService.getFechaHoraFancy(elemento.fecha)}}
+                                    </div>
+                                </div>
+                                <div class="d-block text-truncate">{{elemento.puesto_encargado}}</div>
+                                <div class="d-block text-truncate label ps-0 mt-0 mb-0">{{elemento.email}}</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div *ngIf="vista == 1">
+                    <div *ngFor="let elemento of tramitesAprobados">
+                        <button class="btn elemento d-flex flex-row" (click)="colapsarTramite(elemento)"
+                            *ngIf="elemento"
+                            [disabled]="tramiteActual && tramiteActual!.id_solicitud == elemento.id_solicitud">
+                            <div class="d-flex flex-column gap-1 badge-tray">
+                                <!--<i class="fa-solid fa-circle-plus nuevo" *ngIf="elemento.estado.tipo == 1"></i>
+                            <i class="fa-solid fa-circle-check asignado" *ngIf="elemento.estado.tipo == 2"></i>
+                            <i class="fa-solid fa-circle-xmark inactivo" *ngIf="!elemento.convenio.esActivo"></i>
+                            </div>
+                            <div class="name-tray">
+                                <div class="d-flex flex-row">
+                                    <div class="w-100 d-block text-truncate">
+                                        {{elemento.nombre_encargado}}
+                                    </div>
+                                    <div class="w-50 label mt-0 mb-0 d-block text-end text-truncate">
+                                        {{fechaService.getFechaHoraFancy(elemento.fecha)}}
+                                    </div>
+                                </div>
+                                <div class="d-block text-truncate">{{elemento.puesto_encargado}}</div>
+                                <div class="d-block text-truncate label ps-0 mt-0 mb-0">{{elemento.email}}</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div *ngIf="vista == 2">
+                    <div *ngFor="let elemento of tramitesCertificado">
+                        <button class="btn elemento d-flex flex-row" (click)="colapsarTramite(elemento)"
+                            *ngIf="elemento"
+                            [disabled]="tramiteActual && tramiteActual!.id_solicitud == elemento.id_solicitud">
+                            <div class="d-flex flex-column gap-1 badge-tray">
+                                <!--<i class="fa-solid fa-circle-plus nuevo" *ngIf="elemento.estado.tipo == 1"></i>
+                            <i class="fa-solid fa-circle-check asignado" *ngIf="elemento.estado.tipo == 2"></i>
+                            <i class="fa-solid fa-circle-xmark inactivo" *ngIf="!elemento.convenio.esActivo"></i>
+                            </div>
+                            <div class="name-tray">
+                                <div class="d-flex flex-row">
+                                    <div class="w-100 d-block text-truncate">
+                                        {{elemento.nombre_encargado}}
+                                    </div>
+                                    <div class="w-50 label mt-0 mb-0 d-block text-end text-truncate">
+                                        {{fechaService.getFechaHoraFancy(elemento.fecha)}}
+                                    </div>
+                                </div>
+                                <div class="d-block text-truncate">{{elemento.puesto_encargado}}</div>
+                                <div class="d-block text-truncate label ps-0 mt-0 mb-0">{{elemento.email}}</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="elemento msj-carga" *ngIf="tramites.length > 0 && (cargandoPagina)">
+                    <div class="text-center w-100 mt-2 fs-5" *ngIf="!cargandoPagina">Desliza para cargar más trámites...
+                    </div>
+                    <div class="text-center w-100 mt-2 fs-5" *ngIf="cargandoPagina">Cargando trámites, un momento por
+                        favor...</div>
+                    <div class="w-100 mt-3" id="spinner-pagina"></div>
+                </div>
+                <div class="mensaje-vacio" *ngIf="tramites.length == 0">
+                    <i class="fa-solid fa-box-open"></i>
+                    <div class="mt-3 mb-3">No hay trámites para mostrar actualmente</div>
+                </div>
+            </div>
+            <div class="mensaje-vacio" *ngIf="cargandoBandeja">
+
+                <div class="mt-3 mb-3">Cargando trámites...</div>
+                <div id="spinner-bandeja"></div>
+
+            </div>
+        </div>
+        <div class="col-lg-8 panel" *ngIf="tramiteActual || innerWidth > 991.98">
+            <div *ngIf="renderPanel" #collapse="ngbCollapse" [ngbCollapse]="panelColapsado">
+                <div class="doc-no-escogido" *ngIf="!tramiteActual">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <div>Elige un trámite para gestionarlo aquí</div>
+                </div>
+                <div *ngIf="tramiteActual">
+                    <div class="btn boton-volver d-lg-none" (click)="tramiteActual = undefined">
+                        <i class="bi bi-chevron-left"></i>
+                        Volver a bandeja de entrada
+                    </div>
+                    <div>
+                        <div class="d-flex flex-row gap-1 mb-2">
+                            <button class="btn btn-primary w-100">
+                                <i class="fa-solid fa-file-lines"></i>Archivo cargado
+                            </button>
+                            <button class="btn btn-primary w-100" (click)="modalNota()">
+                                <i class="fa-solid fa-notes-medical"></i>Añadir nota
+                            </button>
+                            <button class="btn btn-danger w-100" *ngIf="tramiteActual.estado.tipo > 1"
+                                (click)="modalDevolver()">
+                                <i class="fa-solid fa-circle-xmark"></i>Devolver
+                            </button>
+                            <button class="btn btn-success w-100" *ngIf="tramiteActual.estado.tipo < 11"
+                                (click)="modalEnviar()">
+                                <i class="fa-solid fa-share"></i>Enviar
+                            </button>
+                        </div>
+                        <div ngbAccordion [destroyOnHide]="false">
+                            <div ngbAccordionItem [collapsed]="false">
+                                <div ngbAccordionHeader class="mb-1">
+                                    <button ngbAccordionButton class="card-titulo">
+                                        <div class="d-flex justify-content-between w-100 me-3">
+                                            <div><i class="fa-solid fa-address-book me-2"></i>Datos generales</div>
+                                            <div>Estado: {{getTipoEstado(tramiteActual.estado.tipo)}}</div>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div ngbAccordionCollapse>
+                                    <div ngbAccordionBody>
+                                        <ng-template>
+                                            <div class="row mb-3">
+                                                <div class="text-end">
+                                                    Enviado: {{fechaService.getFechaHoraNum(tramiteActual.fecha)}}
+                                                </div>
+                                                <div class="col-md-6 mt-2">
+                                                    <h4 *ngIf="tramiteActual.tipo_solicitud == 1">Tipo de trámite:
+                                                        Inscripción</h4>
+                                                    <h4 *ngIf="tramiteActual.tipo_solicitud == 2">Tipo de trámite:
+                                                        Modificación de Inscripción</h4>
+                                                </div>
+                                                <div class="col-md-6 mt-2">
+                                                    <h4 *ngIf="tramiteActual.tipo_persona == 1">Persona Jurídica</h4>
+                                                    <h4 *ngIf="tramiteActual.tipo_persona == 2">Persona Individual</h4>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Denominación social</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.usuario?.denominacion}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Representante Legal</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.usuario?.nombre_representante}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Documento Personal de Identificación</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.usuario?.dpi}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Número de Identificación Tributaria</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.usuario?.nit}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Dirección</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.usuario?.direccion}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Correo electrónico</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.usuario?.email}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Número de teléfono fijo</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.usuario?.telefono_fijo}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Número de teléfono móvil</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.usuario?.telefono_movil}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ngbAccordionItem [collapsed]="true">
+                                <div ngbAccordionHeader class="mb-1">
+                                    <button ngbAccordionButton class="card-titulo">
+                                        <div class="d-flex w-100 me-3">
+                                            <div><i class="fa-solid fa-phone me-2"></i>Datos de Contacto</div>
+
+                                        </div>
+                                    </button>
+                                </div>
+                                <div ngbAccordionCollapse>
+                                    <div ngbAccordionBody>
+                                        <ng-template>
+                                            <div class="row mb-3">
+                                                <div class="col-lg-6">
+                                                    <div class="label">Persona encargada de la gestión</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.nombre_encargado}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Puesto que ocupa</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.puesto_encargado}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Correo electrónico</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.email}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Número de teléfono fijo</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.telefono_fijo}}
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6">
+                                                    <div class="label">Número de teléfono móvil</div>
+                                                    <div class="form-control">
+                                                        {{tramiteActual.telefono_movil}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ngbAccordionItem [collapsed]="true">
+                                <div ngbAccordionHeader class="mb-1">
+                                    <button ngbAccordionButton class="card-titulo">
+                                        <div class="d-flex w-100 me-3">
+                                            <!--TODO mejor icono
+                                            <div><i class="fa-solid fa-lightbulb"></i>Servicios</div>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div ngbAccordionCollapse>
+                                    <div ngbAccordionBody>
+                                        <ng-template>
+                                            <div class="row">
+                                                <div *ngFor="let servicio of tramiteActual.servicios">
+                                                    <div class="header-servicio d-flex flex-row">
+                                                        <div class=" tag-servicio me-2">Nombre del servicio:</div>
+                                                        <div><b>{{servicio.nombre}}</b></div>
+                                                    </div>
+                                                    <div class="body-servicio mb-2">
+                                                        <div class="d-flex flex-row mb-2">
+                                                            <div class="tag-servicio me-2">Descripción del servicio:
+                                                            </div>
+                                                            <div class="col">{{servicio.descripcion}}</div>
+                                                        </div>
+                                                        <div class="d-flex flex-row">
+                                                            <div class="tag-servicio me-2">Cobertura del servicio:</div>
+                                                            <div class="col">
+                                                                {{getNombreCobertura(servicio.id_cobertura)}}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ngbAccordionItem [collapsed]="true">
+                                <div ngbAccordionHeader class="mb-1">
+                                    <button ngbAccordionButton class="card-titulo">
+                                        <div class="d-flex w-100 me-3">
+                                            <div><i class="fa-solid fa-paperclip me-2"></i>Documentos adjuntos</div>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div ngbAccordionCollapse>
+                                    <div ngbAccordionBody>
+                                        <ng-template>
+                                            <div class="row">
+                                                <div *ngFor="let documento of tramiteActual.documentos"
+                                                    class="col-md-6 mb-2">
+                                                    <button class="btn btn-secondary w-100 fs-5">
+                                                        <i
+                                                            class="fa-solid fa-file-invoice"></i>{{getTipoDocumento(documento.id_tipo)}}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ngbAccordionItem [collapsed]="true">
+                                <div ngbAccordionHeader class="mb-1">
+                                    <button ngbAccordionButton class="card-titulo" (click)="mostrarGantt = true">
+                                        <div class="d-flex flex-row justify-content-between w-100 me-3">
+                                            <div><i class="fa-solid fa-calendar-week me-2"></i>Diagrama de Gantt</div>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div ngbAccordionCollapse>
+                                    <div ngbAccordionBody>
+                                        <ng-template>
+                                            <ejs-gantt *ngIf="mostrarGantt" [gridLines]="'Both'"
+                                                [dataSource]="ganttData!.dataSource"
+                                                [taskFields]="ganttData!.taskFields"
+                                                [timelineSettings]="ganttData!.timelineSettings"
+                                                [columns]="ganttData!.columns"
+                                                [splitterSettings]="ganttData!.splitterSettings"
+                                                [highlightWeekends]="true"
+                                                [tooltipSettings]="ganttData!.tooltipSettings">
+                                            </ejs-gantt>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div ngbAccordionItem [collapsed]="true">
+                                <div ngbAccordionHeader class="mb-1">
+                                    <button ngbAccordionButton class="card-titulo">
+                                        <div class="d-flex justify-content-between w-100 me-3">
+                                            <div><i class="fa-solid fa-note-sticky me-2"></i>Notas</div>
+
+                                        </div>
+                                    </button>
+                                </div>
+                                <div ngbAccordionCollapse>
+                                    <div ngbAccordionBody>
+                                        <ng-template>
+                                            <div class="row">
+                                                <div *ngFor="let seguimiento of tramiteActual.seguimientos">
+                                                    <div
+                                                        class="header-servicio d-flex flex-row justify-content-between">
+                                                        <div><b>{{seguimiento.titulo}}</b></div>
+                                                        <div>{{fechaService.getFechaHoraNum(seguimiento.fecha)}}</div>
+                                                    </div>
+                                                    <div class="body-servicio mb-2">
+                                                        <div class="col">{{seguimiento.descripcion}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>-->

@@ -1,0 +1,55 @@
+<form (submit)="onUpload()" [formGroup]="formFile" enctype="multipart/form-data">
+  <div class="row my-3">
+    <div class="col-md-4 col-12">
+      <div class="form-floating mb-3 w-100">
+        <input type="file" id="file" (change)="onFileChange($event)" class="form-control" required formControlName="file" accept=".pdf">
+        <label for="file" class="text-block text-truncate w-100">Archivo:</label>
+      </div>
+      <label>Tamaño máximo admitido: 10MB</label>
+    </div>
+    
+    <div class="col-md-4 col-12">
+      <div class="form-floating mb-3 w-100">
+        <select name="file_type" id="file_type" class="form-control" formControlName="documentType">
+          <option value="">-- Seleccione --</option>
+          <option *ngFor="let tipo of tiposDoc" [value]="tipo.id">{{tipo.document_type}}</option>
+        </select>
+        <label for="file_type" class="text-block text-truncate w-100">Tipo de Documento:</label>
+      </div>
+    </div>
+    
+    <div class="col-md-3 col-12">
+      <button type="button" class="btn btn-primary btn-lg" (click)="addFileData()">Agregar</button>
+    </div>
+  </div>
+</form>
+
+<div class="row mt-3">
+  <div class="col-md-12 col-12">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Archivo</th>
+          <th>Tipo Documento</th>
+          <th>Acciones</th>
+        </tr>        
+      </thead>
+      <tbody>
+        <tr *ngFor="let archive of files; let i = index">
+          <td>
+            {{ archive.file.name }}
+          </td>
+          <td>
+            {{ getTipoDoc(archive.documentType) }}
+          </td>
+          <td>
+            <button (click)="removeFile(i)" class="btn btn-danger btn-sm">Eliminar</button>            
+            <button (click)="editFile(i)" class="btn btn-primary btn-sm">Editar</button>            
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<input type="file" id="editFileInput" (change)="onEditFileChange($event)" style="display: none;">

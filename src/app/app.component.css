@@ -1,0 +1,150 @@
+:host {
+  --azul-main: #003366;
+}
+
+.container {
+  display: flex;
+  max-width: 100%;
+  margin: 0px;
+  padding-left: 0px;
+  padding-right: 0px;
+  width: 100%;
+  margin-left: 0%;
+}
+
+.sidebar-lateral {
+  display: block;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.main-area {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+.main-content {
+  display: flex;
+  min-height: 85vh;
+  flex-direction: row;
+}
+
+.banner, .banner-menu {
+  height: 80px;
+  width: 100%;
+  background-color: var(--azul-main);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.banner .logo {
+  height: 50px;
+  margin-right: 20px;
+}
+
+.banner h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.banner .user-info {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.user-info .user-name {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: white;
+}
+
+.user-info .user-role,
+.user-info .user-department {
+  font-size: 0.9rem;
+  color: #d0e6f9;
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #007bff;
+  margin-left: 15px;
+}
+
+.banner-menu {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  z-index: 100;
+}
+
+footer {
+  height: 30px;
+  width: 100%;
+  background-color: var(--azul-main);
+}
+
+.contenedor-titulo {
+  flex-grow: 1;
+}
+
+.text-end {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.search-bar {
+  padding: 10px;
+  background-color: #f8f9fa;
+}
+
+.search-bar .input-group {
+  width: 100%;
+}
+
+.list-group-item {
+  padding-left: 13px;
+}
+
+.deshabilitado {
+  pointer-events: none;
+  background-color: #d0ebfa;
+  color: #1a53a2;
+  border-radius: 0px;
+  border-left: 3px solid #306cc0;
+  padding-left: 17px;
+  margin-left: -5px;
+  margin-right: -5;
+  width: calc(100% + 10px);
+}
+
+.contenedor-bg {
+  position: fixed;
+  top: 0px;
+  right: 0px;
+  background-color: #eeeeee;
+  width: 100%;
+  min-height: 100vh;
+  z-index: -2;
+}
+
+.area-componentes {
+  width: calc(100% - 60px);
+}
+
+@media (max-width: 767.98px) {
+  .area-componentes {
+    width: calc(100%);
+  }
+}

@@ -1,0 +1,24 @@
+<div class="modal-header" [ngClass]="{
+    'header-positive': isPositive,
+    'header-negative': !isPositive,
+    }">
+    <h4 class="modal-title" id="modal-title">{{titulo}}</h4>
+    <button
+        type="button"
+        class="btn-close"
+        aria-describedby="modal-title"
+        (click)="modal.dismiss('Cross click')"
+    ></button>
+</div>
+<div class="modal-body">
+    <p>
+        {{cuerpo}}
+    </p>
+</div>
+<div class="modal-footer" *ngIf="mostrarBotones">
+        <button type="button" class="btn boton-cancelar" (click)="modal.dismiss('cancel click')">Cancelar</button>
+        <button type="button" class= "btn" [ngClass]="{
+            'boton-confirmar': isPositive,
+            'boton-peligro': !isPositive,
+            }" (click)="accion()">{{textoBoton}}</button>
+</div>

@@ -1,0 +1,59 @@
+# Compiled output
+/dist
+/out-tsc
+/tmp
+/build
+
+# Node dependencies
+/node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+.vscode/
+
+# Environment files
+/src/environments/*.ts
+!.src/environments/environment.prod.ts
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Angular build artifacts
+.angular/cache
+.angular/config.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# NPM package lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Misc
+coverage/
+lib-cov/
+.nyc_output/
+*.lcov
+
+# Firebase
+.firebase/
+.firebaserc
+
+# Optional - ignore browserstack cache
+.browserstack
+
+# Optional - if using Cypress
+/cypress/videos/
+/cypress/screenshots/

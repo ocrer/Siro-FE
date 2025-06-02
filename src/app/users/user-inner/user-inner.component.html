@@ -1,0 +1,448 @@
+<h1>Gestión No. {{ solicitud?.customuser_id }} - 
+    {{ solicitud?.tipo_cuenta ? (solicitud?.tipo_cuenta == 'PI' ? 'Persona Individual' : 'Persona Jurídica') : '' }}
+  </h1>
+  
+  <form>
+    <div class="row pt-4">
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          
+          <label class="form-label">Primer Nombre</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            id="primer_nombre" 
+            [ngModel]="solicitud?.primer_nombre" 
+            (ngModelChange)="solicitud.primer_nombre = $event" 
+            name="primer_nombre" 
+            placeholder="Primer Nombre"
+          >
+  
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-4 col-lg-4">
+          <label class="form-label">Segundo Nombre</label>
+          <input readonly 
+            type="text"
+            class="form-control disabled-custom-input" 
+            id="segundo_nombre"
+            [ngModel]="solicitud?.segundo_nombre" 
+            (ngModelChange)="solicitud.segundo_nombre = $event" 
+            name="segundo_nombre"
+            placeholder="Segundo Nombre" 
+          >
+      </div>
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label for="viceministerio" class="form-label">Otros Nombres</label>
+          <input readonly 
+            type="text"
+            class="form-control disabled-custom-input" 
+            id="otros_nombres"
+            [ngModel]="solicitud?.otros_nombres" 
+            (ngModelChange)="solicitud.otros_nombres = $event" 
+            name="otros_nombres"
+            placeholder="Otros Nombres" 
+          >
+        </div>
+      </div>
+    </div>
+  
+    <div class="row pt-4">
+      <!-- Primer Apellido -->
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label class="form-label">Primer Apellido</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.primer_apellido" 
+            (ngModelChange)="solicitud.primer_apellido = $event" 
+            name="primer_apellido" 
+            placeholder="Primer Apellido"
+          >
+        </div>
+      </div>
+  
+      <!-- Segundo Apellido -->
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label class="form-label">Segundo Apellido</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.segundo_apellido" 
+            (ngModelChange)="solicitud.segundo_apellido = $event" 
+            name="segundo_apellido" 
+            placeholder="Segundo Apellido"
+          >
+        </div>
+      </div>
+  
+      <!-- Apellido de Casada -->
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label class="form-label">Apellido de Casada</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.apellido_casada" 
+            (ngModelChange)="solicitud.apellido_casada = $event" 
+            name="apellido_casada" 
+            placeholder="Apellido de Casada"
+          >
+        </div>
+      </div>
+    </div>
+  
+    <div class="row pt-4">
+      <!-- Nacionalidad -->
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label class="form-label">Nacionalidad</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.nacionalidad" 
+            (ngModelChange)="solicitud.nacionalidad = $event" 
+            name="nacionalidad" 
+            placeholder="Nacionalidad"
+          >
+        </div>
+      </div>
+  
+      <!-- NIT -->
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label class="form-label">NIT</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.nit" 
+            (ngModelChange)="solicitud.nit = $event" 
+            name="nit" 
+            placeholder="NIT"
+          >
+        </div>
+      </div>
+  
+      <!-- Correo Electrónico -->
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label class="form-label">Correo Electrónico</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.email" 
+            (ngModelChange)="solicitud.email = $event" 
+            name="email" 
+            placeholder="Correo Electrónico"
+          >
+        </div>
+      </div>
+    </div>
+  
+    <div class="row pt-4">
+      <!-- DPI o CUI -->
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label class="form-label">DPI o CUI</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.dpi" 
+            (ngModelChange)="solicitud.dpi = $event" 
+            name="dpi" 
+            placeholder="DPI o CUI"
+          >
+        </div>
+      </div>
+  
+      <!-- Fecha de Vencimiento del DPI -->
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label class="form-label">Fecha de Vencimiento del DPI</label>
+          <input readonly 
+            type="date" 
+            class="form-control" 
+            [ngModel]="solicitud?.fecha_vencimiento_dpi" 
+            (ngModelChange)="solicitud.fecha_vencimiento_dpi = $event" 
+            name="fecha_vencimiento_dpi" 
+            placeholder="Fecha de Vencimiento del DPI"
+          >
+        </div>
+      </div>
+  
+      <!-- Número de Teléfono -->
+      <div class="col-sm-12 col-md-4 col-lg-4">
+        <div class="mb-3">
+          <label class="form-label">Número de Teléfono</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.numero_telefono" 
+            (ngModelChange)="solicitud.numero_telefono = $event" 
+            name="numero_telefono" 
+            placeholder="Número de Teléfono"
+          >
+        </div>
+      </div>
+    </div>
+  
+    <div class="row pt-4">
+      <!-- Dirección -->
+      <div class="col-sm-12 col-md-4 col-lg-4" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="mb-3">
+          <label class="form-label">Dirección</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.direccion1" 
+            (ngModelChange)="solicitud.direccion1 = $event" 
+            name="direccion1" 
+            placeholder="Dirección"
+          >
+        </div>
+      </div>
+    
+      <!-- Zona -->
+      <div class="col-sm-12 col-md-4 col-lg-4" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="mb-3">
+          <label class="form-label">Zona</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.zona1" 
+            (ngModelChange)="solicitud.zona1 = $event" 
+            name="zona1" 
+            placeholder="Zona"
+          >
+        </div>
+      </div>
+    
+      <!-- Municipio -->
+      <div class="col-sm-12 col-md-4 col-lg-4" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="mb-3">
+          <label class="form-label">Municipio</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.municipio1" 
+            (ngModelChange)="solicitud.municipio1 = $event" 
+            name="municipio1" 
+            placeholder="Municipio"
+          >
+        </div>
+      </div>
+    </div>
+    
+    <div class="row pt-4">
+      <!-- Departamento -->
+      <div class="col-sm-12 col-md-4 col-lg-4" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="mb-3">
+          <label class="form-label">Departamento</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.departamento1" 
+            (ngModelChange)="solicitud.departamento1 = $event" 
+            name="departamento1" 
+            placeholder="Departamento"
+          >
+        </div>
+      </div>
+    
+      <!-- Dirección para recibir notificaciones -->
+      <div class="col-sm-12 col-md-8 col-lg-8" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="mb-3">
+          <label class="form-label">Dirección para recibir notificaciones</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.direccion_notificaciones1" 
+            (ngModelChange)="solicitud.direccion_notificaciones1 = $event" 
+            name="direccion_notificaciones1" 
+            placeholder="Dirección para recibir notificaciones"
+          >
+        </div>
+      </div>
+    </div>
+  
+    <div class="row pt-4">
+      <!-- Colegio -->
+      <div class="col-sm-12 col-md-4 col-lg-4" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="mb-3">
+          <label class="form-label">Colegio</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.colegio" 
+            (ngModelChange)="solicitud.colegio = $event" 
+            name="colegio" 
+            placeholder="Colegio"
+          >
+        </div>
+      </div>
+    
+      <!-- Profesión -->
+      <div class="col-sm-12 col-md-4 col-lg-4" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="mb-3">
+          <label class="form-label">Profesión</label>
+          <input readonly 
+            type="text" 
+            class="form-control" 
+            [ngModel]="solicitud?.colegio1" 
+            (ngModelChange)="solicitud.colegio1 = $event" 
+            name="colegio1" 
+            placeholder="Profesión"
+          >
+        </div>
+      </div>
+    
+      <!-- Número Colegiado -->
+      <div class="col-sm-12 col-md-4 col-lg-4" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="mb-3">
+          <label class="form-label">No. Colegiado</label>
+          <div class="input-group">
+            <input readonly 
+              type="text" 
+              class="form-control" 
+              [ngModel]="solicitud?.numero_colegiado1" 
+              (ngModelChange)="solicitud.numero_colegiado1 = $event" 
+              name="numero_colegiado1" 
+              placeholder="No. Colegiado"
+            >
+            <button class="btn btn-info btn-sm" (click)="validarColegiado(solicitud.numero_colegiado1)">
+              <i class="fa fa-info"></i>
+            </button>
+          </div>
+          <div *ngIf="colegiadoInfo" class="small mt-1 text-muted">
+            {{ colegiadoInfo.nombre }}
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <h1>Documentos Requisitos</h1>
+  
+    <div class="row pt-4">
+      <!-- Documento DPI o CUI -->
+      <div class="col-lg-6">
+        <div class="btn btn-outline btn-outline-dashed btn-outline-default p-3 d-flex justify-content-between align-items-center mb-10">
+          <!-- Contenedor para el texto -->
+          <div class="text-start">
+            <span class="text-gray-900 fw-bolder fs-4 mb-2">DPI o CUI</span>
+          </div>
+          <span class="badge" [ngClass]="obtenerClaseEstadoDocumento(solicitud?.dpi_doc_valido)">{{ obtenerEstadoDocumento(solicitud?.dpi_doc_valido) }}</span>
+          <div class="btn-group" role="group">
+            <button 
+              type="button" 
+              class="btn btn-primary btn-sm" 
+              (click)="verArchivo(documentUrls.dpi_doc)"
+              [disabled]="!solicitud?.dpi_doc_valido || solicitud?.dpi_doc_valido === 'R'"
+            >
+            <i class="fa-solid fa-eye"></i></button>
+            <button 
+              type="button" 
+              class="btn btn-success btn-sm" 
+              (click)="aprobarArchivo(solicitud, 'dpi_doc')"
+              [disabled]="!solicitud?.dpi_doc_valido || solicitud?.dpi_doc_valido === 'R' || solicitud?.dpi_doc_valido === 'A'"
+            >
+            <i class="fa-solid fa-check"></i></button>
+            <button 
+              type="button" 
+              class="btn btn-danger btn-sm" 
+              (click)="rechazarArchivo(solicitud, 'dpi_doc')"
+              [disabled]="!solicitud?.dpi_doc_valido || solicitud?.dpi_doc_valido === 'R'"
+            >
+            <i class="fa-solid fa-x"></i></button>
+          </div>
+        </div>
+      </div>
+      
+      
+  
+      <!-- Documento RTU -->
+      <div class="col-lg-6">
+        <div class="btn btn-outline btn-outline-dashed btn-outline-default p-3 d-flex justify-content-between align-items-center mb-10">
+          <div class="text-start">
+            <span class="text-gray-900 fw-bolder fs-4 mb-2">RTU</span>
+          </div>
+          <span class="badge" [ngClass]="obtenerClaseEstadoDocumento(solicitud?.rtu_doc_valido)">{{ obtenerEstadoDocumento(solicitud?.rtu_doc_valido) }}</span>
+          <div class="btn-group" role="group">
+            <button 
+              type="button" 
+              class="btn btn-primary btn-sm" 
+              (click)="verArchivo(documentUrls.rtu_doc)"
+              [disabled]="!solicitud?.rtu_doc_valido || solicitud?.rtu_doc_valido === 'R'"
+            ><i class="fa-solid fa-eye"></i></button>
+            <button 
+              type="button" 
+              class="btn btn-success btn-sm" 
+              (click)="aprobarArchivo(solicitud, 'rtu_doc')"
+              [disabled]="!solicitud?.rtu_doc_valido || solicitud?.rtu_doc_valido === 'R'  || solicitud?.rtu_doc_valido === 'A'"
+            ><i class="fa-solid fa-check"></i></button>
+            <button 
+              type="button" 
+              class="btn btn-danger btn-sm" 
+              (click)="rechazarArchivo(solicitud, 'rtu_doc')"
+              [disabled]="!solicitud?.rtu_doc_valido || solicitud?.rtu_doc_valido === 'R'"
+            ><i class="fa-solid fa-x"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row pt-4">
+      <!-- Colegiado -->
+      <div class="col-lg-6" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="btn btn-outline btn-outline-dashed btn-outline-default p-3 d-flex justify-content-between align-items-center mb-10">
+          <div class="text-start">
+            <span class="text-gray-900 fw-bolder fs-4 mb-2">Colegiado</span>
+          </div>
+          <span class="badge" [ngClass]="obtenerClaseEstadoDocumento(solicitud?.colegiado_doc_valido)">{{ obtenerEstadoDocumento(solicitud?.colegiado_doc_valido) }}</span>
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-primary btn-sm" (click)="verArchivo(documentUrls.colegiado_doc)"><i class="fa-solid fa-eye"></i></button>
+            <button type="button" class="btn btn-success btn-sm" (click)="aprobarArchivo(solicitud, 'colegiado_doc')"><i class="fa-solid fa-check"></i></button>
+            <button type="button" class="btn btn-danger btn-sm" (click)="rechazarArchivo(solicitud, 'colegiado_doc')"><i class="fa-solid fa-x"></i></button>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Registro -->
+      <div class="col-lg-6" *ngIf="solicitud?.tipo_cuenta == 'PJ'">
+        <div class="btn btn-outline btn-outline-dashed btn-outline-default p-3 d-flex justify-content-between align-items-center mb-10">
+          <div class="text-start">
+            <span class="text-gray-900 fw-bolder fs-4 mb-2">Registro</span>
+          </div>
+          <span class="badge" [ngClass]="obtenerClaseEstadoDocumento(solicitud?.registro_doc_valido)">{{ obtenerEstadoDocumento(solicitud?.registro_doc_valido) }}</span>
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-primary btn-sm" (click)="verArchivo(documentUrls.registro_doc)"><i class="fa-solid fa-eye"></i></button>
+            <button type="button" class="btn btn-success btn-sm" (click)="aprobarArchivo(solicitud, 'registro_doc')"><i class="fa-solid fa-check"></i></button>
+            <button type="button" class="btn btn-danger btn-sm" (click)="rechazarArchivo(solicitud, 'registro_doc')"><i class="fa-solid fa-x"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div class="text-body-secondary text-center">
+      <div class="row justify-content-center">
+        <div class="col-2">
+          <button type="button" 
+          class="btn btn-primary" 
+          (click)="activarUsuariosSeleccionados(solicitud)"
+          [disabled]="debeDeshabilitarBoton(solicitud)">
+            Validar
+          </button>
+        </div>
+        <div class="col-2">
+          <button type="button" 
+          class="btn btn-secondary" 
+          (click)="rechazarUsuariosSeleccionados(solicitud)"
+          [disabled]="deshabilitarRechazo(solicitud)">
+            No validar
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+  

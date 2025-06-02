@@ -1,0 +1,947 @@
+<div *ngIf="formSubmitted" class="loading-screen">
+    <div class="mensaje fs-3">
+        <div>Enviando solicitud, espere un momento. No recargue la página o se salga hasta recibir la confirmación...</div>
+        <div class="spinner-border text-primary mt-3" role="status"></div>
+    </div>
+</div>
+<div class="contenedor-pagina m-auto mt-2">
+    <div class="white-card w-100 mb-3 d-flex gap-3 justify-content-between p-2">
+        <div class="d-flex gap-2">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Buscar solicitud..." [(ngModel)]="searchQuery">
+
+                <button class="btn btn-secondary d-block d-md-none" (click)="applySearch()">
+                    <i class="fa-solid fa-magnifying-glass me-0"></i>
+                </button>
+                <button class="btn btn-secondary d-none d-md-block" (click)="applySearch()">
+                    <i class="fa-solid fa-magnifying-glass"></i>Buscar
+                </button>
+
+                <select #folioSelect class="form-select" (change)="onFolioTypeChange($event)">
+                    <option *ngFor="let type of folioTypes" [value]="type.value">{{ type.label }}</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row mb-md-4 gx-0">
+        <div class="col-lg-3 col-12" *ngIf="(!(solicitudEnfocada) || innerWidth > 992)">
+            <div class="white-card p-0 rounded-0 bg-transparent">
+                <div class="rounded-top d-flex flex-row p-0 tab-bar">
+                    <button class="btn tab" [disabled]="vistaPendientes"
+                        (click)="setVista('pendientes')">Pendientes</button>
+                    <button class="btn tab" [disabled]="vistaConfirmados"
+                        (click)="setVista('confirmados')">Terminados</button>
+                </div>
+
+
+                <div class="bandeja rounded-start" (scroll)="scrollBandeja($event)">
+                    <div class="w-100 mt-3 text-center" *ngIf="cargandoSolicitudes">
+                      <div class="label fs-3 mb-3">Cargando solicitudes...</div>
+                      <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                        <span class="visually-hidden">Loading...</span>
+                      </div>
+                    </div>
+
+                    <div *ngIf="!cargandoSolicitudes">
+                      <div class="w-100 mt-3 text-center p-3" *ngIf="solicitudesBandeja.length == 0">
+                        <div class="label fs-3 mb-3">Todavía no hay solicitudes para mostrar aquí</div>
+                        <i class="fa-regular fa-paper-plane fs-2 label"></i>
+                      </div>
+
+                      <button class="btn btn-bandeja d-flex flex-row w-100 mb-2"
+                        *ngFor="let solicitud of solicitudesBandeja" (click)="clickBandeja(solicitud)"
+                        [disabled]="(solicitudEnfocada && solicitud.id == solicitudEnfocada.id) || (pedidoGuardado && solicitud.id == pedidoGuardado.id)">
+                        <div class="d-flex flex-column gap-1 badge-tray">
+                          <i class="fa-solid fa-envelope text-primary" *ngIf="esEditable(solicitud)"></i>
+                          <i class="fa-solid fa-envelope opacity-50" *ngIf="!esEditable(solicitud)"></i>
+                        </div>
+
+                        <div class="name-tray text-start">
+                          <div class="d-flex">
+                            <div class="flex-grow-1 text-truncate text-start" *ngIf="solicitud.id">
+                              {{solicitud.solicitante?.first_name}} {{solicitud.solicitante?.last_name}}</div>
+                            <div class="text-end opacity-50 text-nowrap ms-1">
+                              {{fechaService.getFechaHoraFancy(solicitud.created_at)}}</div>
+                          </div>
+                          <div class="label text-truncate">{{solicitud.rates![0]?.residencia?.departamento}}</div>
+                          <div class="label text-truncate"> (Estado {{solicitud.status_detalle?.id}})
+                            {{solicitud.status_detalle?.descripcion}}</div>
+                        </div>
+                      </button>
+
+                      <!-- Controles de paginación -->
+                      <div class="d-flex justify-content-between align-items-center mt-3 p-2 bg-light rounded">
+                        <div>
+                          <span class="me-2">Items por página:</span>
+                          <select class="form-select form-select-sm d-inline-block w-auto"
+                                  [(ngModel)]="itemsPerPage"
+                                  (change)="cambiarItemsPorPagina($event)">
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                          </select>
+                        </div>
+
+                        <div class="text-center">
+                          <span class="me-2">Página {{currentPage}} de {{totalPages}}</span>
+                          <span class="me-2">(Total: {{totalItems}} items)</span>
+                        </div>
+
+                        <div>
+                          <button class="btn btn-sm btn-outline-primary me-2"
+                                  (click)="cambiarPagina(1)"
+                                  [disabled]="currentPage === 1">
+                            <i class="fas fa-angle-double-left"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-primary me-2"
+                                  (click)="cambiarPagina(currentPage - 1)"
+                                  [disabled]="currentPage === 1">
+                            <i class="fas fa-angle-left"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-primary me-2"
+                                  (click)="cambiarPagina(currentPage + 1)"
+                                  [disabled]="currentPage === totalPages">
+                            <i class="fas fa-angle-right"></i>
+                          </button>
+                          <button class="btn btn-sm btn-outline-primary"
+                                  (click)="cambiarPagina(totalPages)"
+                                  [disabled]="currentPage === totalPages">
+                            <i class="fas fa-angle-double-right"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                 </div>
+
+
+
+
+            </div>
+        </div>
+        <div class="col-lg-9 col-12" *ngIf="solicitudEnfocada || innerWidth > 991.98" style="border-color: red">
+            <div class="white-card p-0 h-100 panel">
+                <div class="mt-5 text-center text-secondary-emphasis opacity-75 fs-1" *ngIf="!solicitudEnfocada">
+                    <div *ngIf="!cargandoPanel">
+                        <div>Selecciona una solicitud para gestionarla</div>
+                        <i class="fa-regular fa-file fs-0 mt-3"></i>
+                    </div>
+                </div>
+
+                <div class="text-center" *ngIf="cargandoPanel">
+                    <div class="opacity-75 fs-3 mb-3 mt-5">Cargando solicitud...</div>
+                    <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+
+                <div *ngIf="solicitudEnfocada && !cargandoPanel" [ngbCollapse]="panelColapsado">
+                    <div class="bg-main-subtle p-3 pb-0">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="d-flex gap-2 align-items-center">
+                                <h4 class="text-main mb-0">Solicitante: {{solicitudEnfocada.solicitante?.first_name}}
+                                    {{solicitudEnfocada.solicitante?.last_name}}
+                                </h4>
+                                <h4 class="bg-main text-white p-2 rounded opacity-75 mb-0">
+                                    {{getTipoPersona(solicitudEnfocada.solicitante!.solicitant_type)}}
+                                </h4>
+                            </div>
+                            <i class="fa-solid fa-xmark text-main fs-3 ms-2" (click)="resetPanel()"></i>
+                        </div>
+                        <div class="d-flex justify-content-start align-items-center gap-2 overflow-x-auto">
+                            <button (click)="setVistaPanel('info')" [disabled]="vistaPanel == 'info'"
+                                class="btn btn-tab-panel rounded-0 rounded-top">
+                                Información
+                            </button>
+                            <button (click)="setVistaPanel('acciones')"
+                                [disabled]="vistaPanel == 'acciones' || vistaPanel == 'form-seg' || vistaPanel == 'form-obs'"
+                                class="btn btn-tab-panel rounded-0 rounded-top">
+                                Flujo y acciones
+                            </button>
+                            <button (click)="setVistaPanel('pagos')"
+                                [disabled]="vistaPanel == 'pagos' || vistaPanel == 'form-movimiento' || vistaPanel == 'form-pago'"
+                                class="btn btn-tab-panel rounded-0 rounded-top">
+                                Pagos
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="p-3" [ngbCollapse]="vistaPanel != 'acciones'">
+                            <div class="d-flex gap-2 mb-2" *ngIf="esEditable(solicitudEnfocada)">
+                                <button class="btn btn-secondary w-100" (click)="setFormObservacion()"
+                                    *ngIf="!esEstadoExterno()">
+                                    <i class="fa-solid fa-note-sticky"></i>Agregar observación
+                                </button>
+                                <button class="btn btn-secondary w-100" (click)="setFormSeguimiento()">
+                                    <i class="fa-solid fa-file-lines"></i>Registrar seguimiento
+                                </button>
+                                <button class="btn btn-primary w-100"
+                                    *ngIf="!solicitudEnfocada.status_detalle?.es_status_abierto">
+                                    <i class="fa-solid fa-file-lines"></i>Compartir asignación
+                                </button>
+                                <button class="btn btn-primary w-100" *ngIf="esEstadoExterno()"
+                                    (click)="redirectClick('editar-solicitud', solicitudEnfocada.id)">
+                                    <i class="fa-solid fa-pen-to-square"></i>Editar solicitud
+                                </button>
+                                <button class="btn btn-primary w-100" (click)="devolverSolicitante()"
+                                    *ngIf="!esEstadoExterno()">
+                                    <i class="fa-solid fa-rotate-left"></i>Devolver a solicitante
+                                </button>
+                                <button class="btn btn-danger w-100" (click)="setPasoAnterior()"
+                                    [disabled]="!statusAnterior" *ngIf="!esEstadoExterno()">
+                                    Devolver a anterior<i class="fa-regular fa-circle-left me-0 ms-2"></i>
+                                </button>
+                                <button class="btn btn-success w-100" (click)="setPasoSiguiente()"
+                                    [disabled]="deshabilitarAsignar()" *ngIf="!esEstadoExterno()">
+                                    <i class="fa-regular fa-circle-right"></i>Enviar a siguiente
+                                </button>
+                                <button class="btn btn-success w-100" (click)="setPasoSiguiente()"
+                                    *ngIf="esEstadoExterno() && solicitudEnfocada.status != '0'">
+                                    <i class="fa-regular fa-circle-right"></i>Enviar
+                                </button>
+                                <button class="btn btn-success w-100" (click)="enviarDesdeExterno()"
+                                    *ngIf="esEstadoExterno() && solicitudEnfocada.status == '0'">
+                                    <i class="fa-regular fa-circle-right"></i>Enviar
+                                </button>
+                            </div>
+                            <div class="bg-secondary-subtle p-2 text-center text-secondary mb-2 rounded"
+                                *ngIf="!esEditable(solicitudEnfocada) && solicitudEnfocada.status_detalle!.visible_rol != 10">
+                                <i class="fa-solid fa-circle-info me-2"></i>La solicitud está siendo gestionada por
+                                {{getNombreRol(solicitudEnfocada.status_detalle?.visible_rol!)}} de
+                                {{getUserDepartamento(solicitudEnfocada.status_detalle?.visible_departamento!)}}
+                                actualmente.
+                            </div>
+                            <div class="bg-secondary-subtle p-2 text-center text-secondary mb-2 rounded"
+                                *ngIf="!esEditable(solicitudEnfocada) && solicitudEnfocada.status_detalle!.visible_rol == 10">
+                                <i class="fa-solid fa-circle-info me-2"></i>La solicitud está siendo gestionada por el
+                                solicitante actualmente.
+                            </div>
+                            <div class="label my-2" *ngIf="solicitudEnfocada.sede_asignada">Esta solicitud fue asignada a {{getNombreRol(solicitudEnfocada.sede_asignada)}}.</div>
+                            <div class="col-lg-12">
+                                <h5>Observaciones de esta solicitud</h5>
+                                <table class="table table-striped border">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 8rem;">Fecha añadida</th>
+                                            <th>Autor</th>
+                                            <th>Observación</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let observacion of solicitudEnfocada.observaciones">
+                                            <td>{{fechaService.getFechaHoraNum(observacion.fecha!)}}</td>
+                                            <td>{{getNombreUsuario(observacion.id_usuario!)}}</td>
+                                            <td>{{observacion.contenido}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3" class="text-center"
+                                                *ngIf="solicitudEnfocada.observaciones?.length == 0">
+                                                Todavía no se han agregado observaciones a esta solicitud...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-flex gap-2 mb-2">
+                                <button class="btn btn-panel w-100 fw-semibold" (click)="setLista('historial')"
+                                    [disabled]="vistaLista == 'historial'">
+                                    Historial de gestiones
+                                </button>
+                                <button class="btn btn-panel w-100 fw-semibold" (click)="setLista('seguimientos')"
+                                    [disabled]="vistaLista == 'seguimientos'">
+                                    Seguimientos
+                                </button>
+                            </div>
+                            <div [ngbCollapse]="vistaLista != 'historial'">
+                                <h5>Historial de esta solicitud</h5>
+                                <table class="table table-striped border">
+                                    <thead>
+                                        <tr>
+                                            <th>Enviado al estado</th>
+                                            <th>Fecha de envío</th>
+                                            <th>Enviado por</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let historial of solicitudEnfocada.historial_status">
+                                            <td>{{historial.status}}</td>
+                                            <td>{{fechaService.getFechaHoraNum(historial.fecha)}}</td>
+                                            <td>{{getNombreUsuario(historial.id_usuario)}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                               <div class="max-w-100 overflow-x-scroll">
+                                    <ejs-gantt id="ganttDefault" height="430px" [dataSource]="ganttData"
+                                        [taskFields]="taskFields" [gridLines]="'Both'"></ejs-gantt>
+                                </div>
+
+                            </div>
+
+                            <div [ngbCollapse]="vistaLista != 'seguimientos'">
+                                <h5>Seguimientos de esta solicitud</h5>
+                                <table class="table table-striped border">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 8rem;">Fecha</th>
+                                            <th>Editado por</th>
+                                            <th>Título</th>
+                                            <th>Descripción</th>
+                                            <th>Documento</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let seguimiento of solicitudEnfocada.seguimientos">
+                                            <td>{{fechaService.getFechaHoraNum(seguimiento.fecha!)}}</td>
+                                            <td>{{getNombreUsuario(seguimiento.id_usuario)}}</td>
+                                            <td>{{seguimiento.asunto}}</td>
+                                            <td>{{seguimiento.contenido}}</td>
+                                            <td class="text-center" *ngIf="seguimiento.documentos.length > 0">
+                                                <div class="d-flex justify-content-center gap-2">
+                                                  <button class="btn btn-primary btn-sm"
+                                                      *ngIf="seguimiento.documentos.length > 0"
+                                                      (click)="abrirDocumento(seguimiento.documentos[0])">
+                                                      <i class="fa-solid fa-arrow-up-right-from-square me-0"></i>
+                                                  </button>
+                                                  <button class="btn btn-danger btn-sm"
+                                                      *ngIf="seguimiento.documentos.length > 0"
+                                                      (click)="eliminarDocumento(seguimiento.documentos[0], solicitudEnfocada, seguimiento)">
+                                                      Eliminar
+                                                  </button>
+                                                </div>
+                                              </td>
+                                            <td *ngIf="seguimiento.documentos.length == 0"></td>
+                                        </tr>
+                                        <tr *ngIf="solicitudEnfocada.seguimientos?.length == 0">
+                                            <td colspan="5" class="text-center">
+                                                Todavía no se han registrado seguimientos en esta solicitud...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="p-3" [ngbCollapse]="vistaPanel != 'info'">
+                            <div class="d-flex justify-content-between mb-2">
+                                <div class="label">solicitud {{solicitudEnfocada.id}}</div>
+                                <div class="label">creada el
+                                    {{fechaService.getFechaHoraNum(solicitudEnfocada.created_at)}}</div>
+                            </div>
+
+                            <!-- Datos del solicitante principal -->
+<!-- Main Applicant Section -->
+<!-- <div *ngIf="mainApplicant" class="card mb-3">
+    <div class="card-header">
+      <h4>Datos del Solicitante Principal</h4>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <tbody>
+          <tr>
+            <td>Nombre</td>
+            <td>{{ mainApplicant.first_name }} {{ mainApplicant.last_name }}</td>
+          </tr>
+          <tr>
+            <td>Correo electrónico</td>
+            <td>{{ mainApplicant.email }}</td>
+          </tr>
+          <tr>
+            <td>NIT</td>
+            <td>{{ mainApplicant.nit }}</td>
+          </tr>
+          <tr>
+            <td>No. Teléfono</td>
+            <td>{{ mainApplicant.telephone }}</td>
+          </tr>
+          <ng-container *ngIf="mainApplicant.address">
+            <tr>
+              <td>Zona</td>
+              <td>{{ mainApplicant.address.zone }} de {{ mainApplicant.address.municipio }}, {{ mainApplicant.address.departamento }}</td>
+            </tr>
+            <tr>
+              <td>Avenida/calle</td>
+              <td>{{ mainApplicant.address.avenue }}</td>
+            </tr>
+            <tr>
+              <td>No. de Apto/Casa</td>
+              <td>{{ mainApplicant.address.no_apto }}</td>
+            </tr>
+            <tr>
+              <td>Finca/Parcela</td>
+              <td>{{ mainApplicant.address.finca }}</td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div> -->
+
+  <!-- Other Applicants Section -->
+  <div *ngIf="solicitantsBucket.length > 0">
+    <div *ngFor="let solicitant of solicitantsBucket" class="card mb-3">
+      <div class="card-header">
+        <h6>{{ getTipoSolicitante(solicitant.solicitant_type) }}</h6>
+      </div>
+      <div class="card-body">
+        <table class="table table-striped">
+          <tbody>
+            <tr>
+              <td>Nombre</td>
+              <td>{{ solicitant.first_name }} {{ solicitant.last_name }}</td>
+            </tr>
+            <tr *ngIf="solicitant.dpi !== null">
+              <td>DPI</td>
+              <td>{{ solicitant.dpi }}</td>
+            </tr>
+            <tr *ngIf="solicitant.passport !== null">
+              <td>Pasaporte</td>
+              <td>{{ solicitant.passport }}</td>
+            </tr>
+            <tr>
+            <td>Correo electrónico</td>
+            <td>{{ solicitant.email }}</td>
+            </tr>
+            <tr>
+              <td>NIT</td>
+              <td>{{ solicitant.nit }}</td>
+            </tr>
+            <tr>
+              <td>No. teléfono</td>
+              <td>{{ solicitant.telephone }}</td>
+            </tr>
+            <tr>
+                <td>País de nacimiento</td>
+                <td>{{ solicitant.birth_country }}</td>
+            </tr>
+            <tr>
+                <td>Nacionalidad</td>
+                <td>{{ solicitant.nationality }}</td>
+            </tr>
+
+            <ng-container *ngIf="solicitant.address">
+              <tr>
+                <td>Zona</td>
+                <td>{{ solicitant.address.zone }} de {{ getMunicipalityName(solicitant.address.residence_municipality) }}, {{ getDepartmentName(solicitant.address.department_residence) }}</td>
+              </tr>
+              <tr>
+                <td>Avenida/calle</td>
+                <td>{{ solicitant.address.avenue }}</td>
+              </tr>
+              <tr>
+                <td>No. de Apto/Casa</td>
+                <td>{{ solicitant.address.no_apto }}</td>
+              </tr>
+              <tr>
+                <td>Finca/Parcela</td>
+                <td>{{ solicitant.address.finca }}</td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+
+                            <!-- QA Siro 14. -->
+                        <div class="card mb-3">
+                            <div class="card-header">
+                            <h5>Información del inmueble</h5>
+                            </div>
+                            <table class="table table-striped border">
+                            <tbody>
+                                <tr>
+                                <td>Zona</td>
+                                <td>{{ direccionInmueble[0]?.zone || 'Información no disponible'}} de
+                                    {{ getMunicipalityName(direccionInmueble[0]?.residence_municipality) || 'Información no disponible' }},
+                                    {{ getDepartmentName(direccionInmueble[0]?.department_residence) || 'Información no disponible' }}
+                                </td>
+                                </tr>
+                                <tr>
+                                <td>Avenida/calle</td>
+                                <td>
+                                    {{ direccionInmueble[0]?.avenue || 'Información no disponible'}}
+                                    {{ direccionInmueble[0]?.colonia || 'Información no disponible'}}
+                                </td>
+                                </tr>
+                                <tr>
+                                <td>No. de Apto/Casa</td>
+                                <td>{{ direccionInmueble[0]?.no_apto || 'Información no disponible'}}</td>
+                                </tr>
+                                <tr>
+                                <td>Finca/Parcela</td>
+                                <td>{{ direccionInmueble[0]?.finca || 'Información no disponible' }}</td>
+                                </tr>
+                            </tbody>
+                            </table>
+                        </div>
+                             <!-- QA Siro 14. ends -->
+
+                             <!-- QA Siro 5. -->
+                             <div *ngIf="folioTipoTramite?.tipo_tramite === 'C'" class="card mb-3">
+                                <div class="card-header">
+                                <h5>Detalles de Cesión</h5>
+                                </div>
+                                <table class="table table-striped border">
+                                    <tbody *ngFor="let detalle of details">
+                                        <tr>
+                                            <td style="width: 35%;">Escritura Pública No</td>
+                                            <td>{{ detalle.escritura_publica_no }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Colegiado No</td>
+                                            <td>{{ detalle.colegiado_no }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Notario</td>
+                                            <td>{{ detalle.notario }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Fecha</td>
+                                            <td>{{ detalle.fecha | date }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Derechos Otorgados</td>
+                                            <td>{{ detalle.derechos_otorgados }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Contrato que vence el</td>
+                                            <td>{{ detalle.contrato_vencimiento }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Exp. Anterior No</td>
+                                            <td>{{ detalle.exp_anterior_no }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Arrendamiento</td>
+                                            <td>{{ detalle.arrendamiento_compraventa ? 'Con mejoras' : 'Sin mejoras' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dirección del Inmueble</td>
+                                            <td>{{ detalle.direccion }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>No. de Apto/Casa</td>
+                                            <td>{{ detalle.no_apto }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Zona</td>
+                                            <td>{{ detalle.zona }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Colonia</td>
+                                            <td>{{ detalle.colonia }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Municipio</td>
+                                            <td>{{ getMunicipalityName(detalle.municipio) }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Departamento</td>
+                                            <td>{{ getDepartmentName(detalle.departamento) }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Finca/Parcela</td>
+                                            <td>{{ detalle.finca_parcela }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Área Total</td>
+                                            <td>{{ detalle.area_total }} m²</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                             </div>
+
+                             <!-- <div *ngIf folioTipoTramite?.tipo_tramite = 'A'></div> -->
+
+                             <div *ngIf="folioTipoTramite?.tipo_tramite === 'S'" class="card mb-3">
+                                <!-- Sucesion Details Table -->
+                                <div *ngIf="details?.sucesionData?.length">
+                                    <div class="card-header">
+                                    <h5>Detalles de Sucesión</h5>
+                                    </div>
+                                    <table class="table table-striped border">
+                                    <tbody *ngFor="let detalle of details.sucesionData">
+                                        <tr>
+                                        <td style="width: 35%;">Colegiado No</td>
+                                        <td>{{ detalle.colegiado_no }}</td>
+                                        </tr>
+                                        <tr>
+                                        <td>Emitido por</td>
+                                        <td>{{ detalle.emitido_por }}</td>
+                                        </tr>
+                                        <tr>
+                                        <td>Fecha</td>
+                                        <td>{{ detalle.fecha | date }}</td>
+                                        </tr>
+                                        <tr>
+                                        <td>Heredero Anterior</td>
+                                        <td>{{ detalle.heredero_anterior }}</td>
+                                        </tr>
+                                        <tr>
+                                        <td>Juez</td>
+                                        <td>{{ detalle.juez ? 'Sí' : 'No' }}</td>
+                                        </tr>
+                                        <tr>
+                                        <td>Notario</td>
+                                        <td>{{ detalle.notario ? 'Sí' : 'No' }}</td>
+                                        </tr>
+                                        <tr>
+                                        <td>Órgano Jurisdiccional</td>
+                                        <td>{{ detalle.organo_jurisdiccional }}</td>
+                                        </tr>
+                                    </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Herederos (Additional Data) Table -->
+                                <div *ngIf="details?.herederosData?.length">
+                                    <h5>Herederos</h5>
+                                    <table class="table table-striped border">
+                                    <tbody *ngFor="let heredero of details.herederosData">
+                                        <tr>
+                                            <td>Nombre Completo</td>
+                                            <td>{{ heredero.full_name }}</td>
+                                        </tr>
+                                    </tbody>
+                                    </table>
+                                </div>
+                             </div>
+
+                             <div *ngIf="folioTipoTramite?.tipo_tramite === 'P'" class="card mb-3">
+                                <div class="card-header">
+                                <h5>Detalles de Prorroga</h5>
+                                </div>
+                                <table class="table table-striped border">
+                                    <tbody *ngFor="let detalle of details">
+                                        <tr>
+                                            <td style="width: 35%;">Escritura Pública No</td>
+                                            <td>{{ detalle.escritura_publica_no }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Colegiado No</td>
+                                            <td>{{ detalle.colegiado_no }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Notario</td>
+                                            <td>{{ detalle.notario }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Fecha</td>
+                                            <td>{{ detalle.fecha | date }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Fecha de Vencimiento</td>
+                                            <td>{{ detalle.fecha_vencimiento | date }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Días para Vencimiento</td>
+                                            <td>{{ detalle.dias_para_vencimiento }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dirección</td>
+                                            <td>{{ detalle.direccion }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>No. de Apto/Casa</td>
+                                            <td>{{ detalle.no_apto }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Zona</td>
+                                            <td>{{ detalle.zona }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Colonia</td>
+                                            <td>{{ detalle.colonia }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Municipio</td>
+                                            <td>{{ getMunicipalityName(detalle.municipio) }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Departamento</td>
+                                            <td>{{ getDepartmentName(detalle.departamento) }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Finca/Parcela</td>
+                                            <td>{{ detalle.finca_parcela }}</td>
+                                        </tr>
+                                </table>
+                            </div>
+
+                             <!-- QA Siro 5. ends -->
+
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="card p-2 mb-2"> <!-- Smaller card with less padding -->
+                                        <div class="card-header p-1">
+                                            <h5>Referencias personales</h5>
+                                        </div>
+                                        <table class="table table-striped border">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 8rem;">No. Teléfono</th>
+                                                    <th>Nombre</th>
+                                                    <th>Tipo</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let referencia of solicitudEnfocada.referencias">
+                                                    <td>{{referencia.telephone}}</td>
+                                                    <td>{{referencia.full_name}}</td>
+                                                    <td>{{ referencia.type === 'F' ? 'Familiar' : 'Personal' }}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="card p-2 mb-2"> <!-- Smaller card with less padding -->
+                                        <div class="card-header p-1">
+                                            <h5>Límites y montos del arrendamiento</h5>
+                                        </div>
+                                        <table class="table table-striped border">
+                                            <thead>
+                                                <tr>
+                                                    <th>Tipo</th>
+                                                    <th>Límite</th>
+                                                    <th>Finalidad</th>
+                                                    <th>Metro cuadrados</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let rate of solicitudEnfocada.rates">
+                                                    <td>{{ rate?.rate?.type_rate !== undefined ? typeRateMap[rate?.rate?.type_rate!] : 'Unknown' }}</td>
+                                                    <td>{{rate?.rate?.limit_rate}}</td>
+                                                    <td>{{rate?.rate?.rate}}</td>
+                                                    <td>{{rate?.amount}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <h5>Documentación</h5>
+                                    <div class="mt-3 mb-3">
+                                        <button class="btn btn-success" (click)="descargarConsolidado()">
+                                            Descargar consolidado de PDFs
+                                        </button>
+                                    </div>
+
+                                    <table class="table table-striped border">
+                                        <thead>
+                                            <tr>
+                                                <th>Tipo de documento</th>
+                                                <th>Enlace</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let archivo of solicitudEnfocada.files">
+                                                <td>{{getTipoDoc(archivo.content_type)}}</td>
+                                                <td>
+                                                    <button class="btn btn-primary" (click)="abrirDocumento(archivo)">
+                                                        <i class="fa-solid fa-arrow-up-right-from-square me-0"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3" [ngbCollapse]="vistaPanel != 'pagos'">
+                            <button class="btn btn-success w-100 mb-2"
+                                *ngIf="esEditable(solicitudEnfocada) && !solicitudEnfocada.cuenta!.id_solicitud && solicitudEnfocada.status_detalle?.id == '3.1'"
+                                (click)="crearCuentaBancaria()">
+                                <i class="fa-solid fa-folder-plus"></i>Generar expediente
+                            </button>
+                            <div *ngIf="!solicitudEnfocada.cuenta!.id_solicitud">
+                                <div class="p-4 label text-center fs-3">
+                                    Todavía no se ha generado un expediente de pago para esta solicitud.
+                                </div>
+                            </div>
+                            <div *ngIf="solicitudEnfocada.cuenta && solicitudEnfocada.cuenta!.id_solicitud">
+                                <button class="btn btn-primary w-100" *ngIf="solicitudEnfocada.user_id != usuario.id"
+                                    [disabled]="!esEditable(solicitudEnfocada)"
+                                    (click)="setVistaPanel('form-movimiento')">
+                                    <i class="fa-solid fa-money-bill-wave"></i>Agregar movimiento
+                                </button>
+                                <button class="btn btn-primary w-100" *ngIf="solicitudEnfocada.user_id == usuario.id"
+                                    [disabled]="!esEditable(solicitudEnfocada)" (click)="setVistaPanel('form-pago')">
+                                    <i class="fa-solid fa-money-bill-wave"></i>Agregar pago
+                                </button>
+                                <div class="label">Correlativo del expediente: {{solicitudEnfocada.cuenta.correlativo}}
+                                </div>
+                                <div class="p-4 label text-center fs-3"
+                                    *ngIf="!solicitudEnfocada.movimientos || solicitudEnfocada.movimientos.length == 0">
+                                    Todavía no hay ningún movimiento en esta solicitud.
+                                </div>
+                                <div *ngIf="solicitudEnfocada.movimientos && solicitudEnfocada.movimientos.length > 0">
+                                    <h4>Movimientos de esta solicitud</h4>
+                                    <table class="table table-striped border">
+                                        <thead>
+                                            <tr>
+                                                <th>Fecha</th>
+                                                <th>Movimiento</th>
+                                                <th>Monto</th>
+                                                <th>Saldo Restante</th>
+                                                <th>Descripción</th>
+                                                <th>Documento</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let movimiento of solicitudEnfocada.movimientos">
+                                                <td>{{fechaService.getFechaHoraNum(movimiento.fecha_pago)}}</td>
+                                                <td>{{getTipoMov(movimiento.id_tipo_pago!)}}</td>
+                                                <td>Q {{movimiento.monto}}</td>
+                                                <td>Q {{movimiento.historial_deuda?.saldo_actual}}</td>
+                                                <td>{{movimiento.historial_deuda?.descripcion}}</td>
+                                                <td class="text-center" *ngIf="movimiento.documento?.file">
+                                                    <button class="btn btn-primary"
+                                                        (click)="abrirDocumento(movimiento.documento!)">
+                                                        <i class="fa-solid fa-arrow-up-right-from-square me-0"></i>
+                                                    </button>
+                                                </td>
+                                                <td *ngIf="!movimiento.documento?.file"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-3" [ngbCollapse]="vistaPanel != 'form-movimiento'">
+                            <form [formGroup]="formPago" (ngSubmit)="crearPago()">
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <label>Tipo de movimiento:</label>
+                                        <select class="form-select" formControlName="id_tipo_pago">
+                                            <option value="" disabled>Selecciona una opción...</option>
+                                            <option *ngFor="let tipo of tiposPago" [value]="tipo.id_tipo_detalle_pago">
+                                                {{tipo.descripcion}}</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label>Monto:</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text">Q</span>
+                                            </div>
+                                            <input type="number" class="form-control" formControlName="monto">
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mb-2">
+                                        <label>Descripción: (opcional)</label>
+                                        <input type="text" class="form-control" formControlName="descripcion">
+                                    </div>
+                                    <div class="col d-flex justify-content-end gap-2">
+                                        <button type="button" class="btn btn-secondary" (click)="cancelarPago()">
+                                            Cancelar
+                                        </button>
+                                        <button class="btn btn-primary" [disabled]="!formPago.valid">
+                                            Guardar
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="p-3" [ngbCollapse]="vistaPanel != 'form-pago'">
+                            <form [formGroup]="formPago" (ngSubmit)="crearPago()">
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <label>Tipo de movimiento:</label>
+                                        <select class="form-select" formControlName="id_tipo_pago">
+                                            <option value="" disabled>Selecciona una opción...</option>
+                                            <option *ngFor="let tipo of tiposPagoCredito"
+                                                [value]="tipo.id_tipo_detalle_pago">
+                                                {{tipo.descripcion}}</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label>Monto:</label>
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text">Q</span>
+                                            </div>
+                                            <input type="number" class="form-control" formControlName="monto">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <label>Datos de la boleta:</label>
+                                        <input type="text" class="form-control" formControlName="descripcion">
+                                    </div>
+                                    <div class="col-6">
+                                        <label>Adjuntar archivo de constancia de pago:</label>
+                                        <input class="form-control" type="file" formControlName="archivo"
+                                            (change)="onFilePagoChange($event)" accept=".pdf">
+                                        <label>Tamaño máximo admitido: 10MB</label>
+                                    </div>
+                                    <div class="col d-flex justify-content-end gap-2">
+                                        <button type="button" class="btn btn-secondary" (click)="cancelarPago()">
+                                            Cancelar
+                                        </button>
+                                        <button class="btn btn-primary" [disabled]="!formPago.valid">
+                                            Guardar
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="p-3" [ngbCollapse]="vistaPanel != 'form-seg'">
+                            <form [formGroup]="formSeguimiento" (ngSubmit)="submitSeguimiento()">
+                                <h4>Nuevo Seguimiento</h4>
+                                <div class="row mb-2">
+                                    <div class="col-md-7 mb-2">
+                                        <label for="asunto">Título</label>
+                                        <input class="form-control" id="asunto" formControlName="asunto" type="text">
+                                    </div>
+                                    <div class="col-md-5 mb-2">
+                                        <label for="asunto">Adjuntar archivo</label>
+                                        <input class="form-control" type="file" formControlName="archivo"
+                                            (change)="onFileSeguimientoChange($event)" accept=".pdf">
+                                    </div>
+                                    <div class="col-md-12 mb-2">
+                                        <label for="contenido">Descripción</label>
+                                        <textarea class="form-control" id="contenido" formControlName="contenido"
+                                            type="text" rows="2"></textarea>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-secondary" type="button" (click)="setVistaPanel('acciones')">
+                                        <i class="fa-solid fa-circle-xmark"></i>Cancelar
+                                    </button>
+                                    <button class="btn btn-success">
+                                        <i class="fa-solid fa-circle-check"></i>Guardar seguimiento
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="p-3" [ngbCollapse]="vistaPanel != 'form-obs'">
+                            <form [formGroup]="formObservacion" (ngSubmit)="submitObservacion()">
+                                <h4>Nueva Observación</h4>
+                                <div class="row mb-2">
+                                    <div class="col-12">
+                                        <label for="contenido">Contenido</label>
+                                        <textarea class="form-control" id="contenido" formControlName="contenido"
+                                            type="text" rows="2"></textarea>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-secondary" type="button" (click)="setVistaPanel('acciones')">
+                                        <i class="fa-solid fa-circle-xmark"></i>Cancelar
+                                    </button>
+                                    <button class="btn btn-success">
+                                        <i class="fa-solid fa-circle-check"></i>Guardar observación
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

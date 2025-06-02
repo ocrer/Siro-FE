@@ -1,0 +1,171 @@
+.user-list-component {
+  .form-text {
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+
+    span {
+      font-size: 12.6px;
+      padding-bottom: 10px;
+      color: #000000;
+    }
+
+    input {
+      border: none;
+      background-color: #F8F8F8 !important;
+      border-radius: 4px;
+      width: 100%;
+      height: 27.34px;
+      color: #000000;
+    }
+
+    select {
+      border: none;
+      background-color: #F8F8F8 !important;
+      border-radius: 4px;
+      width: 100%;
+      height: 27.34px;
+      color: #000000;
+    }
+
+    .input[type="text"]::placeholder {
+      color: #626262 !important;
+      position: relative;
+      left: 10px;
+      font-size: 10.5px;
+      align-self: flex-start;
+    }
+
+    input:focus {
+      border-color: transparent;
+      box-shadow: none;
+      outline: none;
+    }
+  }
+
+  .button-custom-info {
+    border: none;
+    background-color: #164785;
+    color: #FFFFFF;
+    float: right;
+    
+    width: 100%;
+  }
+
+  .button-custom-info:hover {
+    background-color: #06387a;
+    color: #FFFFFF;
+  }
+
+  .button-custom-reset {
+    border: none;
+    background-color: #ecb709;
+    color: #ffffff;
+    float: right;
+    
+    width: 100%;
+  }
+
+  .button-custom-reset:hover {
+    background-color: #d8a705;
+    color: #ffffff;
+  }
+
+  .button-custom-active {
+    border: none;
+    background-color: #25be65;
+    color: #ffffff;
+    float: right;
+    
+    width: 100%;
+  }
+
+  .button-custom-active:hover {
+    background-color: #159c4d;
+    color: #ffffff;
+  }
+
+  .button-custom-alert {
+    border: none;
+    background-color: #e74c3c;
+    color: #FFFFFF;
+    float: right;
+    
+    width: 100%;
+  }
+
+  .button-custom-alert:hover {
+    background-color: #c0392b;
+    color: #FFFFFF;
+  }
+
+  .my-button-izquierda {
+    background-color: transparent;
+    border: 1px solid #42515A;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    padding: 4px;
+    cursor: pointer;
+  }
+
+  .my-button-derecha {
+    background-color: transparent;
+    border: 1px solid #42515A;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    padding: 4px;
+    cursor: pointer;
+  }
+
+  .my-button-centro {
+    background-color: transparent;
+    border: 1px solid #42515A;
+    border-radius: 5px;
+    padding: 4px;
+    cursor: pointer;
+  }
+
+  .my-button-izquierda,
+  .my-button-derecha,
+  .my-button-centro {
+    padding: 1px 5px;
+    cursor: pointer;
+  }
+
+  .texto-custom {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0B2A4A;
+    position: relative;
+    top: 4px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+.bg-tabs {
+  background-color: #bae9f7;
+}
+
+.tab {
+  --bs-btn-bg: #bae9f7;
+  --bs-btn-border-color: #bae9f7;
+  --bs-btn-color: var(--main-2);
+
+  --bs-btn-disabled-bg: white;
+  --bs-btn-disabled-border-color: white;
+  --bs-btn-disabled-color: var(--main-2);
+
+
+  --bs-btn-hover-bg: var(--main-light);
+  --bs-btn-hover-border-color: var(--main-light);
+  --bs-btn-hover-color: var(--main-2);
+
+  --bs-btn-active-bg: white;
+  --bs-btn-active-border-color: white;
+  --bs-btn-active-color: var(--main-2);
+
+  --bs-btn-focus-shadow-rgb: 39, 188, 242;
+  --bs-btn-disabled-opacity: 1;
+  border-radius: 5px 5px 0px 0px;
+}

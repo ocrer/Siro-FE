@@ -1,0 +1,151 @@
+<div id="sidebar-container" class="d-none d-md-flex" [ngClass]="{
+    'sidebar-expanded': !collapsed,
+    'sidebar-collapsed': collapsed
+  }">
+  <ul class="list-group">
+  <div *ngIf="authService.esInterno()">
+    <a (click)="redirectClick('perfil-usuario-interno')" #targetPerfil class="list-group-item list-group-item-action cursor-pointer"
+    [ngClass]="{'deshabilitado': currentRoute.includes('/perfil')}">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <div *ngIf="collapsed" [ngbTooltip]="'Perfil'" placement="right" container="body"
+          [positionTarget]="targetPerfil">
+          <i class="bi bi-person-circle"></i>
+        </div>
+        <i *ngIf="!collapsed" class="bi bi-person-circle me-3"></i>
+        <span class="menu-collapsed">Perfil</span>
+      </div>
+    </a>
+  </div>
+  <div *ngIf="authService.esExterno()">
+    <a (click)="redirectClick('perfil-usuario')" #targetPerfil class="list-group-item list-group-item-action cursor-pointer"
+    [ngClass]="{'deshabilitado': currentRoute.includes('/perfil')}">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <div *ngIf="collapsed" [ngbTooltip]="'Perfil'" placement="right" container="body"
+          [positionTarget]="targetPerfil">
+          <i class="bi bi-person-circle"></i>
+        </div>
+        <i *ngIf="!collapsed" class="bi bi-person-circle me-3"></i>
+        <span class="menu-collapsed">Perfil</span>
+      </div>
+    </a>
+  </div>
+
+
+    <!--<a href="solicitud-arrendamiento" #targetRegistro class="list-group-item list-group-item-action"
+      [ngClass]="{'deshabilitado': currentRoute.includes('/solicitud-arrendamiento')}">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <div *ngIf="collapsed" [ngbTooltip]="'Crear Trámite'" placement="right" container="body"
+          [positionTarget]="targetRegistro">
+          <span class="fa fa-solid fa-file-import"></span>
+        </div>
+        <span *ngIf="!collapsed" class="fa fa-solid fa-file-import me-3"></span>
+        <span class="menu-collapsed">Crear Trámite</span>
+      </div>
+    </a>-->
+
+    <div *ngIf="authService.esExterno()">
+      <a href="#" class="list-group-item list-group-item-action"
+        (click)="toggleSubMenu('crearTramite'); $event.preventDefault()">
+        <div class="d-flex w-100 justify-content-start align-items-center">
+          <span class="fa fa-solid fa-file-lines me-3"></span>
+          <span class="menu-collapsed">Crear Trámite<i class="fa-solid fa-chevron-down ms-2"></i></span>
+          <!-- <span class="ms-auto">
+            <i class="fa" [ngClass]="{'fa-chevron-down': !isSubMenuOpen('crearTramite'), 'fa-chevron-up': isSubMenuOpen('crearTramite')}"></i>
+          </span> -->
+        </div>
+      </a>
+      <div *ngIf="isSubMenuOpen('crearTramite')">
+        <a (click)="redirectClick('solicitud-arrendamiento')" class="list-group-item list-group-item-action cursor-pointer" 
+        [ngClass]="{'deshabilitado': currentRoute.includes('/solicitud-arrendamiento')}">
+          <div class="d-flex"><i class="fa-solid fa-file-circle-plus ms-2 me-3"></i><div>Solicitud de Arrendamiento</div></div>
+        </a>
+        <a (click)="redirectClick('cesion')" class="list-group-item list-group-item-action cursor-pointer"
+        [ngClass]="{'deshabilitado': currentRoute.includes('/cesion')}">          
+          <div class="d-flex"><i class="fa-solid fa-money-bill ms-2 me-3"></i><div>Cesión de derechos y compraventa de mejoras</div></div>
+        </a>
+        <a (click)="redirectClick('prorroga')" class="list-group-item list-group-item-action cursor-pointer"
+        [ngClass]="{'deshabilitado': currentRoute.includes('/prorroga')}">
+          <div class="d-flex"><i class="fa-regular fa-clock ms-2 me-3"></i><div>Prórroga de arrendamiento</div></div>
+        </a>
+        <a (click)="redirectClick('sucesion')" class="list-group-item list-group-item-action cursor-pointer"
+        [ngClass]="{'deshabilitado': currentRoute.includes('/sucesion')}">
+          <div class="d-flex w-100"><i class="fa-solid fa-book ms-2 me-3"></i><div style="width: 80%; overflow: hidden;">Solicitud de sucesión por causa de muerte</div></div>
+        </a>
+        <!-- QA Siro 5.1 -->
+        <a (click)="redirectClick('requisitos')" class="list-group-item list-group-item-action cursor-pointer"
+        [ngClass]="{'deshabilitado': currentRoute.includes('/requisitos')}">
+          <div class="d-flex w-100"><i class="fa-solid fa-list-check ms-2 me-3"></i><div style="width: 80%; overflow: hidden;">Requisitos</div></div>
+        </a>
+      </div>
+    </div>
+
+    <a (click)="redirectClick('inbox')" #targetInbox class="list-group-item list-group-item-action cursor-pointer"
+      [ngClass]="{'deshabilitado': currentRoute.includes('/inbox')}">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <div *ngIf="collapsed" [ngbTooltip]="'Bandeja de Entrada'" placement="right" container="body"
+          [positionTarget]="targetInbox">
+          <span class="fa fa-solid fa-inbox"></span>
+        </div>
+        <span *ngIf="!collapsed" class="fa fa-solid fa-inbox me-3"></span>
+        <span class="menu-collapsed">Bandeja de Entrada</span>
+      </div>
+    </a>
+
+    <a (click)="redirectClick('list')" #targetList class="list-group-item list-group-item-action cursor-pointer"
+      [ngClass]="{'deshabilitado': currentRoute.includes('/list') && !currentRoute.includes('-externos')}" *ngIf="authService.esAdmin()">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <div *ngIf="collapsed" [ngbTooltip]="'Usuarios Internos'" placement="right" container="body"
+          [positionTarget]="targetList">
+          <span class="fa fa-solid fa-user-tie"></span>
+        </div>
+        <span *ngIf="!collapsed" class="fa fa-solid fa-user-tie me-3"></span>
+        <span class="menu-collapsed">Usuarios Internos</span>
+      </div>
+    </a>
+
+    <a (click)="redirectClick('lista-externos')" #targetListEx class="list-group-item list-group-item-action cursor-pointer"
+      [ngClass]="{'deshabilitado': currentRoute.includes('/lista-externos')}" *ngIf="authService.esAdmin()">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <div *ngIf="collapsed" [ngbTooltip]="'Usuarios Externos'" placement="right" container="body"
+          [positionTarget]="targetListEx">
+          <span class="fa fa-solid fa-users"></span>
+        </div>
+        <span *ngIf="!collapsed" class="fa fa-solid fa-users me-3"></span>
+        <span class="menu-collapsed">Usuarios Externos</span>
+      </div>
+    </a>
+
+    <!--
+    <a href="inbox-registrador" #targetRegistrador class="list-group-item list-group-item-action"
+      [ngClass]="{'deshabilitado': currentRoute.includes('/inbox-registrador')}">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <div *ngIf="collapsed" [ngbTooltip]="'Registrador de Telecomunicaciones'" placement="right" container="body"
+          [positionTarget]="targetRegistrador">
+          <span class="fa fa-solid fa-inbox"></span>
+        </div>
+        <span *ngIf="!collapsed" class="fa fa-solid fa-inbox me-3"></span>
+        <span class="menu-collapsed">Registrador de Telecomunicaciones</span>
+      </div>
+    </a>
+    -->
+
+    <a #targetSalir class="list-group-item list-group-item-action">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <div *ngIf="collapsed" [ngbTooltip]="'Cerrar Sesión'" placement="right" container="body"
+          [positionTarget]="targetSalir">
+          <span class="fa fa-solid fa-arrow-right-from-bracket me-3" (click)="salir()"></span>
+        </div>
+        <span *ngIf="!collapsed" class="fa fa-solid fa-arrow-right-from-bracket me-3" (click)="salir()"></span>
+        <span class="menu-collapsed" (click)="salir()">Cerrar Sesión</span>
+      </div>
+    </a>
+
+    <!--<a data-toggle="sidebar-collapse" class="list-group-item list-group-item-action d-flex align-items-center"
+      (click)="sidebarCollapse()">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <i class="fa fa-solid fa-bars"></i>
+
+      </div>
+    </a>-->
+  </ul>
+</div>

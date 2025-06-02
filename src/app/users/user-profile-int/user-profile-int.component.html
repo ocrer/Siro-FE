@@ -1,0 +1,118 @@
+<div *ngIf="isLoading" class="loading">
+    <p>Loading...</p>
+  </div>
+  <div *ngIf="!isLoading" class="form-container">
+    <form [formGroup]="internalUserForm" class="internal-user-form">
+      <div class="form-grid">
+        <div class="form-section section-wide">
+          <h2 class="form-title">Información personal</h2>
+          <div class="form-group">
+            <label for="primer_nombre">Primer nombre:</label>
+            <input type="text" id="primer_nombre" formControlName="primer_nombre" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="segundo_nombre">Segundo nombre:</label>
+            <input type="text" id="segundo_nombre" formControlName="segundo_nombre" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="otros_nombres">Otros nombres:</label>
+            <input type="text" id="otros_nombres" formControlName="otros_nombres" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="primer_apellido">Primer apellido:</label>
+            <input type="text" id="primer_apellido" formControlName="primer_apellido" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="segundo_apellido">Segundo apellido:</label>
+            <input type="text" id="segundo_apellido" formControlName="segundo_apellido" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="apellido_casada">Apellido de casada:</label>
+            <input type="text" id="apellido_casada" formControlName="apellido_casada" class="form-control">
+          </div>
+          <!-- <div class="button-group">
+            <button *ngIf="!editMode['personalInfo']" type="button" class="btn btn-primary" (click)="editSection('personalInfo')">Editar</button>
+            <button *ngIf="editMode['personalInfo']" type="button" class="btn btn-success" (click)="saveSection('personalInfo')">Guardar</button>
+            <button *ngIf="editMode['personalInfo']" type="button" class="btn btn-secondary" (click)="cancelEdit('personalInfo')">Cancelar</button>
+          </div> -->
+        </div>
+  
+        <div class="form-section section-narrow">
+          <h2 class="form-title">Información de contacto</h2>
+          <div class="form-group">
+            <label for="numero_telefono">Número de teléfono:</label>
+            <input type="number" id="numero_telefono" formControlName="numero_telefono" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico:</label>
+            <input type="email" id="email" formControlName="email" class="form-control">
+          </div>
+          <div class="form-group">
+            <h2 class="form-title">Contraseña:</h2>
+            <label for="password"> </label>
+            <div class="form-group">
+              <label for="password">Cambiar contraseña:</label>
+              <!-- <div class="input-group">
+                <input [type]="passwordFieldType" id="password" formControlName="password" class="form-control">
+                <button type="button" class="btn btn-outline-secondary" (click)="togglePasswordVisibility()">
+                  <i [ngClass]="{'fa fa-eye': passwordFieldType === 'password', 'fa fa-eye-slash': passwordFieldType === 'text'}"></i>
+                </button>
+              </div> -->
+            </div>
+            <div class="form-section section-wide">
+              <button type="button" class="btn btn-danger" (click)="confirmResetPassword()">Restablecer contraseña</button>
+            </div>
+          </div>
+          
+          <!-- <div class="button-group">
+            <button *ngIf="!editMode['contactInfo']" type="button" class="btn btn-primary" (click)="editSection('contactInfo')">Editar</button>
+            <button *ngIf="editMode['contactInfo']" type="button" class="btn btn-success" (click)="saveSection('contactInfo')">Guardar</button>
+            <button *ngIf="editMode['contactInfo']" type="button" class="btn btn-secondary" (click)="cancelEdit('contactInfo')">Cancelar</button>
+          </div> -->
+        </div>
+  
+        <div class="form-section section-narrow">
+          <h2 class="form-title">Roles</h2>
+          <div class="form-group">
+            <label for="grupos"> </label>
+            <select class="form-control" id="grupos" formControlName="grupos" multiple>
+                <option *ngFor="let group of userGroupsData" [value]="group.group_id">{{ group.group_name }}</option>
+              </select>
+          </div>
+          <div>
+            <h2></h2>
+          </div>
+        </div>
+          
+          <!-- <div class="button-group">
+            <button *ngIf="!editMode['birthInfo']" type="button" class="btn btn-primary" (click)="editSection('birthInfo')">Editar</button>
+            <button *ngIf="editMode['birthInfo']" type="button" class="btn btn-success" (click)="saveSection('birthInfo')">Guardar</button>
+            <button *ngIf="editMode['birthInfo']" type="button" class="btn btn-secondary" (click)="cancelEdit('birthInfo')">Cancelar</button>
+          </div> -->
+        
+  
+        <div class="form-section section-wide">
+          <h2 class="form-title">Información de documentos</h2>
+          <div class="form-group">
+            <label for="dpi">DPI:</label>
+            <input type="number" id="dpi" formControlName="dpi" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="nit">NIT:</label>
+            <input type="text" id="nit" formControlName="nit" class="form-control" (input)="validateNITInput($event)">
+          </div>
+          <div class="form-group">
+            <label for="passport">Pasaporte:</label>
+            <input type="text" id="passport" formControlName="passport" class="form-control">
+          </div>
+          <!-- <div class="button-group">
+            <button *ngIf="!editMode['documentInfo']" type="button" class="btn btn-primary" (click)="editSection('documentInfo')">Editar</button>
+            <button *ngIf="editMode['documentInfo']" type="button" class="btn btn-success" (click)="saveSection('documentInfo')">Guardar</button>
+            <button *ngIf="editMode['documentInfo']" type="button" class="btn btn-secondary" (click)="cancelEdit('documentInfo')">Cancelar</button>
+          </div> -->
+        </div>
+
+      </div>
+    </form>
+  </div>
+  

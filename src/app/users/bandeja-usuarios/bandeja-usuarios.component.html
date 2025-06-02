@@ -1,0 +1,81 @@
+<div
+  class="flex-column flex-lg-row-auto w-100 w-lg-300px w-xl-400px mb-10 mb-lg-0"
+>
+  <div class="card card-flush">
+    <div class="card-header pt-7" id="kt_chat_contacts_header">
+
+      <div class="row px-2">
+        <div class="input-group">
+        <input type="text" 
+        class="form-control form-control-lg form-control-solid" 
+        placeholder="Buscar por trámite, empresa o NIT" aria-label="Buscar" 
+        [(ngModel)]="filtroTexto" name="filtroTexto" 
+        >
+        <button type="submit" class="btn btn-primary" 
+        (click)="aplicarFiltro(true, 1)">
+          Filtrar
+        </button>
+      </div>
+      </div>
+    </div>
+
+    <div class="card-body pt-5" id="kt_chat_contacts_body">
+      <div
+        class="scroll-y me-n5 pe-5 h-200px h-lg-auto"
+        data-kt-scroll="true"
+        data-kt-scroll-activate="{default: false, lg: true}"
+        data-kt-scroll-max-height="auto"
+        data-kt-scroll-dependencies="#kt_header, #kt_toolbar, #kt_footer, #kt_chat_contacts_header"
+        data-kt-scroll-wrappers="#kt_content, #kt_chat_contacts_body"
+        data-kt-scroll-offset="0px"
+      >
+        <!-- Itera sobre cada solicitud usando *ngFor -->
+        <div *ngFor="let solicitud of usuariosInternosFiltrados" 
+        class="d-flex flex-stack py-4"
+        (click)="seleccionarSolicitud(solicitud)"
+        >
+          <div class="d-flex align-items-center">
+            <div class="ms-5">
+              <!-- Nombre del solicitante y otros detalles de la solicitud -->
+              <a class="fs-5 fw-bolder text-gray-900 text-hover-primary mb-2 cursor-pointer">
+                {{ solicitud.primer_nombre }} {{ solicitud.primer_apellido }}
+              </a>
+              <div class="fw-bold text-gray-500">Usuario DPI o CUI: {{ solicitud.dpi }}</div>
+              <div class="fw-bold text-gray-400">Número de gestión: {{ solicitud.customuser_id }}</div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-column align-items-end ms-2">
+            <span class="text-muted fs-7 align-self-end mb-1">{{ solicitud.date_joined | date: 'dd/MM/yy' }}</span>
+          </div>
+        </div>
+
+        <div class="separator separator-dashed d-none"></div>
+
+
+
+      </div>
+      <div class="d-flex justify-content-center mt-5">
+        <button class="my-button-izquierda" *ngIf="usuariosInternos?.previous" (click)="getUsuarios(previousPage ? previousPage : 1 )">
+          <i class="fa-solid fa-chevron-left" style="color: #0B2A4A;"></i>
+        </button>
+        
+        <h3 class="texto-custom" style="color: #0B2A4A;">Página {{ currentPage }} de {{ countPage}}</h3>
+
+        <button class="my-button-derecha" *ngIf="usuariosInternos?.next" (click)="getUsuarios(nextPage ? nextPage : 1)">
+          <i class="fa-solid fa-chevron-right" style="color: #0B2A4A;"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flex-lg-row-fluid ms-lg-7 ms-xl-10">
+  <div class="card" id="kt_chat_messenger">
+    <app-user-inner 
+      [solicitud]="solicitudSeleccionada"
+      (solicitudActualizada)="onSolicitudActualizada($event)">
+    </app-user-inner>
+    <!-- FIN CARD DE NUMERO DE GESTION    -->
+  </div>
+</div>

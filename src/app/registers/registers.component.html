@@ -1,0 +1,434 @@
+<div *ngIf="false" id="spinner-submit" class="loading-screen">
+    <div class="mensaje">Enviando solicitud, espere un momento. No recargue la página o se salga hasta recibir la confirmación...</div>
+  </div>
+  <div class="container-lg bg-white py-2 px-5">
+    <div class="contenedor-form w-100 mt-3 mb-3">
+      <h2>Solicitud de Usuario</h2>
+      <p>Llene el siguiente formulario para obtener una cuenta de usuario.</p>
+      <hr>
+      <form [formGroup]="form">
+        <div class="row">
+          <div class="col">
+            <div class="mb-2">Tipo de persona, según aplique:</div>
+            <div class="btn-group w-100" role="group">
+              <input type="radio" value="1" class="btn-check" formControlName="persona" id="btnradio1" (change)="setTypePerson($event)">
+              <label class="btn btn-outline-primary w-50" for="btnradio1">Persona Individual</label>
+              <input type="radio" value="2" class="btn-check" formControlName="persona" id="btnradio2" (change)="setTypePerson($event)">
+              <label class="btn btn-outline-primary w-50" for="btnradio2">Persona Jurídica</label>
+            </div>
+          </div>
+        </div>
+      </form>
+      <hr>
+      <div *ngIf="form.value.persona == 1">
+        <form [formGroup]="individualUser">
+          <div class="row mt-3">
+            <h4 class="mb-4 text-primary">
+              <span class="border-bottom border-primary py-2">Datos del Arrendatario Individual</span>
+            </h4>
+      
+            <div class="row">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="names" placeholder="Nombres"
+                    formControlName="names" [class.is-invalid]="individualUser.get('names')?.errors?.['required'] && individualUser.get('names')?.touched">
+                  <label for="names" class="d-block text-truncate w-100">Nombres</label>
+                  <div class="invalid-feedback">Ingrese su nombre completo.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="lastnames" placeholder="Apellidos"
+                    formControlName="lastnames" [class.is-invalid]="individualUser.get('lastnames')?.errors?.['required'] && individualUser.get('lastnames')?.touched">
+                  <label for="lastnames" class="d-block text-truncate w-100">Apellidos</label>
+                  <div class="invalid-feedback">Ingrese sus apellidos.</div>
+                </div>
+              </div>
+              
+            </div>
+      
+            <div class="row">
+              <div class="col">
+                <div class="mb-2">Tipo de documento de Identificación</div>
+                <div class="btn-group w-100" role="group">
+                  <input type="radio" value="1" class="btn-check" formControlName="document_type" id="type_dpi" (change)="setTypeDocument($event)">
+                  <label class="btn btn-outline-primary w-50" for="type_dpi">DPI</label>
+                  <input type="radio" value="2" class="btn-check" formControlName="document_type" id="passport" (change)="setTypeDocument($event)">
+                  <label class="btn btn-outline-primary w-50" for="passport">Pasaporte</label>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row mt-3" *ngIf="individualUser.value.document_type == 1">              
+
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="number" class="form-control" id="dpi" placeholder="DPI"
+                    formControlName="dpi" [class.is-invalid]="individualUser.get('dpi')?.errors?.['required'] && individualUser.get('dpi')?.touched">
+                  <label for="dpi" class="d-block text-truncate w-100">Documento Personal de Identificación (DPI)</label>
+                  <div class="invalid-feedback">Ingrese el número de DPI.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="number" class="form-control" id="confirm_dpi" placeholder="Confirmar DPI"
+                    formControlName="dpiConfirmation" [class.is-invalid]="individualUser.get('dpiConfirmation')?.errors?.['required'] && individualUser.get('dpiConfirmation')?.touched">
+                  <label for="confirm_dpi" class="d-block text-truncate w-100">Confirmar Documento Personal de Identificación (DPI)</label>
+                  <div class="invalid-feedback">Confirme el número de DPI.</div>
+                </div>
+              </div>
+
+              <!-- <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="nationality" placeholder="Nacionalidad"
+                    formControlName="nationality" [class.is-invalid]="individualUser.get('nationality')?.errors?.['required'] && individualUser.get('nationality')?.touched">
+                  <label for="nationality" class="d-block text-truncate w-100">Nacionalidad</label>
+                  <div class="invalid-feedback">Ingrese su nacionalidad.</div>
+                </div>
+              </div> -->
+
+            </div>
+      
+            <div class="row mt-3" *ngIf="individualUser.value.document_type == 2">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="passport_number" placeholder="Pasaporte"
+                    formControlName="passport" [class.is-invalid]="individualUser.get('passport')?.errors?.['required'] && individualUser.get('passport')?.touched">
+                  <label for="passport_number" class="d-block text-truncate w-100">Número de Pasaporte</label>
+                  <div class="invalid-feedback">Ingrese el número de pasaporte.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="confirm_passport_number" placeholder="Confirmar Pasaporte"
+                    formControlName="passportConfirmation" [class.is-invalid]="individualUser.get('passportConfirmation')?.errors?.['required'] && individualUser.get('passportConfirmation')?.touched">
+                  <label for="confirm_passport_number" class="d-block text-truncate w-100">Confirmar Número de Pasaporte</label>
+                  <div class="invalid-feedback">Confirme el número de pasaporte.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-12">
+              <div class="form-floating mb-3 w-100">
+                <select class="form-control" id="nationality" formControlName="nationality" [class.is-invalid]="individualUser.get('nationality')?.errors && individualUser.get('nationality')?.touched">
+                  <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
+                </select>
+                <label for="nationality" class="d-block text-truncate w-100">Nacionalidad</label>
+                <div class="invalid-feedback">Ingrese su nacionalidad.</div>
+              </div>
+            </div>
+      
+            <div class="col-md-6 col-12">
+              <div class="form-floating mb-3 w-100">
+                <select class="form-control" id="residenceCountry" formControlName="residenceCountry" [class.is-invalid]="individualUser.get('residenceCountry')?.errors && individualUser.get('residenceCountry')?.touched">
+                  <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
+                </select>
+                <label for="residenceCountry" class="d-block text-truncate w-100">País de Residencia</label>
+                <div class="invalid-feedback">Ingrese su país de residencia.</div>
+              </div>
+            </div>
+      
+            <div class="row mt-3">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="nit_number" placeholder="NIT"
+                    formControlName="nit" [class.is-invalid]="individualUser.get('nit')?.errors?.['required'] && individualUser.get('nit')?.touched" (input)="validateNITInput($event)">
+                  <label for="nit_number" class="d-block text-truncate w-100">Número de Identificación Tributaria (NIT)</label>
+                  <div class="invalid-feedback">Ingrese el número de NIT.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="confirm_nit" placeholder="Confirmar NIT"
+                    formControlName="nitConfirmation" [class.is-invalid]="individualUser.get('nitConfirmation')?.errors?.['required'] && individualUser.get('nitConfirmation')?.touched" (input)="validateNITInput($event)">
+                  <label for="confirm_nit" class="d-block text-truncate w-100">Confirmar Número de Identificación Tributaria (NIT)</label>
+                  <div class="invalid-feedback">Confirme el número de NIT.</div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="email" class="form-control" id="email" placeholder="Correo Electrónico"
+                    formControlName="email" [class.is-invalid]="individualUser.get('email')?.errors?.['required'] && individualUser.get('email')?.touched">
+                  <label for="email" class="d-block text-truncate w-100">Correo Electrónico</label>
+                  <div class="invalid-feedback">Ingrese el correo electrónico.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="email" class="form-control" id="confirm_email" placeholder="Confirmar Correo Electrónico"
+                    formControlName="emailConfirmation" [class.is-invalid]="individualUser.get('emailConfirmation')?.errors?.['required'] && individualUser.get('emailConfirmation')?.touched">
+                  <label for="confirm_email" class="d-block text-truncate w-100">Confirmar Correo Electrónico</label>
+                  <div class="invalid-feedback">Confirme su correo electrónico.</div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="phoneNumber" placeholder="Teléfono"
+                    formControlName="phoneNumber" [class.is-invalid]="individualUser.get('phoneNumber')?.errors?.['required'] && individualUser.get('phoneNumber')?.touched">
+                  <label for="phoneNumber" class="d-block text-truncate w-100">Teléfono</label>
+                  <div class="invalid-feedback">Ingrese el número de teléfono.</div>
+                </div>
+              </div>
+            </div>
+      
+            <!-- <div class="row">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="password" class="form-control" id="password" placeholder="Contraseña"
+                    formControlName="password" [class.is-invalid]="individualUser.get('password')?.errors?.['required'] && individualUser.get('password')?.touched">
+                  <label for="password" class="d-block text-truncate w-100">Contraseña</label>
+                  <div class="invalid-feedback">Ingrese su contraseña.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="password" class="form-control" id="confirmPassword" placeholder="Confirmar Contraseña"
+                    formControlName="confirmPassword" [class.is-invalid]="individualUser.get('confirmPassword')?.errors?.['required'] && individualUser.get('confirmPassword')?.touched">
+                  <label for="confirmPassword" class="d-block text-truncate w-100">Confirmar Contraseña</label>
+                  <div class="invalid-feedback">Confirme su contraseña.</div>
+                  <div *ngIf="individualUser.get('confirmPassword')?.errors?.['isMatching']" class="invalid-feedback">
+                    Las contraseñas no coinciden.
+                  </div>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </form>
+      </div>
+      
+      <div *ngIf="form.value.persona == 2">
+        <form [formGroup]="companyUser">
+          <div class="row mt-3">
+            <h4 class="mb-4 text-primary">
+              <span class="border-bottom border-primary py-2">Datos del Arrendatario como Sociedad Anónima</span>
+            </h4>
+      
+            <div class="row">
+              <div class="col-md-12 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="company_name" placeholder="Nombre de la Sociedad"
+                    formControlName="company_name" [class.is-invalid]="companyUser.get('company_name')?.errors?.['required'] && companyUser.get('company_name')?.touched">
+                  <label for="company_name" class="d-block text-truncate w-100">Nombre de la Sociedad</label>
+                  <div class="invalid-feedback">Ingrese el nombre de la sociedad.</div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row">
+              <div class="col-md-12 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="commercial_name" placeholder="Nombre Comercial"
+                    formControlName="commercial_name" [class.is-invalid]="companyUser.get('commercial_name')?.errors?.['required'] && companyUser.get('commercial_name')?.touched">
+                  <label for="commercial_name" class="d-block text-truncate w-100">Nombre Comercial</label>
+                  <div class="invalid-feedback">Ingrese el nombre comercial.</div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="company_nit" placeholder="NIT"
+                    formControlName="company_nit" [class.is-invalid]="companyUser.get('company_nit')?.errors?.['required'] && companyUser.get('company_nit')?.touched" (input)="validateNITInput($event)">
+                  <label for="company_nit" class="d-block text-truncate w-100">NIT de la Sociedad</label>
+                  <div class="invalid-feedback">Ingrese el NIT de la sociedad.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="confirm_company_nit" placeholder="Confirmar NIT"
+                    formControlName="company_nit_confirmation" [class.is-invalid]="companyUser.get('company_nit_confirmation')?.errors?.['required'] && companyUser.get('company_nit_confirmation')?.touched" (input)="validateNITInput($event)">
+                  <label for="confirm_company_nit" class="d-block text-truncate w-100">Confirmar NIT de la Sociedad</label>
+                  <div class="invalid-feedback">Confirme el NIT de la sociedad.</div>
+                  <div *ngIf="companyUser.get('company_nit_confirmation')?.errors?.['isMatching']" class="invalid-feedback">
+                    El NIT ingresado no concuerda.
+                  </div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="lr_names" placeholder="Nombres del Representante Legal"
+                    formControlName="lr_names" [class.is-invalid]="companyUser.get('lr_names')?.errors?.['required'] && companyUser.get('lr_names')?.touched">
+                  <label for="lr_names" class="d-block text-truncate w-100">Nombres del Representante Legal</label>
+                  <div class="invalid-feedback">Ingrese los nombres del representante legal.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="lr_lastnames" placeholder="Apellidos del Representante Legal"
+                    formControlName="lr_lastnames" [class.is-invalid]="companyUser.get('lr_lastnames')?.errors?.['required'] && companyUser.get('lr_lastnames')?.touched">
+                  <label for="lr_lastnames" class="d-block text-truncate w-100">Apellidos del Representante Legal</label>
+                  <div class="invalid-feedback">Ingrese los apellidos del representante legal.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-12">
+              <div class="form-floating mb-3 w-100">
+                <select class="form-control" id="lr_nationality" formControlName="lr_nationality" [class.is-invalid]="companyUser.get('lr_nationality')?.errors && companyUser.get('lr_nationality')?.touched">
+                  <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
+                </select>
+                <label for="lr_nationality" class="d-block text-truncate w-100">Nacionalidad del Representante Legal</label>
+                <div class="invalid-feedback">Ingrese la nacionalidad del representante legal.</div>
+              </div>
+            </div>
+      
+            <div class="col-md-6 col-12">
+              <div class="form-floating mb-3 w-100">
+                <select class="form-control" id="lr_residenceCountry" formControlName="lr_residenceCountry" [class.is-invalid]="companyUser.get('lr_residenceCountry')?.errors && companyUser.get('lr_residenceCountry')?.touched">
+                  <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
+                </select>
+                <label for="lr_residenceCountry" class="d-block text-truncate w-100">País de Residencia del Representante Legal</label>
+                <div class="invalid-feedback">Ingrese el país de residencia del representante legal.</div>
+              </div>
+            </div>
+      
+            <div class="row">
+              <div class="col">
+                <div class="mb-2">Tipo de documento de Identificación</div>
+                <div class="btn-group w-100" role="group">
+                  <input type="radio" value="1" class="btn-check" formControlName="document_type" id="type_dpi" (change)="setTypeDocument($event)">
+                  <label class="btn btn-outline-primary w-50" for="type_dpi">DPI</label>
+                  <input type="radio" value="2" class="btn-check" formControlName="document_type" id="passport" (change)="setTypeDocument($event)">
+                  <label class="btn btn-outline-primary w-50" for="passport">Pasaporte</label>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row mt-3" *ngIf="companyUser.value.document_type == 1">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="number" class="form-control" id="lr_dpi" placeholder="DPI"
+                    formControlName="lr_dpi" [class.is-invalid]="companyUser.get('lr_dpi')?.errors?.['required'] && companyUser.get('lr_dpi')?.touched">
+                  <label for="lr_dpi" class="d-block text-truncate w-100">Documento Personal de Identificación (DPI)</label>
+                  <div class="invalid-feedback">Ingrese el número de DPI del representante legal.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="number" class="form-control" id="confirm_lr_dpi" placeholder="Confirmar DPI"
+                    formControlName="lr_dpi_confirmation" [class.is-invalid]="companyUser.get('lr_dpi_confirmation')?.errors?.['required'] && companyUser.get('lr_dpi_confirmation')?.touched">
+                  <label for="confirm_lr_dpi" class="d-block text-truncate w-100">Confirmar Documento Personal de Identificación (DPI)</label>
+                  <div class="invalid-feedback">Confirme el número de DPI del representante legal.</div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row mt-3" *ngIf="companyUser.value.document_type == 2">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="number" class="form-control" id="lr_passport_number" placeholder="Pasaporte"
+                    formControlName="lr_passport" [class.is-invalid]="companyUser.get('lr_passport')?.errors?.['required'] && companyUser.get('lr_passport')?.touched">
+                  <label for="lr_passport_number" class="d-block text-truncate w-100">Número de Pasaporte</label>
+                  <div class="invalid-feedback">Ingrese el número de pasaporte del representante legal.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="number" class="form-control" id="confirm_lr_passport_number" placeholder="Confirmar Pasaporte"
+                    formControlName="lr_passport_confirmation" [class.is-invalid]="companyUser.get('lr_passport_confirmation')?.errors?.['required'] && companyUser.get('lr_passport_confirmation')?.touched">
+                  <label for="confirm_lr_passport_number" class="d-block text-truncate w-100">Confirmar Número de Pasaporte</label>
+                  <div class="invalid-feedback">Confirme el número de pasaporte del representante legal.</div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row mt-3">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="lr_nit" placeholder="NIT"
+                    formControlName="lr_nit" [class.is-invalid]="companyUser.get('lr_nit')?.errors?.['required'] && companyUser.get('lr_nit')?.touched" (input)="validateNITInput($event)">
+                  <label for="lr_nit" class="d-block text-truncate w-100">Número de Identificación Tributaria (NIT)</label>
+                  <div class="invalid-feedback">Ingrese el número de NIT del representante legal.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="confirm_lr_nit" placeholder="Confirmar NIT"
+                    formControlName="lr_nit_confirmation" [class.is-invalid]="companyUser.get('lr_nit_confirmation')?.errors?.['required'] && companyUser.get('lr_nit_confirmation')?.touched" (input)="validateNITInput($event)">
+                  <label for="confirm_lr_nit" class="d-block text-truncate w-100">Confirmar Número de Identificación Tributaria (NIT)</label>
+                  <div class="invalid-feedback">Confirme el número de NIT del representante legal.</div>
+                </div>
+              </div>
+            </div>
+      
+            <div class="row mt-3">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="email" class="form-control" id="company_email" placeholder="Correo Electrónico"
+                    formControlName="company_email" [class.is-invalid]="companyUser.get('company_email')?.errors?.['required'] && companyUser.get('company_email')?.touched">
+                  <label for="company_email" class="d-block text-truncate w-100">Correo Electrónico</label>
+                  <div class="invalid-feedback">Ingrese el correo electrónico.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="email" class="form-control" id="confirm_company_email" placeholder="Confirmar Correo Electrónico"
+                    formControlName="company_email_confirmation" [class.is-invalid]="companyUser.get('company_email_confirmation')?.errors?.['required'] && companyUser.get('company_email_confirmation')?.touched">
+                  <label for="confirm_company_email" class="d-block text-truncate w-100">Confirmar Correo Electrónico</label>
+                  <div class="invalid-feedback">Confirme su correo electrónico.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="text" class="form-control" id="phoneNumber" placeholder="Teléfono"
+                    formControlName="phoneNumber" [class.is-invalid]="companyUser.get('phoneNumber')?.errors?.['required'] && companyUser.get('phoneNumber')?.touched">
+                  <label for="phoneNumber" class="d-block text-truncate w-100">Teléfono</label>
+                  <div class="invalid-feedback">Ingrese el número de teléfono.</div>
+                </div>
+              </div>
+            </div>
+      
+            <!-- <div class="row mt-3">
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="password" class="form-control" id="password" placeholder="Contraseña"
+                    formControlName="password" [class.is-invalid]="companyUser.get('password')?.errors?.['required'] && companyUser.get('password')?.touched">
+                  <label for="password" class="d-block text-truncate w-100">Contraseña</label>
+                  <div class="invalid-feedback">Ingrese su contraseña.</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-12">
+                <div class="form-floating mb-3 w-100">
+                  <input type="password" class="form-control" id="confirmPassword" placeholder="Confirmar Contraseña"
+                    formControlName="confirmPassword" [class.is-invalid]="companyUser.get('confirmPassword')?.errors?.['required'] && companyUser.get('confirmPassword')?.touched">
+                  <label for="confirmPassword" class="d-block text-truncate w-100">Confirmar Contraseña</label>
+                  <div class="invalid-feedback">Confirme su contraseña.</div>
+                  <div *ngIf="companyUser.get('confirmPassword')?.errors?.['isMatching']" class="invalid-feedback">
+                    Las contraseñas no coinciden.
+                  </div>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </form>
+      </div>
+      
+      <div class="row mt-3">
+        <div class="text-center mb-3">Antes de enviarlo, confirme que toda la información es correcta.</div>
+        <div class="text-center">
+          <button class="btn btn-success" [disabled]="!isFormValid()" (click)="submitRequire()">
+            <span *ngIf="loading" class="spinner-border spinner-border-md"></span>
+            <span *ngIf="!loading"><i class="fa-solid fa-circle-check"></i> Solicitar Usuario</span>
+          </button>
+        </div>
+        <!-- <button (click)="checkFormValidity()">Check Form Validity</button>
+        <button (click)="checkIndividualUserValidity()">Check Individual User Validity</button>
+        <button (click)="checkCompanyUserValidity()">Check Company User Validity</button> -->
+
+      </div>
+    </div>
+  </div>
+  

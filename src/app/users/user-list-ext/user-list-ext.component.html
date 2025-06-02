@@ -1,0 +1,326 @@
+<div class="container-xl">
+  <div class="user-list-component">
+    <div>
+      <h1>Usuarios Externos</h1>
+      <div class="row">
+        <div class="col-12 ps-3">
+          <h3>Personas Individuales</h3>
+        </div>
+        <div class="col-12">
+          <div class="nav nav-tabs bg-tabs">
+            <button class="btn tab" [class.active]="activeTab === 'externos'" (click)="toggleTab('externos')">Activos y
+              pendientes</button>
+            <button class="btn tab" [class.active]="activeTab === 'eliminados'"
+              (click)="toggleTab('eliminados')">Deshabilitados</button>
+          </div>
+        </div>
+        <div *ngIf="!isLoading">
+          <div *ngIf="activeTab === 'externos' || activeTab === 'eliminados'">
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="border-top-0 rounded-bottom bg-white card-shadow p-3 mb-4">
+              <form>
+                <div class="row px-5">
+
+                  <div class="col-xxl-4 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <div class="input-group">
+                      <input type="text" class="form-control form-control-lg form-control-solid" placeholder="Buscar..."
+                        aria-label="Buscar" [(ngModel)]="filtroTexto" name="filtroTexto">
+                      <button type="submit" class="btn btn-primary" (click)="aplicarFiltro(true, 1)">
+                        <i class="fa-solid fa-filter"></i>Filtrar
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- boton filtrar
+                  <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <button type="button" class="btn button-custom-reset" 
+                    (click)="aplicarFiltro(true, 1)">
+                      Filtrar
+                    </button>
+                  </div> -->
+
+                  <!--Table users-->
+                  <div *ngIf="activeTab === 'externos'"
+                    class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <button type="button" class="btn btn-success" (click)="activarUsuariosSeleccionados()"
+                      [disabled]="usuariosSeleccionados.size === 0">
+                      <i class="fa-solid fa-circle-check"></i>Activar
+                    </button>
+                  </div>
+                  <div *ngIf="activeTab === 'externos'"
+                    class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <button type="button" class="btn btn-danger text-truncate"
+                      (click)="desactivarUsuariosSeleccionados()" [disabled]="usuariosSeleccionados.size === 0">
+                      <i class="fa-solid fa-circle-xmark"></i>Desactivar
+                    </button>
+                  </div>
+                  <!-- <div *ngIf="activeTab === 'externos'" class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <button type="button" class="btn button-custom-alert" (click)="eliminarCustomUsuariosSeleccionados()" [disabled]="usuariosSeleccionados.size === 0">
+                      Eliminar
+                    </button>
+                  </div> -->
+
+                  <div *ngIf="activeTab === 'eliminados'"
+                    class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <!-- Botón para la pestaña de Usuarios Deshabilitados -->
+                    <button type="button" class="btn btn-success"
+                      (click)="reactivarUsuariosSeleccionados()"><i class="fa-solid fa-user"><i class="fa-solid fa-arrow-rotate-right"></i></i>Reactivar</button>
+                  </div>
+                  <!-- Mensaje de Cargando... -->
+                  <div *ngIf="isLoading" class="loading-message">Cargando...</div>
+
+                  <!-- Contenido de la tabla, mostrado solo cuando isLoading es false -->
+                  <ng-container *ngIf="!isLoading">
+                    <div class="table-responsive">
+                      <table aria-describedby="Table of users"
+                        class="table table-row-dashed table-striped table-row-gray-300 align-middle gs-0 gy-4">
+                        <thead>
+                          <tr class="fw-bolder text-muted">
+                            <th class="w-25px">
+                              <div class="form-check form-check-sm form-check-custom form-check-solid">
+                                <input class="form-check-input" type="checkbox" value="1" data-kt-check="true"
+                                  data-kt-check-target=".widget-9-check" />
+                              </div>
+                            </th>
+                            <th class="min-w-100px">NIT</th>
+                            <th class="min-w-150px">Nombre Completo</th>
+                            <th class="min-w-120px">DPI/CUI</th>
+                            <th class="min-w-120px">E-mail</th>
+                            <th class="min-w-120px">Nacionalidad</th>
+                            <th *ngIf="activeTab === 'externos'" class="min-w-120px">Estado</th>
+                            <!-- <th *ngIf="activeTab === 'externos'" class="min-w-100px text-end">Acciones</th> -->
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let usuario of usuariosFiltrados">
+                            <td>
+                              <div class="form-check form-check-sm form-check-custom form-check-solid">
+                                <!-- Dentro de tu loop *ngFor para los checkboxes -->
+                                <input type="checkbox" class="form-check-input widget-9-check" [value]="usuario.nit"
+                                  (change)="toggleUsuarioSeleccionado(usuario, $event)" />
+                              </div>
+                            </td>
+                            <td>{{ usuario.nit }}</td>
+                            <td>{{ usuario.primer_nombre}} {{ usuario.segundo_nombre}} {{ usuario.otros_nombres}} {{ usuario.primer_apellido}} {{ usuario.segundo_apellido}} {{ usuario.apellido_casada}}</td>
+                            <td>{{ usuario.dpi }}</td>
+                            <td>{{ usuario.email }}</td>
+                            <td>{{ usuario.nacionalidad }}</td>
+                            <td *ngIf="activeTab === 'externos'">{{ transformarEstatus(usuario.status) }}</td>
+                            <!-- <td>
+                            <div class="d-flex justify-content-end flex-shrink-0">
+  
+                              <a *ngIf="activeTab === 'externos'" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" (click)="openEditUserForm(usuario, usuario.tipo_cuenta);">
+                                <span>Loading</span>
+                              </a>
+                            </div>
+                          </td> -->
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="d-flex justify-content-center mt-5">
+                      <!-- Pagination for Individual Active Users -->
+                      <ng-container *ngIf="activeTab === 'externos' && usuariosFiltrados?.length">
+                        <button *ngIf="currentPageInd > 1" (click)="loadUsuariosInd(previousPageInd ?? 1)">
+                          <i class="fa-solid fa-chevron-left" style="color: #0B2A4A;"></i>
+                        </button>
+                        <h3 class="texto-custom" style="color: #0B2A4A;">Página {{ currentPageInd }} de {{ countPageInd }}</h3>
+                        <button *ngIf="currentPageInd < countPageInd" (click)="loadUsuariosInd(nextPageInd ?? 1)">
+                          <i class="fa-solid fa-chevron-right" style="color: #0B2A4A;"></i>
+                        </button>
+                      </ng-container>
+                    
+                      <!-- Pagination for Individual Deactivated/Deleted Users -->
+                      <ng-container *ngIf="activeTab === 'eliminados' && usuariosFiltradosDel?.length">
+                        <button *ngIf="currentPageIndDel > 1" (click)="loadUsuariosIndDel(previousPageIndDel ?? 1)">
+                          <i class="fa-solid fa-chevron-left" style="color: #0B2A4A;"></i>
+                        </button>
+                        <h3 class="texto-custom" style="color: #0B2A4A;">Página {{ currentPageIndDel }} de {{ countPageIndDel }}</h3>
+                        <button *ngIf="currentPageIndDel < countPageIndDel" (click)="loadUsuariosIndDel(nextPageIndDel ?? 1)">
+                          <i class="fa-solid fa-chevron-right" style="color: #0B2A4A;"></i>
+                        </button>
+                      </ng-container>
+                    </div>                    
+
+                  </ng-container>
+                </div>
+
+              </form>
+          </div>
+        </div>
+      </div>
+
+      <h1></h1>
+      <div class="row">
+        <div class="col-12 ps-3">
+          <h3>Personas Jurídicas</h3>
+        </div>
+        <div class="col-12">
+          <div class="nav nav-tabs bg-tabs">
+            <button class="btn tab" [class.active]="activeTabPJ === 'juridicas'"
+              (click)="toggleTabPJ('juridicas')">Activos y pendientes</button>
+            <button class="btn tab" [class.active]="activeTabPJ === 'eliminados'"
+              (click)="toggleTabPJ('eliminados')">Deshabilitados</button>
+          </div>
+        </div>
+        <div *ngIf="!isLoading">
+          <div *ngIf="activeTabPJ === 'juridicas' || activeTabPJ === 'eliminados'">
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="border-top-0 rounded-bottom bg-white card-shadow p-3">
+            
+              <form>
+                <div class="row px-5">
+
+                  <div class="col-xxl-4 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <div class="input-group">
+                      <input type="text" class="form-control form-control-lg form-control-solid" placeholder="Buscar..."
+                        aria-label="Buscar" [(ngModel)]="filtroTextoPJ" name="filtroTextoPJ">
+                      <button type="submit" class="btn btn-primary" (click)="aplicarFiltroPJ(true, 1)">
+                        <i class="fa-solid fa-filter"></i>Filtrar
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- boton filtrar
+                  <div class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <button type="button" class="btn button-custom-reset" 
+                    (click)="aplicarFiltro(true, 1)">
+                      Filtrar
+                    </button>
+                  </div> -->
+
+                  <!--Table users-->
+                  <div *ngIf="activeTabPJ === 'juridicas'"
+                    class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <button type="button" class="btn btn-success" (click)="activarUsuariosSeleccionadosPJ()"
+                      [disabled]="usuariosSeleccionadosPJ.size === 0">
+                      <i class="fa-solid fa-circle-check"></i>Activar
+                    </button>
+                  </div>
+                  <div *ngIf="activeTabPJ === 'juridicas'"
+                    class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <button type="button" class="btn btn-danger text-truncate"
+                      (click)="desactivarUsuariosSeleccionadosPJ()" [disabled]="usuariosSeleccionadosPJ.size === 0">
+                      <i class="fa-solid fa-circle-xmark"></i>Desactivar
+                    </button>
+                  </div>
+                  <!-- <div *ngIf="activeTabPJ === 'externos'" class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <button type="button" class="btn button-custom-alert" (click)="eliminarCustomUsuariosSeleccionadosPJ()" [disabled]="usuariosSeleccionadosPJ.size === 0">
+                      Eliminar
+                    </button>
+                  </div> -->
+
+                  <div *ngIf="activeTabPJ === 'eliminados'"
+                    class="col-xxl-2 col-xl-2 col-lg-2 col-md-6 col-sm-12 col-xs-12">
+                    <!-- Botón para la pestaña de Usuarios Deshabilitados -->
+                    <button type="button" class="btn btn-success"
+                      (click)="reactivarUsuariosSeleccionadosPJ()">
+                      <i class="fa-solid fa-user"><i class="fa-solid fa-arrow-rotate-right"></i></i>Reactivar
+                    </button>
+                  </div>
+                  <!-- Mensaje de Cargando... -->
+                  <div *ngIf="isLoading" class="loading-message">Cargando...</div>
+
+                  <!-- Contenido de la tabla, mostrado solo cuando isLoading es false -->
+                  <ng-container *ngIf="!isLoading">
+                    <div class="table-responsive">
+                      <table aria-describedby="Table of users"
+                        class="table table-row-dashed table-striped table-row-gray-300 align-middle gs-0 gy-4">
+                        <thead>
+                          <tr class="fw-bolder text-muted">
+                            <th class="w-25px">
+                              <div class="form-check form-check-sm form-check-custom form-check-solid">
+                                <input class="form-check-input" type="checkbox" value="1" data-kt-check="true"
+                                  data-kt-check-target=".widget-9-check" />
+                              </div>
+                            </th>
+                            <th class="min-w-100px">NIT de la sociedad</th>
+                            <th class="min-w-150px">Nombre de la sociedad</th>
+                            <th class="min-w-150px">Nombre comercial</th>
+                            <th class="min-w-120px">E-mail</th>
+                            <th class="min-w-120px">Representante legal</th>
+
+                            <th *ngIf="activeTab === 'externos'" class="min-w-120px">Estado</th>
+                            <!-- <th *ngIf="activeTab === 'externos'" class="min-w-100px text-end">Acciones</th> -->
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let usuario of usuariosFiltradosPJ">
+                            <td>
+                              <div class="form-check form-check-sm form-check-custom form-check-solid">
+                                <!-- Dentro de tu loop *ngFor para los checkboxes -->
+                                <input type="checkbox" class="form-check-input widget-9-check" [value]="usuario.nit"
+                                  (change)="toggleUsuarioSeleccionadoPJ(usuario, $event)" />
+                              </div>
+                            </td>
+                            <td>{{ usuario.nit_sociedad }}</td>
+                            <td>{{ usuario.nombre_sociedad }}</td>
+                            <td>{{ usuario.nombre_comercial }}</td>
+                            <td>{{ usuario.email }}</td>
+                            <td>
+                              {{ usuario.primer_nombre_representante }}
+                              {{ usuario.segundo_nombre_representante }}
+                              {{ usuario.otros_nombres_representante }}
+                              {{ usuario.primer_apellido_representante }}
+                              {{ usuario.segundo_apellido_representante }}
+                              {{ usuario.apellido_casada_representante }}
+
+                            </td>
+
+                            <td *ngIf="activeTabPJ === 'juridicas'">{{ transformarEstatus(usuario.status) }}</td>
+                            <!-- <td>
+                            <div class="d-flex justify-content-end flex-shrink-0">
+  
+                              <a *ngIf="activeTab === 'externos'" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" (click)="openEditUserForm(usuario, usuario.tipo_cuenta);">
+                                <span>Loading</span>
+                              </a>
+                            </div>
+                          </td> -->
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+
+                    <div class="d-flex justify-content-center mt-5">
+                      <!-- Pagination for Juridico Active Users -->
+                      <ng-container *ngIf="activeTabPJ === 'juridicas' && usuariosFiltradosPJ?.length">
+                        <button *ngIf="currentPageJur > 1" (click)="loadUsuariosJur(previousPageJur ?? 1)">
+                          <i class="fa-solid fa-chevron-left" style="color: #0B2A4A;"></i>
+                        </button>
+                        <h3 class="texto-custom" style="color: #0B2A4A;">Página {{ currentPageJur }} de {{ countPageJur }}</h3>
+                        <button *ngIf="currentPageJur < countPageJur" (click)="loadUsuariosJur(nextPageJur ?? 1)">
+                          <i class="fa-solid fa-chevron-right" style="color: #0B2A4A;"></i>
+                        </button>
+                      </ng-container>
+                    
+                      <!-- Pagination for Juridico Deactivated/Deleted Users -->
+                      <ng-container *ngIf="activeTabPJ === 'eliminados' && usuariosFiltradosPJ?.length">
+                        <button *ngIf="currentPageJurDel > 1" (click)="loadUsuariosJurDel(previousPageJurDel ?? 1)">
+                          <i class="fa-solid fa-chevron-left" style="color: #0B2A4A;"></i>
+                        </button>
+                        <h3 class="texto-custom" style="color: #0B2A4A;">Página {{ currentPageJurDel }} de {{ countPageJurDel }}</h3>
+                        <button *ngIf="currentPageJurDel < countPageJurDel" (click)="loadUsuariosJurDel(nextPageJurDel ?? 1)">
+                          <i class="fa-solid fa-chevron-right" style="color: #0B2A4A;"></i>
+                        </button>
+                      </ng-container>
+                    </div>
+                    
+
+                  </ng-container>
+                </div>
+
+              </form>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

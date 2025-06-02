@@ -1,0 +1,19 @@
+.tab {
+    background-color: var(--main-lightest);
+    color: var(--main-1);
+    border-radius: 5px 5px 0px 0px;
+    border: none;
+}
+
+.tab:hover {
+    background-color: var(--main-lighter);
+}
+
+.tab:active {
+    color: var(--main-1);
+}
+
+.tab:disabled {
+    background-color: white;
+    opacity: 1;
+}

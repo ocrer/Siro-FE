@@ -1,0 +1,8 @@
+.colort{   
+    color: #003054 !important;
+}
+
+.border-primary {
+    --bs-border-opacity: 1;
+    border-color: #003054 !important;
+}

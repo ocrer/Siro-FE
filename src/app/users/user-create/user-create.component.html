@@ -1,0 +1,144 @@
+<div class="user-create-component">
+    <div class="row">
+      <div class="col-12 ps-5">
+        <h2>CREACIÓN DE USUARIOS INTERNOS</h2>
+      </div>
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <form [formGroup]="internalUserForm">
+              <div class="row px-5">
+                <div class="col-12">
+                  <h2>Agregar Nuevo</h2>
+                </div>
+  
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Primer Nombre</span>
+                  <input type="text" formControlName="firstName">
+                  <div
+                    *ngIf="
+                      internalUserForm.get('firstName')?.hasError('required') &&
+                      internalUserForm.get('firstName')?.touched
+                    "
+                    class="fv-plugins-message-container invalid-feedback">
+                    Primer Nombre es un campo necesario
+                  </div>
+                </div>
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Segundo Nombre</span>
+                  <input type="text" formControlName="middleName">
+                </div>
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Otros nombres</span>
+                  <input type="text" formControlName="anotherName">
+                </div>
+  
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Primer Apellido</span>
+                  <input type="text" formControlName="lastName">
+                  <div
+                    *ngIf="
+                      internalUserForm.get('lastName')?.hasError('required') &&
+                      internalUserForm.get('lastName')?.touched
+                    "
+                    class="fv-plugins-message-container invalid-feedback">
+                    Primer Apellido es un campo necesario
+                  </div>
+                </div>
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Segundo Apellido</span>
+                  <input type="text" formControlName="lastNameSec">
+                </div>
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Apellido Casada</span>
+                  <input type="text" formControlName="marriedName">
+                </div>
+  
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>NIT</span>
+                  <input type="text" formControlName="nit">
+                  <div
+                    *ngIf="
+                      internalUserForm.get('nit')?.hasError('required') &&
+                      internalUserForm.get('nit')?.touched
+                    "
+                    class="fv-plugins-message-container invalid-feedback">
+                    NIT es un campo necesario
+                  </div>
+                </div>
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Correo electrónico</span>
+                  <input type="text" formControlName="email">
+                  <div
+                    *ngIf="
+                      internalUserForm.get('email')?.hasError('required') &&
+                      internalUserForm.get('email')?.touched
+                    "
+                    class="fv-plugins-message-container invalid-feedback">
+                    Correo electrónico es un campo necesario
+                  </div>
+                </div>
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>DPI o CUI</span>
+                  <input type="text" formControlName="dpi">
+                  <div
+                    *ngIf="
+                      internalUserForm.get('dpi')?.hasError('required') &&
+                      internalUserForm.get('dpi')?.touched
+                    "
+                    class="fv-plugins-message-container invalid-feedback">
+                    DPI es un campo necesario
+                  </div>
+                </div>
+  
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Departamento/Area/Dirección</span>
+                  <select formControlName="department">
+                    <option value="fluid">Seleccionar</option>
+                    <option value="1">Recursos Humanos</option>
+                  </select>
+                  <div
+                    *ngIf="
+                      internalUserForm.get('department')?.hasError('required') &&
+                      internalUserForm.get('department')?.touched
+                    "
+                    class="fv-plugins-message-container invalid-feedback">
+                    Seleccione el Departamento
+                  </div>
+                </div>
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Renglón Presupuestario</span>
+                  <select formControlName="renglon">
+                    <option value="fluid">Seleccionar</option>
+                    <option value="1">Subgrupo 18</option>
+                  </select>
+                  <div
+                    *ngIf="
+                      internalUserForm.get('renglon')?.hasError('required') &&
+                      internalUserForm.get('renglon')?.touched
+                    "
+                    class="fv-plugins-message-container invalid-feedback">
+                    Seleccione el Tipo de Renglon
+                  </div>
+                </div>
+                <div class="form-text col-xxl-4 col-xl-4 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                  <span>Rol</span>
+                  <select>
+                    <option value="fluid">Seleccionar</option>
+                  </select>
+                </div>
+  
+                <!--Table users-->                
+                <div class="col-xxl-2 offset-xxl-4 col-xl-2 offset-xl-4 col-lg-2 offset-lg-4 col-md-6 offset-md-0 col-sm-12 offset-sm-0 col-xs-12 offset-xs-0 me-0">
+                  <a routerLink="/users/list" class="btn button-custom-reset">Cancelar</a>
+                  <button type="button" class="btn button-custom-info text-truncate" (click)="addUser()">
+                    Nuevo usuario
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+</div> 

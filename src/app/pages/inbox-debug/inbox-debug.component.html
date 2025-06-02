@@ -1,0 +1,399 @@
+<div *ngIf="formSubmitted" class="loading-screen">
+    <div class="mensaje fs-3">
+        <div>Enviando solicitud, espere un momento. No recargue la página o se salga hasta recibir la confirmación...</div>
+        <div class="spinner-border text-primary mt-3" role="status"></div>
+    </div>
+</div>
+<div class="contenedor-pagina m-auto mt-5">
+    <div class="white-card w-100 mb-3 d-flex gap-3 justify-content-between p-2">
+        <form [formGroup]="formAuth" (ngSubmit)="submitAuth()">
+            <div class="d-flex gap-2 align-items-end">
+                <div>
+                    <label>Departamento</label>
+                    <select class="form-select" formControlName="departamento">
+                        <option value="" disabled>--Selecciona--</option>
+                        <option *ngFor="let departamento of departamentos" [value]="departamento.direccion_id">
+                            {{departamento.descripcion}}</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Rol</label>
+                    <select class="form-select" formControlName="rol">
+                        <option value="" disabled>--Selecciona--</option>
+                        <option *ngFor="let group of authGroups" [value]="group.id">{{group.name}}</option>
+                    </select>
+                </div>
+                <button class="btn btn-success">Buscar</button>
+                <!--<div class="input-group">
+                <input type="text" class="form-control" placeholder="Buscar solicitud...">
+                <button class="btn btn-secondary d-block d-md-none">
+                    <i class="fa-solid fa-magnifying-glass me-0"></i>
+                </button>
+                <button class="btn btn-secondary d-none d-md-block">
+                    <i class="fa-solid fa-magnifying-glass"></i>Buscar
+                </button>
+            </div>-->
+            </div>
+        </form>
+    </div>
+
+    <div class="row mb-md-4 gx-0">
+        <div class="col-lg-3 col-12" *ngIf="(!(solicitudEnfocada) || innerWidth > 992)">
+            <div class="white-card p-0 rounded-0 bg-transparent">
+                <div class="rounded-top d-flex flex-row p-0 tab-bar">
+                    <button class="btn tab" [disabled]="vistaPendientes"
+                        (click)="setVista('pendientes')">Pendientes</button>
+                    <button class="btn tab" [disabled]="vistaConfirmados"
+                        (click)="setVista('confirmados')">Terminados</button>
+                </div>
+
+                <div class="bandeja rounded-start" (scroll)="scrollBandeja($event)">
+                    <div class="w-100 mt-3 text-center" *ngIf="cargandoSolicitudes">
+                        <div class="label fs-3 mb-3">Cargando solicitudes...</div>
+                        <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <div *ngIf="!cargandoSolicitudes">
+                        <div class="w-100 mt-3 text-center p-3" *ngIf="solicitudesBandeja.length == 0">
+                            <div class="label fs-3 mb-3">Todavía no hay solicitudes para mostrar aquí</div>
+                            <i class="fa-regular fa-paper-plane fs-2 label"></i>
+                        </div>
+                        <button class="btn btn-bandeja d-flex flex-row w-100 mb-2"
+                            *ngFor="let solicitud of solicitudesBandeja" (click)="clickBandeja(solicitud)"
+                            [disabled]="(solicitudEnfocada && solicitud.id == solicitudEnfocada.id) || (pedidoGuardado && solicitud.id == pedidoGuardado.id)">
+                            <div class="d-flex flex-column gap-1 badge-tray">
+                                <i class="fa-solid fa-envelope opacity-50"></i>
+                            </div>
+                            <!--<div class="d-flex flex-column gap-1 badge-tray">
+                                <i class="fa-solid fa-pen-to-square opacity-50" *ngIf="solicitud.id_estado == 0"></i>
+                                <i class="fa-solid fa-envelope opacity-50" *ngIf="solicitud.id_estado == 1"></i>
+                                <i class="fa-solid fa-envelope text-primary" *ngIf="solicitud.id_estado == 2"></i>
+                                <i class="fa-solid fa-envelope-open-text text-primary" *ngIf="solicitud.id_estado == 3">
+                                    <i class="fa-solid fa-circle-check text-success"></i>
+                                </i>
+                                <i class="fa-solid fa-box text-primary" *ngIf="solicitud.id_estado == 4"></i>
+                                <i class="fa-solid fa-box-open text-primary" *ngIf="solicitud.id_estado == 5"><i
+                                        class="fa-solid fa-circle-check text-success"></i></i>
+                                <i class="fa-solid fa-envelope text-danger" *ngIf="solicitud.id_estado >= 6 "><i
+                                        class="fa-solid fa-circle-xmark"></i></i>
+                                <i class="fa-solid fa-bell text-warning"
+                                    *ngIf="(solicitud.id_estado == 1 && authService.esDirector()) || solicitud.id_estado == 3"></i>
+                            </div>-->
+                            <div class="name-tray text-start">
+                                <div class="d-flex">
+                                    <div class="flex-grow-1 text-truncate text-start" *ngIf="solicitud.id">
+                                        {{solicitud.solicitante?.first_name}} {{solicitud.solicitante?.last_name}}</div>
+                                    <div class="text-end opacity-50 text-nowrap ms-1">
+                                        {{fechaService.getFechaHoraFancy(solicitud.created_at)}}</div>
+                                </div>
+                                <div class="label">{{solicitud.rates![0]?.residencia?.departamento}}</div>
+                            </div>
+                        </button>
+                        <!--<div class="p-2 mb-5 text-center"
+                            *ngIf="vistaConfirmados && !ultimaPagConfirmados && !cargandoPaginaConfirmados && pedidosBandeja.length > 0">
+                            Desliza para cargar más pedidos
+                        </div>
+                        <div class="p-2 mb-4 d-flex justify-content-around align-items-center"
+                            *ngIf="vistaConfirmados && cargandoPaginaConfirmados">
+                            <div class="w-75">
+                                Cargando pedidos, un momento por favor...
+                            </div>
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>-->
+                        <!--<div class="p-2 mb-5 text-center"
+                            *ngIf="vistaCancelados && !ultimaPagCancelados && !cargandoPaginaCancelados && pedidosBandeja.length > 0">
+                            Desliza para cargar más pedidos
+                        </div>
+                        <div class="p-2 mb-4 d-flex justify-content-around align-items-center"
+                            *ngIf="vistaCancelados && cargandoPaginaCancelados">
+                            <div class="w-75">
+                                Cargando pedidos, un momento por favor...
+                            </div>
+                            <div class="spinner-border text-primary" role="status"></div>
+                        </div>-->
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-9 col-12" *ngIf="solicitudEnfocada || innerWidth > 991.98">
+            <div class="white-card p-0 h-100 panel">
+                <div class="mt-5 text-center text-secondary-emphasis opacity-75 fs-1" *ngIf="!solicitudEnfocada">
+                    <div *ngIf="!cargandoPanel">
+                        <div>Selecciona una solicitud para gestionarla</div>
+                        <i class="fa-regular fa-file fs-0 mt-3"></i>
+                    </div>
+                </div>
+
+                <div class="text-center" *ngIf="cargandoPanel">
+                    <div class="opacity-75 fs-3 mb-3 mt-5">Cargando solicitud...</div>
+                    <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+
+                <div *ngIf="solicitudEnfocada && !cargandoPanel" [ngbCollapse]="panelColapsado">
+                    <div class="d-flex justify-content-between align-items-center bg-main-subtle p-3">
+                        <div class="d-flex gap-2 align-items-center">
+                            <h4 class="text-main mb-0">Solicitante: {{solicitudEnfocada.solicitante?.first_name}}
+                                {{solicitudEnfocada.solicitante?.last_name}}
+                            </h4>
+                            <h4 class="bg-main text-white p-2 rounded opacity-75 mb-0">
+                                {{getTipoPersona(solicitudEnfocada.solicitante!.solicitant_type)}}
+                            </h4>
+                        </div>
+                        <i class="fa-solid fa-xmark text-main fs-3" (click)="resetPanel()"></i>
+                    </div>
+                    <div [ngbCollapse]="vistaPanel != ''">
+                        <div class="p-3">
+                            <div class="d-flex gap-2 mb-2">
+                                <button class="btn btn-secondary w-100" (click)="setFormObservacion()">
+                                    <i class="fa-solid fa-note-sticky"></i>Agregar observación
+                                </button>
+                                <button class="btn btn-secondary w-100" (click)="setFormSeguimiento()">
+                                    <i class="fa-solid fa-file-lines"></i>Agregar seguimiento
+                                </button>
+                                <button class="btn btn-primary w-100">
+                                    <i class="fa-solid fa-file-lines"></i>Compartir asignación
+                                </button>
+                                <button class="btn btn-success w-100" (click)="setPasoSiguiente()">
+                                    <i class="fa-regular fa-circle-right"></i>Asignar
+                                </button>
+                            </div>
+                            <div class="col-lg-12">
+                                <h5>Observaciones de esta solicitud</h5>
+                                <table class="table table-striped border">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 8rem;">Fecha añadida</th>
+                                            <th>Autor</th>
+                                            <th>Observación</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let observacion of solicitudEnfocada.observaciones">
+                                            <td>{{fechaService.getFechaHoraNum(observacion.fecha!)}}</td>
+                                            <td>{{observacion.id_usuario}}</td>
+                                            <td>{{observacion.contenido}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-flex gap-2 mb-2">
+                                <button class="btn btn-panel w-100 fw-semibold" (click)="setLista('historial')"
+                                    [disabled]="vistaLista == 'historial'">
+                                    Historial de cambios
+                                </button>
+                                <button class="btn btn-panel w-100 fw-semibold" (click)="setLista('seguimientos')"
+                                    [disabled]="vistaLista == 'seguimientos'">
+                                    Seguimientos
+                                </button>
+                            </div>
+                            <div [ngbCollapse]="vistaLista != 'historial'">
+                                <h5>Historial de esta solicitud</h5>
+                                <table class="table table-striped border">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 8rem;">Estado</th>
+                                            <th>Fecha de actualización</th>
+                                            <th>Editado por</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let historial of solicitudEnfocada.historial_status">
+                                            <td>{{historial.status}}</td>
+                                            <td>{{fechaService.getFechaHoraNum(historial.fecha)}}</td>
+                                            <td>{{historial.id_usuario}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div [ngbCollapse]="vistaLista != 'seguimientos'">
+                                <h5>Seguimientos de esta solicitud</h5>
+                                <table class="table table-striped border">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 8rem;">Fecha</th>
+                                            <th>Editado por</th>
+                                            <th>Título</th>
+                                            <th>Descripción</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let seguimiento of solicitudEnfocada.seguimientos">
+                                            <td>{{fechaService.getFechaHoraNum(seguimiento.fecha!)}}</td>
+                                            <td>{{seguimiento.id_usuario}}</td>
+                                            <td>{{seguimiento.asunto}}</td>
+                                            <td>{{seguimiento.contenido}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="px-2">
+                            <button class="btn btn-panel w-100  text-start p-3 fs-4 fw-semibold rounded" role="button"
+                                (click)="datosSolicitud = !datosSolicitud">
+                                <i class="fa-solid fa-list me-2"></i>
+                                Datos de la solicitud
+                            </button>
+                        </div>
+                        <div class="p-3" [ngbCollapse]="datosSolicitud">
+                            <div class="d-flex justify-content-between mb-2">
+                                <div class="label">Correlativo {{solicitudEnfocada.correlative}}</div>
+                                <div class="label">{{fechaService.getFechaHoraNum(solicitudEnfocada.created_at)}}</div>
+                            </div>
+                            <h5>Datos del solicitante</h5>
+                            <table class="table table-striped border">
+                                <tbody>
+                                    <tr>
+                                        <td style="width: 35%;">Correo electrónico</td>
+                                        <td>{{solicitudEnfocada.solicitante!.email}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>NIT</td>
+                                        <td>{{solicitudEnfocada.solicitante!.nit}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>No. Teléfono</td>
+                                        <td>{{solicitudEnfocada.solicitante!.telephone}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pertenencia socioligüística</td>
+                                        <td>{{solicitudEnfocada.etnia}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Zona</td>
+                                        <td>{{solicitudEnfocada.rates[0]?.residencia!.zone}} de
+                                            {{solicitudEnfocada.rates[0]?.residencia!.municipio}},
+                                            {{solicitudEnfocada.rates[0]?.residencia!.departamento}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Avenida/calle</td>
+                                        <td>{{solicitudEnfocada.rates![0]?.residencia!.avenue}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>No. de Apto/Casa</td>
+                                        <td>{{solicitudEnfocada.rates![0]?.residencia!.no_apto}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Finca/Parcela</td>
+                                        <td>{{solicitudEnfocada.rates![0]?.residencia!.finca}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="row">
+
+                                <div class="col-lg-6">
+                                    <h5>Referencias personales</h5>
+                                    <table class="table table-striped border">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 8rem;">No. Teléfono</th>
+                                                <th>Nombre</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let referencia of solicitudEnfocada.referencias">
+                                                <td>{{referencia.telephone}}</td>
+                                                <td>{{referencia.full_name}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-6">
+                                    <h5>Límites y montos del arrendamiento</h5>
+                                    <table class="table table-striped border">
+                                        <thead>
+                                            <tr>
+                                                <th>Límite</th>
+                                                <th>Tipo</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let rate of solicitudEnfocada.rates">
+                                                <td>
+                                                    {{rate?.rate?.limit_rate}}
+                                                </td>
+                                                <td>
+                                                    {{rate?.rate?.rate}}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-lg-12">
+                                    <h5>Documentación</h5>
+
+                                    <table class="table table-striped border">
+                                        <thead>
+                                            <tr>
+                                                <th>Nombre del documento</th>
+                                                <th>Tipo de documento</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let archivo of solicitudEnfocada.files">
+                                                <td>{{archivo.file_name}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-2" [ngbCollapse]="vistaPanel != 'form-seg'">
+                        <form [formGroup]="formSeguimiento" (ngSubmit)="submitSeguimiento()">
+                            <h4>Nuevo Seguimiento</h4>
+                            <div class="row mb-2">
+                                <div class="col-12">
+                                    <label for="asunto">Título</label>
+                                    <input class="form-control" id="asunto" formControlName="asunto" type="text">
+                                </div>
+                                <div class="col-8">
+                                    <label for="contenido">Descripción</label>
+                                    <textarea class="form-control" id="contenido" formControlName="contenido"
+                                        type="text" rows="2"></textarea>
+                                </div>
+                                <div class="col-4">
+                                    <label for="asunto">Adjuntar archivo</label>
+                                    <input class="form-control" type="file">
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-secondary" type="button" (click)="vistaPanel = ''">
+                                    <i class="fa-solid fa-circle-xmark"></i>Cancelar
+                                </button>
+                                <button class="btn btn-success">
+                                    <i class="fa-solid fa-circle-check"></i>Guardar seguimiento
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="p-2" [ngbCollapse]="vistaPanel != 'form-obs'">
+                        <form [formGroup]="formObservacion" (ngSubmit)="submitObservacion()">
+                            <h4>Nueva Observación</h4>
+                            <div class="row mb-2">
+                                <div class="col-12">
+                                    <label for="contenido">Contenido</label>
+                                    <textarea class="form-control" id="contenido" formControlName="contenido"
+                                        type="text" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-secondary" type="button" (click)="vistaPanel = ''">
+                                    <i class="fa-solid fa-circle-xmark"></i>Cancelar
+                                </button>
+                                <button class="btn btn-success">
+                                    <i class="fa-solid fa-circle-check"></i>Guardar observación
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

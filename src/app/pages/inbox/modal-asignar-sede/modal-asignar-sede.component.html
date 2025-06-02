@@ -1,0 +1,33 @@
+<div *ngIf="formSubmitted" class="loading-screen">
+    <div class="mensaje fs-3">
+        <div>Enviando solicitud, espere un momento. No recargue la página o se salga hasta recibir la confirmación...</div>
+        <div class="spinner-border text-primary mt-3" role="status"></div>
+    </div>
+</div>
+<form [formGroup]="form">
+    <div class="modal-body">
+        <h4 class="modal-title mb-3" id="modal-title">Asignar Usuario y Sede</h4>
+
+        <label>Selecciona una sede:</label>
+        <select class="form-select" formControlName="sede">
+            <option *ngFor="let sede of sedes" [value]="sede.id">{{sede.name}}</option>
+        </select>
+
+        <label>Selecciona un usuario de la lista para que gestione este documento:</label>
+        <select class="form-select" formControlName="usuario_asignado">
+            
+            <option *ngFor="let usuario of usuariosForm" [value]="usuario.id">
+                {{usuario.primer_nombre}} {{usuario.primer_apellido}} ({{usuario.email}})
+            </option>
+        </select>
+
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="modal.dismiss('cancel click')"><i
+                class="fa-solid fa-ban"></i>Cancelar</button>
+
+        <button type="button" class="btn btn-primary" type="submit" (click)="asignarUsuario()" [disabled]="!form.valid">
+            <i class="fa-solid fa-circle-check"></i>Confirmar y Generar
+        </button>
+    </div>
+</form>

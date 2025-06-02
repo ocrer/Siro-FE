@@ -1,0 +1,657 @@
+/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+@import "../node_modules/@syncfusion/ej2-base/styles/material.css";
+@import '../node_modules/@syncfusion/ej2-popups/styles/material.css';  
+@import '../node_modules/@syncfusion/ej2-navigations/styles/material.css';
+
+@import './assets/styles/syncfusion-theme.css';
+@import '~@fortawesome/fontawesome-free/css/all.min.css';
+
+:root {
+    
+    --main-lightest: #f4fcff;
+    --main-lighter: #d8f5ff;
+    --main-light: #87d0eb;
+    --main: #218fb7; 
+    --main-1: #0a7ba4;
+    --main-2: #0a6a9b;
+    --main-3: #045177;
+    --main-4: #003d5e;
+    --main-text: #142e37;
+
+    --aqua: #54B6A2;
+    --aqua-light: #84d7c6;
+    --aqua-lighter: #9de7d8;
+    --aqua-dark: #357265;
+
+    --verde-lighter: #ddf7e5;
+    --verde-light: #9fd2b0; 
+    --verde: #53b072;
+    --verde-1: #3a9f5b;
+    --verde-2: #2c815c;
+    
+    --verde-dark: #3b8d56;
+    --verde-text: #132419;
+
+    --azul-lighter: #5890da;
+    --azul-light: #4575b5;
+    --azul: #2a54a7;
+    --azul-1: #1a469e;
+    --azul-2: #133272;
+    --azul-3: #131c3c;
+    --azul-text: #00182a;
+
+    --rojo: #d64242;
+    --rojo-1: #bf2739;
+    --rojo-2: #9d1321;
+
+    --amarillo: #f4cb2c;
+    --naranja: #F2AA44;
+
+    --secundario: #ebeff5;
+    --secundario-1: #c7ccd6;
+    --secundario-2: #b2bbca;
+    --secundario-3: #939aa4;
+    --secundario-4: #46464b;
+    --secundario-text: #616165;
+    
+
+    --border-light: #9aa8c788;
+    --text-light: #727a8d;
+    --dark: #404447;
+    --dark-1: #71767c;
+}
+
+.label, label {
+    color: #848a9b;
+}
+
+input.form-control:focus, select.form-select:focus, textarea.form-control:focus {
+    border-color: #91c9de;
+    box-shadow: 0 0 0 4px rgba(34, 147, 189, 0.25);
+}
+
+
+
+::ng-deep input.e-input.e-keyboard {
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--bs-body-color);
+}
+
+button.btn.btn-success {
+    background-color: var(--verde);
+    border: 1px solid var(--verde);
+    color: white;
+}
+
+.btn.btn-success:hover {
+    background-color: var(--verde-dark);
+    border: 1px solid var(--verde-dark);
+}
+
+.btn.btn-primary, .btn.btn-primary:disabled {
+    background-color: var(--main);
+    border: 1px solid var(--main);
+    color: white;
+}
+
+.btn.btn-primary:hover {
+    background-color: var(--main-1);
+    border: 1px solid var(--main-1);
+}
+
+.btn.btn-primary:first-child:active, :not(.btn-check)+.btn.btn-primary:active {
+    background-color: var(--main-2);
+    border: 1px solid var(--main-2);
+}
+
+.btn.btn-outline-primary, .btn-check+.btn.btn-outline-primary:hover {
+    border-color: var(--main);
+    color: var(--main);
+}
+
+.btn-check:checked+.btn.btn-outline-primary {
+    color: white;
+    background-color: var(--main);
+    border: 1px solid var(--main);
+}
+
+.btn.btn-outline-secondary, .btn-check+.btn.btn-outline-secondary:hover {
+    border-color: var(--secundario-2);
+    color: var(--secundario-2);
+}
+
+.btn-check:checked+.btn.btn-outline-secondary {
+    color: white;
+    background-color: var(--secundario-2);
+    border: 1px solid var(--secundario-2);
+}
+
+.btn.btn-danger {
+    background-color: var(--rojo);
+    border: 1px solid var(--rojo);
+    color: white;
+}
+
+.btn.btn-danger:hover {
+    background-color: var(--rojo-1);
+    border: 1px solid var(--rojo-1);
+}
+
+.btn.btn-danger:first-child:active {
+    background-color: var(--rojo-2);
+    border: 1px solid var(--rojo-2);
+}
+
+.btn.btn-secondary {
+    background-color: var(--secundario);
+    border: 1px solid var(--secundario);
+    color: var(--secundario-text);
+}
+
+.btn.btn-secondary:hover {
+    background-color: var(--secundario-1);
+    border: 1px solid var(--secundario-1);
+    color: var(--secundario-text);
+}
+
+hr {
+    color: #dee2e6 !important;
+    opacity: 1 !important;
+}
+
+.loading-screen{
+    width: 100%;
+    height: 100%;
+    background-color: #fff5;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    backdrop-filter: blur(3px);
+}
+
+.loading-screen .mensaje {
+    position: absolute;
+    top: 35%;
+    width: 100%;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 350;
+}
+
+.loading-screen .mensaje .spinner-border {
+    width: 5rem;
+    height: 5rem;
+}
+
+::ng-deep .e-spinner-pane.e-spin-show {
+    position: relative;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    pointer-events: all !important;
+}
+
+/*padding para contenedores de texto*/
+.pd-text {
+    padding: 0.5em 0.8rem;
+    border-radius: 3px;
+}
+
+button.btn {
+    padding: 0.5em 0.8rem;
+}
+
+.input-file {
+	width: 0.1px;
+	height: 0.1px;
+	opacity: 0;
+	overflow: hidden;
+	position: absolute;
+	z-index: -1;
+}
+
+.file-upload {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+.file-upload .btn {
+    margin: 0px;
+    background-color: var(--main);
+    color: white;
+    border: none;
+    border-radius: 5px 0px 0px 5px;
+    padding: .375rem 0.75rem;
+
+}
+
+.file-upload .btn:hover {
+    background-color: var(--main-1);
+    color: white;
+}
+
+.file-upload .btn:active {
+    background-color: var(--main-2) !important;
+    color: white !important;
+}
+
+.file-upload div {
+    margin:0px;
+    color: var(--main);
+    border: 1px solid #49a7c899;
+    border-radius: 0px 5px 5px 0px;
+    line-height: 1.5;
+    padding: .375rem 0.75rem;
+    flex-grow: 1;
+}
+
+.bg-lightest {
+    background-color: var(--main-lightest);
+    border-radius: 3px;
+}
+
+.white-card {
+    background-color: white;
+    border-radius: 5px;
+    padding: 1rem;
+    box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .2);
+}
+
+.card-shadow {
+    box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .2);
+}
+
+.fs-7 {
+    font-size: 0.8rem !important;
+}
+
+div.accordion-body {
+    padding: 0px;
+}
+
+div.accordion-item {
+    border: none;
+}
+
+button.accordion-button:focus {
+    box-shadow: none;
+}
+
+.grayscale {
+    filter: grayscale();
+}
+
+ngx-dropzone {
+    border: 1px dashed var(--secundario-2) !important;
+    color: var(--secundario-2) !important;
+}
+
+ngx-dropzone:hover {
+    border-color: var(--main) !important;
+}
+
+
+/* Estilos para el modal de mantenimiento */
+.maintenance-modal .modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+
+  .header-modal{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .maintenance-modal .modal-header {
+    background: linear-gradient(135deg, #002c6d 0%, #1b55b8 100%)!important;
+    color: white;
+    border-bottom: none;
+    padding: 20px 25px;
+    position: relative;
+    
+  }
+  
+  .maintenance-modal .modal-header .icon-container {
+    background-color: rgba(255, 255, 255, 0);
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    float: left;
+    
+  }
+  
+  .maintenance-modal .modal-header .icon-container svg {
+    color: rgb(236, 236, 236)!important;
+    stroke-width: 1;
+  }
+  
+  .maintenance-modal .modal-header .modal-title {
+    font-weight: 600;
+    font-size: 1.4rem;
+    padding-top: 5px;
+   
+  }
+  
+  .maintenance-modal .modal-header .close {
+    color: rgb(46, 46, 46);
+    opacity: 0;
+    text-shadow: none;
+    margin-top: -5px;
+   
+  }
+  
+  .maintenance-modal .modal-header .close:hover {
+    opacity: 1;
+  }
+  
+  .maintenance-modal .modal-body {
+    padding: 25px;
+    color: #495057;
+    font-size: 1rem;
+  }
+  
+  .maintenance-modal .maintenance-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  
+  .maintenance-modal .maintenance-details {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+  }
+  
+  .maintenance-modal .maintenance-details p {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .maintenance-modal .maintenance-details i {
+    color: #28a745!important;
+    margin-right: 10px;
+    font-size: 1.2rem;
+  }
+  
+  .maintenance-modal .thank-you-text {
+    font-style: italic;
+    text-align: center;
+    color: #6c757d;
+    margin-top: 15px;
+  }
+  
+  .maintenance-modal .modal-footer {
+    border-top: none;
+    background-color: #f8f9fa;
+    padding: 15px 25px;
+    justify-content: center;
+  }
+  
+  .maintenance-modal .btn-understood {
+    background: linear-gradient(135deg, #0e4392 0%, #2575fc 100%)!important;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 25px;
+    font-weight: 500;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(17, 64, 167, 0.3)!important;
+  }
+  
+  .maintenance-modal .btn-understood:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(17, 64, 167, 0.3);
+  }
+  
+  .maintenance-modal .btn-understood i {
+    margin-right: 8px;
+  }
+  
+
+
+/*ESTILOS INBOX*/
+@media (min-width: 1400px) {
+    div.container-xxl{max-width: 1500px;}
+}
+
+@media (max-width: 1399.98px) {
+    div.container-xxl {
+        width: 100%;
+    }
+}
+
+.doc-no-escogido, .mensaje-vacio {
+    text-align: center;
+    padding: 40px;
+    color: #0005;
+    font-size: 25pt;
+    padding-top: 120px;
+}
+
+.mensaje-vacio {
+    padding-top: 90px;
+}
+
+.doc-no-escogido i, .mensaje-vacio i {
+    font-size: 2.5em;
+}
+
+.boton-volver {
+    border: none;
+    padding-left: 15px;
+    transition-duration: 200ms;
+    transition-timing-function: ease-in-out;
+    transition: 0.2s all ease;
+}
+
+.boton-volver:hover {
+    color: #00678d;
+    padding-left: 0px;
+    transition-duration: 200ms;
+    transition-timing-function: ease-in-out;
+    transition: 0.2s all ease;
+}
+
+button.card-titulo.accordion-button {
+    background-color: var(--main-light);
+    color: white;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+button.card-titulo.accordion-button:hover {
+    background-color: var(--main);
+}
+
+button.card-titulo.accordion-button.collapsed {
+    background-color: var(--main-lighter);
+    color: var(--main-1);
+}
+
+button.card-titulo.accordion-button.collapsed:hover {
+    background-color: var(--main-light);
+    color: white;
+}
+
+.bg-main {
+    background-color: var(--main);
+}
+
+.bg-main-subtle {
+    background-color: var(--main-lighter);
+}
+
+.text-main {
+    color: var(--main);
+}
+
+
+
+.card-subtitulo {
+    background-color: var(--main-lighter);
+    color: var(--main-2);
+}
+
+.btn-pagina {
+    border: none;
+    color: var(--main-2);
+    background-color: #fff9;
+}
+
+.btn-pagina:hover, .btn-pagina:active {
+    border: none;
+    
+    background-color: #49a7c877;
+}
+
+@media (max-width: 1299px) {
+    .btn-pagina {
+        max-width: 120px;
+    }
+}
+
+.btn-archivo {
+    background-color: var(--main-lighter);
+    color: var(--main-2);
+    border: none;
+}
+
+.btn-archivo:hover {
+    background-color: var(--main-light);   
+}
+
+.btn-archivo:active {
+    background-color: var(--main);
+    color: var(--main-2);
+}
+
+.badge-tray {
+    padding-top: 5px;
+    width: 30px;
+}
+
+.name-tray {
+    width: calc(100% - 30px);
+}
+
+i.nuevo {
+    color: var(--verde);
+}
+
+i.asignado {
+    color: var(--main);
+}
+
+i.inactivo {
+    color: var(--secundario-text);
+    opacity: 0.5;
+}
+
+.msj-carga {
+    height: 9rem;
+    background-color: #fff7;
+}
+
+::ng-deep .e-spinner-pane {
+    position: relative;
+}
+
+.header-servicio {
+    background-color: var(--main-lighter);
+    color: var(--main-2);
+    border-radius: 5px 5px 0px 0px;
+    padding: 0.7rem 1rem;
+}
+
+.body-servicio {
+    background-color: var(--main-lightest);
+    border-radius: 0px 0px 5px 5px;
+    padding: 0.8rem 1rem;
+}
+
+.tag-servicio {
+    width: 11rem;
+    text-align: end;
+}
+
+@media (max-width:767.98px) {
+    .tag-servicio {
+        width: 5.5rem;
+    }
+}
+
+ejs-gantt {
+    max-height: 30rem;
+    overflow-y: auto;
+}
+
+button {
+    i::before {
+        font-size: 1.2em;
+    }
+
+    i {
+        margin-right: 0.5em;
+        position: relative;
+
+
+        i {
+            margin-right: 0px;
+            font-size: 0.65em;
+            position: absolute;
+            bottom: -0.3em;
+            right: -0.4em;
+            transition: .15s ease-in-out;
+            text-shadow:
+                -0.1em -0.1em 0 var(--bs-btn-bg),
+                0.1em -0.1em 0 var(--bs-btn-bg),
+                -0.1em 0.1em 0 var(--bs-btn-bg),
+                0.1em 0.1em 0 var(--bs-btn-bg);
+        }
+    }
+}
+
+button i::before {
+    font-size: 1.2em;
+}
+
+button i {
+    margin-right: 0.5em;
+    position: relative;
+}
+
+button i i {
+    margin-right: 0px;
+    font-size: 0.65em;
+    position: absolute;
+    bottom: -0.3em;
+    right: -0.4em;
+    transition: .15s ease-in-out;
+    text-shadow:
+        -0.1em -0.1em 0 var(--bs-btn-bg),
+        0.1em -0.1em 0 var(--bs-btn-bg),
+        -0.1em 0.1em 0 var(--bs-btn-bg),
+        0.1em 0.1em 0 var(--bs-btn-bg);
+}
+
+.e-gantt .e-gantt-splitter{
+    width: 100% !important;
+}
