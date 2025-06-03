@@ -1527,4 +1527,9 @@ applySearch(): void {
     }
   }
 
+  getTipoTramiteLabel(code: string = ""): string {
+    const match = this.folioTypes.find(f => f.value === code);
+    return match ? match.label : code;
+  }
+
 }
