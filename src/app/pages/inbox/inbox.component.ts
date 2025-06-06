@@ -363,6 +363,12 @@ applySearch(): void {
     else return 'Persona Jurídica'
   }
 
+  getTipoPersonaTitulo(id: number) {
+    // console.log(id);
+    if (id === 1) return 'Solicitante'
+    else return 'Representante Legal'
+  }
+
   getNombreRol(id: number): string {
     return this.authGroups.find(rol => rol.id == id)?.name || '';
   }
