@@ -16,7 +16,7 @@ export class LoginComponent implements OnInit {
   recaptchaResolved: boolean = false;
 
   constructor(
-    private authService: AuthService, 
+    private authService: AuthService,
     private router: Router,
     private modalService: NgbModal
   ) {}
@@ -77,7 +77,7 @@ export class LoginComponent implements OnInit {
 
   handleCaptchaResolved(event: any) {
     this.recaptchaResolved = true;
-    console.log('Captcha resuelto:', event);
+    //console.log('Captcha resuelto:', event);
   }
 }
 
@@ -91,10 +91,10 @@ export class LoginComponent implements OnInit {
           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
           <line x1="12" y1="9" x2="12" y2="13"></line>
           <line x1="12" y1="17" x2="12.01" y2="17"></line>
-        </svg>        
+        </svg>
       </div>
       <div class="header-modal">
-      <h4 class="modal-title">Aviso Importante</h4>      
+      <h4 class="modal-title">Aviso Importante</h4>
       <button type="button" class="close" aria-label="Close" (click)="activeModal.dismiss('Cross click')">
         <span aria-hidden="true">&times;</span>
       </button>
@@ -104,7 +104,7 @@ export class LoginComponent implements OnInit {
       <p class="maintenance-text">El sistema estuvo fuera de servicio por <strong>mantenimiento programado</strong> durante los días <strong>13 al 15 de Mayo</strong>.</p>
       <div class="maintenance-details">
         <p><i class="fas fa-check-circle"></i> Actualizaciones de seguridad implementadas</p>
-        <p><i class="fas fa-check-circle"></i> Mejoras en el rendimiento del sistema</p>        
+        <p><i class="fas fa-check-circle"></i> Mejoras en el rendimiento del sistema</p>
       </div>
       <p class="thank-you-text">Agradecemos su comprensión y paciencia.</p>
     </div>

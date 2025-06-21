@@ -172,14 +172,14 @@ export class RentalRequestComponent implements OnInit {
   ethnicForm: FormGroup;
   references: FormGroup;
 
-  
+
   countries: any = [];
   departments: Department[] = [];
   municipalities: Municipality[] = [];
   lstMunicipalities: Municipality[] = [];
   lstMunicipalitiesResidence: Municipality[] = [];
   lstEthnicGroups: EthnicGroup[] = [];
-  
+
   lstRates: Rate[] = [];
   lstRatesFilter: Rate[] = [];
 
@@ -187,9 +187,9 @@ export class RentalRequestComponent implements OnInit {
   isDocumentValid: boolean = true;
   isReferenceValid = false;
   editingIndex: number | null = null;
-  isEditing: boolean = false; 
+  isEditing: boolean = false;
   isForeign: boolean = false;
-  
+
 
   user: any;
   extUserPI: any;
@@ -203,9 +203,9 @@ export class RentalRequestComponent implements OnInit {
   numSolicitants = 0;
   currentlyEditingType: number | null = null;
   addingFiador: boolean = true;
-  
+
   ratesGuardados: { id: number, rate: Rate, amount: number }[] = [];
-  limitRentals: LimitRental[] = []; 
+  limitRentals: LimitRental[] = [];
   currentLimit: number | null = null; // Track if we're editing a specific limit
   numLimitRentals: number = 0;
 
@@ -214,8 +214,8 @@ export class RentalRequestComponent implements OnInit {
 
   files: { file: File, documentType: string }[] = [];
   data: any;
-  
-  @ViewChild(FileUploadComponent) fileUploadComponent!: FileUploadComponent;  
+
+  @ViewChild(FileUploadComponent) fileUploadComponent!: FileUploadComponent;
 
   maxDate: string;
 
@@ -287,7 +287,7 @@ export class RentalRequestComponent implements OnInit {
       finca: [''],
       department_residence: ['', Validators.required],
       residence_municipality: ['', Validators.required],
-      
+
     });
 
     this.limitRate = this.fb.group({
@@ -297,7 +297,7 @@ export class RentalRequestComponent implements OnInit {
     }, {
       validators: [validateLimitFineSelected()]  // Add the custom validator here
     });
-    
+
 
     this.ethnicForm = this.fb.group({
       ethnic_group: ['', Validators.required]
@@ -420,7 +420,7 @@ export class RentalRequestComponent implements OnInit {
     this.transformToUppercase(this.ethnicForm);
     this.transformToUppercase(this.form);
     this.transformToUppercase(this.limitRate);
-    
+
     this.loading = false;
   }
 
@@ -454,13 +454,13 @@ export class RentalRequestComponent implements OnInit {
           this.form.get('persona')?.disable();    // Deshabilitar el control para que no se pueda cambiar
           this.patchCompanyData();                // Llenar los datos de la persona jurídica
         }
-    
+
         // Map nationality to code and set the select value
         const nationalityCode = this.mapNationalityToCode(response.data.nacionalidad || '');
         if (nationalityCode) {
           this.personalUser.patchValue({ nationality: nationalityCode });
         }
-        
+
         // Determinar si es DPI o Pasaporte y seleccionar el valor adecuado
         if (response.data.pasaporte) {
           this.personalUser.get('id_type')?.setValue(2);  // Seleccionar Pasaporte
@@ -469,10 +469,10 @@ export class RentalRequestComponent implements OnInit {
           this.personalUser.get('id_type')?.setValue(1);  // Seleccionar DPI
           this.setTypeDocument(1);  // Llamar a setTypeDocument para aplicar validadores y mostrar campos
         }
-    
+
         // Deshabilitar el control para que no se pueda cambiar
         this.personalUser.get('id_type')?.disable();
-    
+
         this.loading = false;
         console.log("Received data:", response);
       },
@@ -481,7 +481,7 @@ export class RentalRequestComponent implements OnInit {
         console.error("Failed to load data", error);
       }
     });
-    
+
   }
 
   setTypePerson(args: any) {
@@ -618,7 +618,7 @@ export class RentalRequestComponent implements OnInit {
     this.personalUser.patchValue(this.user);
     this.disableFieldsForMainSolicitant();
   }
-  
+
   resetForm() {
     this.personalUser.reset();
     Object.keys(this.personalUser.controls).forEach(key => {
@@ -655,7 +655,7 @@ export class RentalRequestComponent implements OnInit {
 
   disableRadioOptions() {
     const documentOptions = ['type_dpi', 'passport']; // Radio button IDs
-  
+
     documentOptions.forEach(option => {
       const radioElement = document.getElementById(option) as HTMLInputElement;
       if (radioElement) {
@@ -666,9 +666,9 @@ export class RentalRequestComponent implements OnInit {
 
   addSolicitant() {
     if (!this.personalUser.valid) {
-      ModalSimple.fire({ 
-        text: 'Por favor, verifique que los datos sean correctos.', 
-        icon: 'warning' 
+      ModalSimple.fire({
+        text: 'Por favor, verifique que los datos sean correctos.',
+        icon: 'warning'
       });
       return;
     }
@@ -676,10 +676,10 @@ export class RentalRequestComponent implements OnInit {
     if (this.personalUser.get('id_type')?.value === 1) {
       this.onDpiSelected();
     }
-  
+
     const formValue = this.personalUser.getRawValue();
     formValue.solicitant_type = 1; // Mark as applicant
-  
+
     // Convert nationality code to name before adding to the list
     const nationalityName = this.getCountryNameByCode(formValue.nationality);
     formValue.nationality = nationalityName;
@@ -687,9 +687,9 @@ export class RentalRequestComponent implements OnInit {
     // Ensure `country_birth` is saved correctly
     const birthCountryName = this.getCountryNameByCode(formValue.country_birth);
     formValue.country_birth = birthCountryName;
-  
+
     const solicitantData = { ...formValue };
-  
+
     // Ensure main applicant is not saved as a fiador
     if (this.currentlyEditing === 0 && formValue.solicitant_type === 2) {
       ModalSimple.fire({
@@ -698,7 +698,7 @@ export class RentalRequestComponent implements OnInit {
       });
       return;
     }
-  
+
     if (this.currentlyEditing !== null) {
       // Update the existing applicant
       this.lstSolicitants[this.currentlyEditing] = solicitantData;
@@ -715,7 +715,7 @@ export class RentalRequestComponent implements OnInit {
         icon: 'success'
       });
     }
-  
+
     this.numSolicitants = this.lstSolicitants.length;
     this.resetForm(); // Clear the form after adding
     this.addingFiador = true;
@@ -731,7 +731,7 @@ export class RentalRequestComponent implements OnInit {
       });
       return;
     }
-  
+
     if (this.personalUser.get('id_type')?.value === 1) {
       this.onDpiSelected();
     }
@@ -743,7 +743,7 @@ export class RentalRequestComponent implements OnInit {
     formValue.country_birth = this.getCountryNameByCode(formValue.country_birth);
 
     const solicitantData = { ...formValue };
-  
+
     // Check if it's the first applicant being added
     if (this.lstSolicitants.length === 0) {
       ModalSimple.fire({
@@ -752,12 +752,12 @@ export class RentalRequestComponent implements OnInit {
       });
       return;
     }
-  
+
     // Check if a fiador already exists (excluding the one being edited)
     const fiadorExists = this.lstSolicitants.some(
       (s, index) => s.solicitant_type === 2 && index !== this.currentlyEditing
     );
-  
+
     if (fiadorExists && this.currentlyEditing === null) {
       ModalSimple.fire({
         text: 'Solo puede haber un fiador en la lista.',
@@ -765,7 +765,7 @@ export class RentalRequestComponent implements OnInit {
       });
       return;
     }
-  
+
     if (this.currentlyEditing !== null) {
       // Update existing fiador
       this.lstSolicitants[this.currentlyEditing] = solicitantData;
@@ -781,56 +781,56 @@ export class RentalRequestComponent implements OnInit {
         icon: 'success'
       });
     }
-  
+
     this.currentlyEditing = null; // Reset editing index
     this.resetForm();
     this.addingFiador = true;
     console.log(this.lstSolicitants);
-  }  
-  
+  }
+
   isFormIncomplete(formValue: any): boolean {
     return (
-      !formValue.first_name || !formValue.last_name || 
-      !formValue.email || !formValue.telephone || 
-      !formValue.nationality || 
+      !formValue.first_name || !formValue.last_name ||
+      !formValue.email || !formValue.telephone ||
+      !formValue.nationality ||
       !formValue.department_of_birth_id || !formValue.municipality_of_birth_id
     );
   }
 
   get canAddGuarantor(): boolean {
-    const isEditingFiador = this.currentlyEditing !== null 
+    const isEditingFiador = this.currentlyEditing !== null
                             && this.lstSolicitants[this.currentlyEditing]?.solicitant_type === 2;
-  
+
     const fiadorExists = this.lstSolicitants.some(
       (s, index) => s.solicitant_type === 2 && index !== this.currentlyEditing
     );
-  
+
     return !fiadorExists || isEditingFiador;
-  }   
+  }
 
   editSolicitant(index: number) {
     this.currentlyEditing = index;
     const selectedSolicitant = this.lstSolicitants[index];
-  
+
     const nationalityCode = this.mapNationalityToCode(selectedSolicitant.nationality) || '';
     const birthCountryCode = this.mapNationalityToCode(String(selectedSolicitant.country_birth)) || '';
 
     this.disableRadioOptions();
-    
+
     // Patch the form with the solicitant data
     this.personalUser.patchValue({
       ...selectedSolicitant,
       nationality: nationalityCode, // Ensure this is correctly mapped
       country_birth: birthCountryCode,
     });
-  
+
     // Disable the nationality field for the main applicant (first solicitant)
     if (this.currentlyEditing === 0) {
       this.disableFieldsForMainSolicitant();
     } else {
       this.personalUser.get('nationality')?.enable(); // Enable for other applicants
     }
-  
+
     // Ensure that nationality gets updated properly if ID type is DPI (type 1)
     if (selectedSolicitant.id_type === 1) {
       setTimeout(() => {
@@ -839,22 +839,22 @@ export class RentalRequestComponent implements OnInit {
         });
       });
     }
-  
+
     // Set the fiador flag based on the type of solicitant
     this.addingFiador = selectedSolicitant.solicitant_type === 2;
-  
+
     this.personalUser.markAllAsTouched();
-  
+
     // Debug: Log the updated form value for troubleshooting
     console.log('Patched Form Value:', this.personalUser.value);
-  }    
-   
+  }
+
   removeSolicitant(index: number) {
     if (index === 0) {
       ModalSimple.fire({ text: 'No se puede eliminar el solicitante principal.', icon: 'warning' });
       return;
     }
-  
+
     ModalConfirmar.fire({ text: '¿Está seguro de que desea eliminar este solicitante?', icon: 'warning' }).then(result => {
       if (result.isConfirmed) {
         this.lstSolicitants.splice(index, 1);
@@ -862,8 +862,8 @@ export class RentalRequestComponent implements OnInit {
         ModalSimple.fire({ text: 'Solicitante eliminado exitosamente.', icon: 'success' });
       }
     });
-  }    
-  
+  }
+
   getSolicitantTypeDescription(type: number): string {
     const types = {
       1: 'Solicitante',
@@ -873,7 +873,7 @@ export class RentalRequestComponent implements OnInit {
     return types[type] || 'Desconocido';
   }
   // refactored code as of 10/16/2024 ends
-  
+
 
 // Add or edit limit rate
 typeRateMap: { [key: number]: string } = {
@@ -881,7 +881,7 @@ typeRateMap: { [key: number]: string } = {
   2: 'Lagos y Ríos'
 };
 
-// QA Siro 18. 
+// QA Siro 18.
 addLimitRate() {
   this.limitRate.markAllAsTouched();  // Mark fields as touched for validation
 
@@ -993,7 +993,7 @@ editLimitRate(index: number) {
   this.isEditing = true;
 
   const rateToEdit = this.limitRentals[index];
-  
+
   // Populate the form with the values of the selected item to edit
   this.limitRate.patchValue({
     typeRate: rateToEdit.type,
@@ -1097,7 +1097,7 @@ getTotalOfAllLimits(): number {
   return this.getGroupedTotals().reduce((sum, total) => sum + total.totalMeassure, 0);
 }
 
-// QA Siro 18. ends 
+// QA Siro 18. ends
 
   //limits ends here
 
@@ -1208,7 +1208,7 @@ getTotalOfAllLimits(): number {
         const folioId = response.id; // Adjust based on the response structure
         this.fileUploadComponent.postFile(folioId, this.user.id);
         console.log('Folio created successfully:', response);
-        
+
         // Enviar el tipo de trámite con el folio_id y tipo 'A'
         const tipoTramiteData = { folio: folioId, tipo_tramite: 'A' }; // 'A' represents the type of trámite
         this.requestService.postFolioTipoTramite(tipoTramiteData).subscribe({
@@ -1227,7 +1227,7 @@ getTotalOfAllLimits(): number {
           next: () => console.log('Dirección del inmueble guardada exitosamente.'),
           error: err => console.error('Error guardando la dirección del inmueble:', err)
         });
-        
+
 
         const createRequests: Observable<any>[] = [];
         // Prepare solicitants data
@@ -1292,7 +1292,7 @@ getTotalOfAllLimits(): number {
               rate_amount: rate.id, // Asegúrate de ajustar esto si 'id' no es la propiedad correcta
               folio: folioId,
               address: addressResponses[0].id, // Asumiendo que esto es un número
-              amount: rate.meassure 
+              amount: rate.meassure
             };
           });
           console.log('Rates Data to be sent:', ratesData);
@@ -1405,23 +1405,23 @@ getTotalOfAllLimits(): number {
 
   validateNITInput(event: Event): void {
     const input = event.target as HTMLInputElement | null;
-  
+
     if (input) {
       // Get the current value, convert to uppercase, and remove any invalid characters except numbers and 'K'
       let value = input.value.toUpperCase().replace(/[^0-9K]/g, '');
-  
+
       // Check if 'K' is anywhere other than the last position, or if there are multiple 'K's
       const kIndex = value.indexOf('K');
       if (kIndex !== -1 && kIndex !== value.length - 1) {
         // Remove 'K' if it's not at the end
         value = value.replace(/K/g, '');
       }
-  
+
       // Ensure only one 'K' at the end
       if (value.indexOf('K') !== -1 && value.lastIndexOf('K') !== value.length - 1) {
         value = value.replace(/K/g, ''); // Remove all Ks if there are multiple or if K is in an invalid position
       }
-  
+
       // Update the input value
       input.value = value;
       console.log(value);
@@ -1442,7 +1442,7 @@ getTotalOfAllLimits(): number {
     });
   }
 
-  // QA Siro 9. 
+  // QA Siro 9.
   canSubmit(): boolean {
     return this.form.valid && this.enquiryArea.valid && this.ethnicForm.valid && this.isReferenceValid;
   }
@@ -1504,7 +1504,7 @@ onDpiSelected(): void {
     this.personalUser.get('nationality')?.disable();
     this.cdr.detectChanges();
     console.log('Nationality set to:', nationalityCode);
-  } 
+  }
   else {
     console.log("some didn'go as expected");
     this.personalUser.get('nationality')?.enable();
@@ -1528,5 +1528,5 @@ onPassportSelected(): void {
   //   console.log('Testing file upload with current files:', this.files);
   //   // this.fileUploadComponent.uploadFile('ba4a45f7-d37b-42fc-bb64-ad2c8eb3bc31', this.user.id);
   //   this.fileUploadComponent.postFile('ba4a45f7-d37b-42fc-bb64-ad2c8eb3bc31', this.user.id);
-  // }  
+  // }
 }

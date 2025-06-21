@@ -20,11 +20,11 @@
                                 <input type="radio" value="1" class="btn-check" formControlName="persona" id="btnradio1"
                                        [checked]="form.get('persona')?.value === 1" [disabled]="true">
                                 <label class="btn btn-outline-primary w-50" for="btnradio1">Persona Individual</label>
-                            
+
                                 <input type="radio" value="3" class="btn-check" formControlName="persona" id="btnradio2"
                                        [checked]="form.get('persona')?.value === 3" [disabled]="true">
                                 <label class="btn btn-outline-primary w-50" for="btnradio2">Persona Jurídica</label>
-                            </div>                            
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -103,14 +103,14 @@
                                 <div class="mb-2">Tipo de documento de Identificación</div>
                                 <div class="btn-group w-100" role="group">
                                   <input type="radio" value="1" class="btn-check" formControlName="id_type" id="type_dpi"
-                                         [checked]="personalUser.get('id_type')?.value === 1" 
+                                         [checked]="personalUser.get('id_type')?.value === 1"
                                          [disabled]="true"
                                          (change)="onDpiSelected()"
                                          >
                                   <label class="btn btn-outline-primary w-50" for="type_dpi">DPI</label>
-                              
+
                                   <input type="radio" value="2" class="btn-check" formControlName="id_type" id="passport"
-                                         [checked]="personalUser.get('id_type')?.value === 2" 
+                                         [checked]="personalUser.get('id_type')?.value === 2"
                                          [disabled]="true"
                                          (change)="onPassportSelected()"
                                          >
@@ -123,7 +123,7 @@
                             <div class="col-md-6 col-12">
                                 <div class="form-floating mb-3 w-100">
                                     <input type="number" class="form-control" id="dpi_number" placeholder="dpi_number"
-                                        formControlName="dpi_number"                                        
+                                        formControlName="dpi_number"
                                         [class.is-invalid]="uf['dpi_number'].errors?.['required'] && uf['dpi_number'].touched">
                                     <label for="dpi_number" class="d-block text-truncate w-100">
                                         Documento Personal de Identificación (DPI)
@@ -145,7 +145,7 @@
                                     <div class="invalid-feedback">Ingrese el número de pasaporte</div>
                                 </div>
                             </div>
-                        </div>                             
+                        </div>
 
                         <div class="row mt-3">
 
@@ -163,12 +163,12 @@
                                     <option *ngFor="let country of countries" [value]="country.code">
                                       {{ country.name }}
                                     </option>
-                                  </select>                              
+                                  </select>
                                   <label for="nationality" class="d-block text-truncate w-100">Nacionalidad</label>
                                   <div class="invalid-feedback">Seleccione la nacionalidad.</div>
                                 </div>
-                            </div>                                                                              
-    
+                            </div>
+
                             <div class="col-md-6 col-12">
                                 <div class="form-floating mb-3 w-100">
                                   <select
@@ -201,13 +201,13 @@
 
                             <div class="col-md-6 col-12">
                                 <div class="form-floating mb-3 w-100">
-                                    <input type="date" class="form-control" id="day_of_birth" placeholder="dd/mm/YYYY" 
+                                    <input type="date" class="form-control" id="day_of_birth" placeholder="dd/mm/YYYY"
                                         formControlName="day_of_birth"
                                         [max]="maxDate"
                                         [class.is-invalid]="uf['day_of_birth'].errors?.['required'] && uf['day_of_birth'].touched">
                                     <label for="day_of_birth" class="d-block text-truncate w-100">Fecha de Nacimiento</label>
                                     <div class="invalid-feedback">Seleccione su fecha de nacimiento</div>
-                                </div>                                
+                                </div>
                             </div>
                         </div>
 
@@ -382,8 +382,8 @@
                         <div class="col-12">
                             <button type="button" class="btn btn-sm btn-primary" style="margin-right: 5px;"
                             (click)="addSolicitant()">Agregar solicitante</button>
-                            <button class="btn btn-sm btn-primary" style="margin-right: 5px;" 
-                            *ngIf="canAddGuarantor && addingFiador" 
+                            <button class="btn btn-sm btn-primary" style="margin-right: 5px;"
+                            *ngIf="canAddGuarantor && addingFiador"
                             (click)="addFiador()">Agregar Fiador</button>
 
 
@@ -447,18 +447,18 @@
                         </div> -->
                         <div class="col-md-4 col-12">
                             <div class="form-floating mb-3 w-100">
-                              <input 
-                                type="date" 
-                                class="form-control" 
-                                matInput 
-                                formControlName="enquiry_date" 
-                                [value]="enquiryArea.get('enquiry_date')?.value" 
+                              <input
+                                type="date"
+                                class="form-control"
+                                matInput
+                                formControlName="enquiry_date"
+                                [value]="enquiryArea.get('enquiry_date')?.value"
                                 (disabled)="true"/>
                               <label class="d-block w-100 text-truncate">Que con fecha:</label>
                               <div class="invalid-feedback">Seleccione la fecha desde la cual se hará acreedor al terreno.</div>
                             </div>
                           </div>
-                          
+
 
                         <p class="text-secondary mb-3">
                             A. Tengo en posesión un terreno dentro de las Áreas de Reservas Territoriales del Estado
@@ -575,7 +575,7 @@
 
                     <div class="alert alert-warning mt-2" *ngIf="!isLimitRateValid">
                         <p class="text-danger">
-                            <i class="fa-solid fa-warning"></i> 
+                            <i class="fa-solid fa-warning"></i>
                             Debe seleccionar al menos un monto de arrendamiento.
                         </p>
                     </div>
@@ -587,7 +587,8 @@
                                     [class.is-invalid]="lr['typeRate'].errors?.['required'] && lr['typeRate'].touched" (change)="selectRateType($event)">
                                     <option value="">-- Seleccione --</option>
                                     <option value="1">Océanos</option>
-                                    <option value="2">Lagos y Ríos</option>
+                                    <option value="2">Lagos</option>
+                                    <option value="3">Ríos</option>
                                 </select>
                             </div>
                             <div class="col-md-4 col-12">
@@ -640,7 +641,7 @@
                             </tbody>
                           </table>
                         </div>
-                      </div> 
+                      </div>
                     <!-- QA Siro 18. -->
                         <div class="row mt-3" *ngIf="getGroupedTotals().length > 0">
                             <div class="col-md-12 col-12">
@@ -686,7 +687,7 @@
 
                 <!-- <div class="alert alert-warning mt-2" *ngIf="!isDocumentValid">
                     <p class="text-danger">
-                        <i class="fa-solid fa-warning"></i> 
+                        <i class="fa-solid fa-warning"></i>
                         Debe agregar al menos un documento.
                     </p>
                 </div> -->
@@ -743,7 +744,7 @@
                             </div>
                         </div>
                     </div>
-                
+
                     <!-- Radio buttons for reference type -->
                     <div class="row mt-3">
                         <div class="col-md-12">
@@ -755,13 +756,13 @@
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" id="personal" formControlName="type" value="P">
                                 <label class="form-check-label" for="personal">Personal</label>
-                            </div>                            
+                            </div>
                             <div class="invalid-feedback" *ngIf="references.controls['type'].errors?.['required'] && references.controls['type'].touched">
                                 Seleccione el tipo de referencia.
                             </div>
                         </div>
                     </div>
-                
+
                     <div class="row mt-3">
                         <div class="col-md-2 col-12">
                             <button class="btn btn-primary btn-lg" type="button" (click)="addReference()">
@@ -795,14 +796,14 @@
                   </table>
                 <div class="text-center mb-3" style="font-weight: 700; padding-top:7rem">Declaro que la información consignada de la presente solicitud, es verídica y correcta a la fecha de hoy. Entiendo y Acepto que la Oficina de Control de Áreas de Reserva del Estado "Ocret" del Ministerio de Agricultura, Ganadería y Alimentación -MAGA- NO es responsable de información errónea, incongruente y/o inconsistente proporcionada por el compareciente de manera directa o indirecta que pudiera inducir a error en el trámite solicitado.</div>
             </mat-step>
-           
+
         </mat-stepper>
-        
+
     </div>
 
     <div class="row mt-3">
         <div class="text-center mb-3">Antes de enviarlo, confirme que toda la información es correcta.</div>
-       
+
         <!-- <div class="text-center" *ngIf="stepper.selectedIndex === stepper.steps.length - 1 && form.valid && personalUser.valid && enquiryArea.valid && limitRate.valid && ethnicForm.valid && references.valid">
              -->
         <div class="text-center" *ngIf="stepper.selectedIndex === stepper.steps.length - 1 && canSubmit()">

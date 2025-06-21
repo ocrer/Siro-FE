@@ -13,6 +13,7 @@ import { ModalConfirmar, ModalEliminar, ModalSimple, Toast } from '../../models/
 import { ModalAsignarSedeComponent } from './modal-asignar-sede/modal-asignar-sede.component';
 import { ModalAsignarUsuarioComponent } from './modal-asignar-usuario/modal-asignar-usuario.component';
 import Swal from 'sweetalert2';
+import {generarDocumentoSolicitud} from "../../utils/generarDocumentoSolicitud";
 @Pipe({ name: 'reverse', standalone: true })
 
 class ReversePipe implements PipeTransform {
@@ -253,7 +254,7 @@ export class InboxComponent {
   // }
 
 
-  cargarSolicitudes(folioType?: string, searchQuery?: string, page: number = 1): void {
+  cargarSolicitudes(folioType?: string, searchQuery?: string, page: number = 1, statusSolicitud: number =  1): void {
     this.cargandoSolicitudes = true;
     this.currentPage = page;
 
@@ -262,7 +263,8 @@ export class InboxComponent {
       folioType,
       searchQuery,
       page,
-      this.itemsPerPage
+      this.itemsPerPage,
+      statusSolicitud,
     ).subscribe({
       next: (response) => {
         this.cargandoSolicitudes = false;
@@ -276,7 +278,10 @@ export class InboxComponent {
         this.totalItems = response.pagination.total_items;
         this.totalPages = response.pagination.total_pages;
 
-        this.setVista('pendientes');
+        if(statusSolicitud != 41){
+          //this.setVista('pendientes');
+          this.vistaPendientes = true;
+        }
       },
       error: (error) => {
         this.cargandoSolicitudes = false;
@@ -540,26 +545,28 @@ applySearch(): void {
   }
 
   setVista(vista: string) {
-
     switch (vista) {
       case 'pendientes':
+        this.cargarSolicitudes();
         this.solicitudesBandeja = this.solicitudesPendientes;
+        this.vistaConfirmados = false;
+        this.vistaCancelados = false;
+        this.vistaPendientes = vista == 'pendientes';
         break;
-
       case 'confirmados':
         //this.pedidosBandeja = this.pedidosConfirmados;
+        this.cargarSolicitudes(undefined, undefined, 1, 41);
+        this.vistaPendientes = false;
+        this.vistaCancelados = false;
+        this.vistaConfirmados = vista == 'confirmados';
         break;
-
       case 'cancelados':
         //this.pedidosBandeja = this.pedidosCancelados;
+        this.vistaCancelados = vista == 'cancelados';
         break;
-
       default:
         break;
     }
-    this.vistaPendientes = vista == 'pendientes';
-    this.vistaConfirmados = vista == 'confirmados';
-    this.vistaCancelados = vista == 'cancelados';
   }
 
   clickBandeja(solicitud: Folio) {
@@ -1536,6 +1543,23 @@ applySearch(): void {
   getTipoTramiteLabel(code: string = ""): string {
     const match = this.folioTypes.find(f => f.value === code);
     return match ? match.label : code;
+  }
+
+  descargarSolicitud(){
+    Swal.fire({
+      title: 'Generando documento...',
+      html: '<div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando...</span></div>',
+      didOpen: async () => {
+        // Swal.close();
+        await generarDocumentoSolicitud(this.fechaService, this.solicitudEnfocada, this.solicitantsBucket,
+          this.municipalities, this.departments, this.direccionInmueble, this.folioTipoTramite, this.details);
+        Swal.close();
+      },
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      allowEnterKey: false,
+      showConfirmButton: false // Oculta el botón "OK"
+    }).then();
   }
 
 }

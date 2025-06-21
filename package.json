@@ -36,6 +36,8 @@
     "cldr-data": "^36.0.2",
     "file-reader": "^1.1.1",
     "font-awesome": "^4.7.0",
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.5.28",
     "jwt-decode": "^4.0.0",
     "ng-recaptcha": "^13.2.1",
     "ngx-dropzone": "^3.1.0",

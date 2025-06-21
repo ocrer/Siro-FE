@@ -310,7 +310,7 @@ export class RequestService {
   postArchivo(archivo: FormData): Observable<any> {//crea un archivo
     return this.http.post(`${this.apiUrl}/sit/post_archivo/`, archivo);
   }
-  
+
   putArchivo(archivo: FormData, id: number): Observable<any> {//edita un archivo
     return this.http.put(`${this.apiUrl}/sit/put_archivo/${id}/`, archivo);
   }
@@ -427,7 +427,7 @@ export class RequestService {
       // console.log('Descargando consolidado desde:', url);
       window.open(url, '_blank');  // Abre el consolidado en una nueva pestaña
   }
-  
+
   createCesionDetail(data: any): Observable<any> {
     const url = `${this.apiUrl}/ocret/cesion_details/`;
     //console.log('Creando detalle de cesión en:', url);
@@ -506,7 +506,7 @@ getTipoTramiteAllFolios(tipoTramite?: string): Observable<any> {
 
 // getSolicitudesAsignadasExtended(id_usuario: number, tipo_tramite?: string): Observable<any> {
 //   let params = new HttpParams().set('u', id_usuario.toString());
-  
+
 //   if (tipo_tramite) {
 //     params = params.set('tipo_tramite', tipo_tramite);
 //   }
@@ -516,11 +516,12 @@ getTipoTramiteAllFolios(tipoTramite?: string): Observable<any> {
 
 
 getSolicitudesAsignadasExtended(
-  userId: number, 
-  folioType?: string, 
+  userId: number,
+  folioType?: string,
   searchQuery?: string,
   page: number = 1,
-  pageSize: number = 10
+  pageSize: number = 10,
+  statusSolicitud: number = 1,
 ): Observable<any> {
   let params = new HttpParams()
     .set('u', userId.toString())
@@ -532,6 +533,10 @@ getSolicitudesAsignadasExtended(
   }
   if (searchQuery) {
     params = params.set('search_query', searchQuery);
+  }
+
+  if(statusSolicitud){
+    params = params.set('statusSolicitud', statusSolicitud);
   }
 
   return this.http.get(`${this.apiUrl}/ocret/solicitudes-asignadas-extendido/`, { params });
