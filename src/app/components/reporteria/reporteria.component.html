@@ -1,0 +1,150 @@
+<div class="container-xl">
+  <div class="user-list-component">
+    <div class="row">
+      <div class="col-12 ps-3">
+        <h2 class="mt-3">Reporteria</h2>
+      </div>
+      <div class="col-12">
+        <div class="border-top-0 rounded-bottom bg-white card-shadow p-3">
+          <form class="mb-4" [formGroup]="formReporte">
+            <div class="row">
+              <div class="col-3">
+                <label for="tipoTramite" class="form-label">Tipo de Tramite</label>
+                <select class="form-select" aria-label="tipoTramite" formControlName="tipoTramite" id="tipoTramite" >
+                  <option value="todos" selected>Todos</option>
+                  <option value="A">Solicitud de arrendamiento</option>
+                  <option value="C">Cesión</option>
+                  <option value="P">Prorroga</option>
+                  <option value="S">Sucesión</option>
+                </select>
+              </div>
+              <div class="col-3">
+                <label class="form-label">Fecha Inicio</label>
+                <div class="input-group">
+                  <input class="form-control"
+                         placeholder="dd/mm/yyyy"
+                         name="fechaInicio"
+                         [(ngModel)]="fechaInicio"
+                         [ngModelOptions]="{standalone: true}"
+                         [maxDate]="fechaFin"
+                         ngbDatepicker
+                         [displayMonths]="1"
+                         [navigation]="'select'"
+                         #dpInicio="ngbDatepicker">
+                  <button class="btn btn-outline-secondary" (click)="dpInicio.toggle()" type="button">
+                    <i class="fas fa-calendar-alt"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-3">
+                <label class="form-label">Fecha Fin</label>
+                <div class="input-group">
+                <input class="form-control"
+                       ngbDatepicker
+                       [(ngModel)]="fechaFin"
+                       [ngModelOptions]="{standalone: true}"
+                       name="fechaFin"
+                       [minDate]="fechaInicio"
+                       #dpFin="ngbDatepicker"
+                       [displayMonths]="1"
+                       [navigation]="'select'"
+                       placeholder="dd/mm/yyyy">
+                  <button class="btn btn-outline-secondary" (click)="dpFin.toggle()" type="button">
+                    <i class="fas fa-calendar-alt"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="row justify-content-between">
+              <div class="col-4">
+                <button type="button" class="btn btn-primary" (click)="obtenerDatosFiltrado()"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+              </div>
+              <div class="col-4 text-end">
+                <button type="button" class="btn btn-danger" (click)="generarPDF()" [disabled]="solicitudesBandeja.length == 0"><i class="fa-solid fa-file-pdf"></i>PDF</button>
+                <button type="button" class="btn btn-success" (click)="generarExcel()" [disabled]="solicitudesBandeja.length == 0"><i class="fa-solid fa-file-pdf"></i>Excel</button>
+              </div>
+            </div>
+          </form>
+
+          <div *ngIf="!cargandoSolicitudes">
+            <div class="w-100 mt-3 text-center p-3" *ngIf="solicitudesBandeja.length === 0">
+              <div class="label fs-3 mb-3">Todavía no hay solicitudes para mostrar aquí</div>
+              <i class="fa-regular fa-paper-plane fs-2 label"></i>
+            </div>
+
+            <div class="table-responsive" *ngIf="solicitudesBandeja.length > 0">
+              <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                <tr>
+                  <th>Formulario de solicitud</th>
+                  <th>Solicitante</th>
+                  <th>Usuario Asignado</th>
+                  <th>Fecha</th>
+                  <th>Estado</th>
+                  <th>Tipo Trámite</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let solicitud of solicitudesBandeja" [class.table-active]="solicitudEnfocada?.id === solicitud.id">
+                  <td>{{ solicitud.id}}</td>
+                  <td>{{ solicitud.solicitante?.first_name }} {{ solicitud.solicitante?.last_name }}</td>
+                  <td>{{ solicitud?.usuario_asignado?.first_name }} {{ solicitud?.usuario_asignado?.last_name }}</td>
+                  <td>{{ fechaService.getFechaHoraFancy(solicitud.created_at) }}</td>
+                  <td>
+                    <span class="badge bg-secondary">({{ solicitud.status_detalle?.id }}) {{ solicitud.status_detalle?.descripcion }}</span>
+                  </td>
+                  <td>
+                    <span class="badge bg-info text-white">{{ getTipoTramiteLabel(solicitud.tipo_tramite) }}</span>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3 p-2 bg-light rounded">
+              <div>
+                <span class="me-2">Items por página:</span>
+                <select class="form-select form-select-sm d-inline-block w-auto"
+                        [(ngModel)]="itemsPerPage"
+                        (change)="cambiarItemsPorPagina($event)">
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="20">20</option>
+                  <option value="50">50</option>
+                </select>
+              </div>
+
+              <div class="text-center">
+                <span class="me-2">Página {{currentPage}} de {{totalPages}}</span>
+                <span class="me-2">(Total: {{totalItems}} items)</span>
+              </div>
+
+              <div>
+                <button class="btn btn-sm btn-outline-primary me-2"
+                        (click)="cambiarPagina(1)"
+                        [disabled]="currentPage === 1">
+                  <i class="fas fa-angle-double-left"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-primary me-2"
+                        (click)="cambiarPagina(currentPage - 1)"
+                        [disabled]="currentPage === 1">
+                  <i class="fas fa-angle-left"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-primary me-2"
+                        (click)="cambiarPagina(currentPage + 1)"
+                        [disabled]="currentPage === totalPages">
+                  <i class="fas fa-angle-right"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-primary"
+                        (click)="cambiarPagina(totalPages)"
+                        [disabled]="currentPage === totalPages">
+                  <i class="fas fa-angle-double-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

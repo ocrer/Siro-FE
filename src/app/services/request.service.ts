@@ -540,7 +540,73 @@ getSolicitudesAsignadasExtended(
   }
 
   return this.http.get(`${this.apiUrl}/ocret/solicitudes-asignadas-extendido/`, { params });
-}
+  }
+
+  getSolicitudesAsignadasExtendedEnProceso(
+    userId: number,
+    folioType?: string,
+    searchQuery?: string,
+    page: number = 1,
+    pageSize: number = 10,
+    statusSolicitud: number = 1,
+  ): Observable<any> {
+    let params = new HttpParams()
+      .set('u', userId.toString())
+      .set('page', page.toString())
+      .set('page_size', pageSize.toString());
+
+    if (folioType) {
+      params = params.set('tipo_tramite', folioType);
+    }
+    if (searchQuery) {
+      params = params.set('search_query', searchQuery);
+    }
+
+    if(statusSolicitud){
+      params = params.set('statusSolicitud', statusSolicitud);
+    }
+
+    return this.http.get(`${this.apiUrl}/ocret/solicitudes-asignadas-extendido-proceso/`, { params });
+  }
+
+  getSolicitudesReporteria(
+    userId: number,
+    folioType?: string,
+    fechaInicio?: string,
+    fechaFin?: string,
+    searchQuery?: string,
+    page: number = 1,
+    pageSize: number = 10,
+    statusSolicitud: number = 1,
+  ): Observable<any> {
+    let params = new HttpParams()
+      .set('u', userId.toString())
+      .set('page', page.toString())
+      .set('page_size', pageSize.toString());
+
+    if (folioType) {
+      params = params.set('tipo_tramite', folioType);
+    }
+    if (searchQuery) {
+      params = params.set('search_query', searchQuery);
+    }
+
+    if(statusSolicitud){
+      params = params.set('statusSolicitud', statusSolicitud);
+    }
+
+    if (fechaInicio) {
+      params = params.set('fecha_inicio', fechaInicio);
+    }
+
+    if (fechaFin) {
+      params = params.set('fecha_fin', fechaFin);
+    }
+
+    return this.http.get(`${this.apiUrl}/ocret/solicitudes-asignadas-reporteria/`, { params });
+  }
+
+
 }
 
 

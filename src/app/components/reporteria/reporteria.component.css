@@ -1,0 +1,6 @@
+.ngb-dp-navigation-select,
+.ngb-dp-arrow {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}

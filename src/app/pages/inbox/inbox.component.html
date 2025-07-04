@@ -31,6 +31,8 @@
                 <div class="rounded-top d-flex flex-row p-0 tab-bar">
                     <button class="btn tab" [disabled]="vistaPendientes"
                         (click)="setVista('pendientes')">Pendientes</button>
+                    <button class="btn tab" [disabled]="vistaEnProceso"
+                          (click)="setVista('enProceso')">En Proceso</button>
                     <button class="btn tab" [disabled]="vistaConfirmados"
                         (click)="setVista('confirmados')">Terminados</button>
                 </div>

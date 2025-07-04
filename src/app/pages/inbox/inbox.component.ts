@@ -100,6 +100,7 @@ export class InboxComponent {
 
   solicitudesBandeja: Folio[] = [];//lista mostrada en interfaz
   vistaPendientes = true;
+  vistaEnProceso = false;
   vistaConfirmados = false;
   vistaCancelados = false;
 
@@ -212,9 +213,7 @@ export class InboxComponent {
     if (solicitud.status_detalle?.es_status_abierto) {
       return this.usuario.groups.includes(solicitud.status_detalle?.visible_rol) && (solicitud.status_detalle?.visible_departamento == this.usuario.direccion_id || solicitud.status_detalle?.visible_rol == 10)
     }
-
     return solicitud.usuarios_asignados!.includes(this.usuario.id) && this.usuario.groups.includes(solicitud.status_detalle?.visible_rol) && (solicitud.status_detalle?.visible_departamento == this.usuario.direccion_id || solicitud.status_detalle?.visible_rol == 10)
-
   }
 
   esEstadoExterno(): boolean {
@@ -295,6 +294,42 @@ export class InboxComponent {
     });
   }
 
+  cargarSolicitudesEnProceso(folioType?: string, searchQuery?: string, page: number = 1, statusSolicitud: number =  1): void {
+    this.cargandoSolicitudes = true;
+    this.currentPage = page;
+
+    this.requestService.getSolicitudesAsignadasExtendedEnProceso(
+      this.usuario.id,
+      folioType,
+      searchQuery,
+      page,
+      this.itemsPerPage,
+      statusSolicitud,
+    ).subscribe({
+      next: (response) => {
+        this.cargandoSolicitudes = false;
+
+        this.solicitudesPendientes = response.solicitudes;
+        this.usuario.direccion_id = response.direccion_id;
+        this.filteredSolicitudes = [...this.solicitudesPendientes];
+        this.solicitudesBandeja = [...this.filteredSolicitudes];
+
+        // Actualizar información de paginación
+        this.totalItems = response.pagination.total_items;
+        this.totalPages = response.pagination.total_pages;
+      },
+      error: (error) => {
+        this.cargandoSolicitudes = false;
+        console.error('Error fetching solicitudes:', error);
+
+        this.Toast.fire({
+          text: `Ocurrió un error al obtener las solicitudes (${error.status})`,
+          icon: 'error',
+        });
+      },
+    });
+  }
+
 
   // Manejo del scroll
 //  scrollBandejas(event: any): void {
@@ -308,14 +343,31 @@ export class InboxComponent {
 
   cambiarPagina(page: number): void {
     if (page >= 1 && page <= this.totalPages) {
-      this.cargarSolicitudes(undefined, undefined, page);
+      if(this.vistaPendientes){
+        this.cargarSolicitudes(undefined, undefined, page);
+      }
+      if(this.vistaEnProceso){
+        this.cargarSolicitudesEnProceso(undefined, undefined, page);
+      }
+      if(this.vistaConfirmados){
+        this.cargarSolicitudes(undefined, undefined, page, 41);
+      }
     }
   }
 
   cambiarItemsPorPagina(event: any): void {
     this.itemsPerPage = event.target.value;
     this.currentPage = 1; // Reset to first page
-    this.cargarSolicitudes();
+
+    if(this.vistaPendientes){
+      this.cargarSolicitudes();
+    }
+    if(this.vistaEnProceso){
+      this.cargarSolicitudesEnProceso();
+    }
+    if(this.vistaConfirmados){
+      this.cargarSolicitudes(undefined, undefined, 1, 41);
+    }
   }
 
 
@@ -336,7 +388,15 @@ onFolioTypeChange(event: Event): void {
 }
 
 applySearch(): void {
+  if(this.vistaPendientes){
     this.cargarSolicitudes(this.selectedFolioType === 'All' ? '' : this.selectedFolioType, this.searchQuery);
+  }
+  if(this.vistaEnProceso){
+    this.cargarSolicitudesEnProceso(this.selectedFolioType === 'All' ? '' : this.selectedFolioType, this.searchQuery);
+  }
+  if(this.vistaConfirmados){
+    this.cargarSolicitudes(this.selectedFolioType === 'All' ? '' : this.selectedFolioType, this.searchQuery, 1, 41);
+  }
 }
   filterByFolioType(selectedValue: string): void {
     if (selectedValue === 'All') {
@@ -551,6 +611,7 @@ applySearch(): void {
         this.solicitudesBandeja = this.solicitudesPendientes;
         this.vistaConfirmados = false;
         this.vistaCancelados = false;
+        this.vistaEnProceso = false;
         this.vistaPendientes = vista == 'pendientes';
         break;
       case 'confirmados':
@@ -558,11 +619,19 @@ applySearch(): void {
         this.cargarSolicitudes(undefined, undefined, 1, 41);
         this.vistaPendientes = false;
         this.vistaCancelados = false;
+        this.vistaEnProceso = false;
         this.vistaConfirmados = vista == 'confirmados';
         break;
       case 'cancelados':
         //this.pedidosBandeja = this.pedidosCancelados;
         this.vistaCancelados = vista == 'cancelados';
+        break;
+      case 'enProceso':
+        this.cargarSolicitudesEnProceso();
+        this.solicitudesBandeja = this.solicitudesPendientes;
+        this.vistaPendientes = false;
+        this.vistaConfirmados = false;
+        this.vistaEnProceso = vista == 'enProceso';
         break;
       default:
         break;

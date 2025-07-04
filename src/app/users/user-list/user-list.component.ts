@@ -15,10 +15,10 @@ import { UserFormComponent } from "../user-form/user-form.component";
 export class UserListComponent {
 
   activeTab: 'internos' | 'eliminados' = 'internos';
-  
+
   filtroTexto: string = '';
   usuariosInternosFiltrados: any[] = [];
-  usuariosFiltrados: any[] = []; 
+  usuariosFiltrados: any[] = [];
   usuariosSeleccionados: Map<string, boolean> = new Map();
   direcciones: any[] = [];
   renglones: any[] = [];
@@ -175,7 +175,7 @@ export class UserListComponent {
       }
     });
     this.usuariosSeleccionados.clear()
-  } 
+  }
 
   loadDirecciones() {
     this.userService.getDireccionesUsuario().subscribe({
@@ -216,7 +216,7 @@ export class UserListComponent {
       return usuario;
     });
   }
-  
+
   // private mapGrupoUsuarios(usuarios, grupos): any[] {
   //   return usuarios.map(usuario => {
   //     const grupo = grupos.find(g => g.id === Number(usuario.Group));
@@ -232,7 +232,7 @@ export class UserListComponent {
 
   private mapGrupoUsuarios(usuarios, grupos): any[] {
     return usuarios.map(usuario => {
-      usuario.grupo_descripcion = usuario.Groups && Array.isArray(usuario.Groups) ? 
+      usuario.grupo_descripcion = usuario.Groups && Array.isArray(usuario.Groups) ?
         usuario.Groups.map(roleId => {
           const grupo = grupos.find(g => g.id === Number(roleId));
           return grupo ? grupo.name : 'No disponible';
@@ -240,7 +240,7 @@ export class UserListComponent {
       return usuario;
     });
   }
-  
+
   getUsuarios(page: number){
     this.isLoading = true;
     console.log('Fetching users for page:', page);
@@ -279,7 +279,7 @@ export class UserListComponent {
       this.cdr.detectChanges();
     });
   }
- 
+
   transformarEstatus(estatus: string): string {
     switch (estatus) {
       case 'P':
@@ -292,22 +292,21 @@ export class UserListComponent {
         return estatus;
     }
   }
-  
+
   aplicarFiltro(estado: boolean, page: number): void {
     this.isLoading = true;
-    console.log('Applying filter with state:', estado, 'and page:', page);
     this.estadoFiltro = estado;
     if (this.estadoFiltro) {
       this.currentPage = 1;
     } else {
-      console.log('Next page:', this.nextPage);
       this.currentPage = page;
     }
     const service = this.activeTab === 'internos' ? this.userService.getUsuariosFiltrados(this.filtroTexto, this.currentPage) : this.userService.getUsuariosFiltradosIntEliminados(this.filtroTexto, this.currentPage);
 
     service.subscribe(data => {
       this.usuariosFiltrados = data.results;
-      this.mapUsuarios();
+      this.usuariosInternos = data;
+      //this.mapUsuarios();
       console.log('Filtered data:', data);
       this.countPage = Math.ceil(data.count / 10);
       this.nextPage = this.getPageNumberFromUrl(data.next);
@@ -327,7 +326,7 @@ export class UserListComponent {
       this.cdr.detectChanges();
     });
   }
-  
+
   getUsuariosFiltrados(filtroTexto: string, pagina: number): void {
     console.log('Fetching filtered users for page:', pagina);
     this.isLoading = true;
@@ -356,7 +355,7 @@ export class UserListComponent {
       }
     });
   }
-  
+
   getUsuariosFiltradosIntEliminados(filtroTexto: string, pagina: number): void {
     console.log('Fetching filtered deleted users for page:', pagina);
     this.isLoading = true;
@@ -388,29 +387,29 @@ export class UserListComponent {
 
   toggleUsuarioSeleccionado(usuario: any, event: Event) {
     const element = event.target as HTMLInputElement;
-    const isChecked = element.checked; 
-    
+    const isChecked = element.checked;
+
     if (isChecked) {
       this.usuariosSeleccionados.set(usuario.id, isChecked);
       console.log(`tipo usuario: ${usuario.tipo_cuenta}`);
     } else {
-      this.usuariosSeleccionados.delete(usuario.id); 
+      this.usuariosSeleccionados.delete(usuario.id);
     }
     console.log('Selected users:', this.usuariosSeleccionados);
   }
-  
+
   limpiarSeleccion() {
-    this.usuariosSeleccionados.clear(); 
-    this.cdr.detectChanges(); 
+    this.usuariosSeleccionados.clear();
+    this.cdr.detectChanges();
   }
 
   activarUsuariosSeleccionados(): void {
     this.usuariosSeleccionados.forEach((isSelected, customUserId) => {
       if (isSelected) {
         this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-          const userData = { 
-            status: "A", 
-            customUser_id: customUserId, 
+          const userData = {
+            status: "A",
+            customUser_id: customUserId,
             is_active: true,
             dpi: user.dpi,
             passport: user.passport,
@@ -445,9 +444,9 @@ export class UserListComponent {
     this.usuariosSeleccionados.forEach((isSelected, customUserId) => {
       if (isSelected) {
         this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-          const userData = { 
-            status: "D", 
-            customUser_id: customUserId, 
+          const userData = {
+            status: "D",
+            customUser_id: customUserId,
             is_active: false,
             dpi: user.dpi,
             passport: user.passport,
@@ -482,9 +481,9 @@ export class UserListComponent {
     this.usuariosSeleccionados.forEach((isSelected, customUserId) => {
       if (isSelected) {
         this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-          const userData = { 
-            status: "E", 
-            customUser_id: customUserId, 
+          const userData = {
+            status: "E",
+            customUser_id: customUserId,
             is_active: false,
             dpi: user.dpi,
             passport: user.passport,
@@ -519,9 +518,9 @@ export class UserListComponent {
     this.usuariosSeleccionados.forEach((isSelected, customUserId) => {
       if (isSelected) {
         this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-          const userData = { 
-            status: "A", 
-            customUser_id: customUserId, 
+          const userData = {
+            status: "A",
+            customUser_id: customUserId,
             is_active: true,
             dpi: user.dpi,
             passport: user.passport,
@@ -565,13 +564,13 @@ export class UserListComponent {
     console.log('No page number found in URL:', url);
     return 1;
   }
-  
+
 
   toggleTab(tab: 'internos' | 'eliminados'): void {
     this.activeTab = tab;
 
     this.currentPage = tab === 'internos' ? this.currentPageInternos : this.currentPageEliminados;
-    
+
     this.getUsuarios(this.currentPage);
   }
 
@@ -584,7 +583,7 @@ export class UserListComponent {
     const selectedUserId = Array.from(this.usuariosSeleccionados.keys())[0];
     return this.usuariosFiltrados.find(usuario => usuario.id === selectedUserId);
   }
-  
+
 
   loadUsers(): void {
     this.isLoading = true;
@@ -601,5 +600,5 @@ export class UserListComponent {
     });
   }
 
-  
+
 }

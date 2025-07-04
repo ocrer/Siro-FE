@@ -25,6 +25,7 @@ import { CesionComponent } from './pages/cesion/cesion.component';
 import { ProrrogaComponent } from './pages/prorroga/prorroga.component';
 import { SuCesionComponent } from './pages/sucesion/sucesion.component';
 import { RequisitosComponent } from './pages/requisitos/requisitos.component';
+import {ReporteriaComponent} from "./components/reporteria/reporteria.component";
 
 
 const routes: Routes = [
@@ -138,6 +139,12 @@ const routes: Routes = [
     path: 'perfil-pagos',
     component: BankAccountComponent,
     canActivate: [AuthGuard]
+  },
+  // reporteria
+  {
+    path: 'reporteria',
+    component: ReporteriaComponent,
+    canActivate: [AdminGuard]
   },
   // bank account ends
 

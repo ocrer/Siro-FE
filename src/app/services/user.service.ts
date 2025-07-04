@@ -90,7 +90,7 @@ export class UserService {
   postInternalUser(userData: any): Observable<any> {
     return this.http.post(`${this.baseUrl}/api/user/internal-user/`, userData);
   }
-  
+
   putInternalUser(id: number,userData: any): Observable<any> {
     return this.http.put(`${this.baseUrl}/api/user/internal-user/${id}/update-by-user/`, userData);
   }
@@ -207,19 +207,19 @@ export class UserService {
     getDepartamentosUser(): Observable<any[]> {
       return this.http.get<any[]>(`${this.baseUrl}/api/user/departamento-user/`);
     }
-  
+
     getDepartamentoUserId(id: number): Observable<any> {
       return this.http.get<any>(`${this.baseUrl}/api/user/departamento-user/${id}/`);
     }
-  
+
     createDepartamentoUser(departamentoData: any): Observable<any> {
       return this.http.post(`${this.baseUrl}/api/user/departamento-user/`, departamentoData);
     }
-  
+
     updateDepartamentoUser(id: number, departamentoData: any): Observable<any> {
       return this.http.put(`${this.baseUrl}/api/user/departamento-user/${id}/`, departamentoData);
     }
-  
+
     deleteDepartamentoUser(id: number): Observable<any> {
       return this.http.delete(`${this.baseUrl}/api/user/departamento-user/${id}/`);
     }
@@ -326,7 +326,7 @@ export class UserService {
 
   getUsuarioExternoActivoYPendiente(id: number): Observable<UserResponse> {
     return this.http.get<UserResponse>(`${this.baseUrl}/api/user/usuarios-externos-a-p/${id}/`);
-  }  
+  }
 
   getUsuariosExternosActivosYPendientes(page: number, pageSize: number = 10): Observable<UserResponse> {
     const params = new HttpParams().set('page', page.toString()).set('page_size', pageSize.toString());
@@ -344,7 +344,7 @@ export class UserService {
   getUsuariosExtEliminados(page: number, pageSize: number = 10): Observable<UserResponse> {
     const params = new HttpParams().set('page', page.toString()).set('page_size', pageSize.toString());
     return this.http.get<UserResponse>(`${this.baseUrl}/api/user/usuarios-externos-eliminados/`, { params });
-  } 
+  }
 
   // usuarios ext 1 end
 
@@ -395,7 +395,7 @@ export class UserService {
   }
 
   getUsuariosFiltradosExtPJ(filtroTexto: string, pagina: number): Observable<any> {
-    return this.http.get(`${this.baseUrl}/user/api/usuarios-externos-type2-a-p/?search=${filtroTexto}&page=${pagina}`);
+    return this.http.get(`${this.baseUrl}/api/user/usuarios-externos-type2-a-p/?search=${filtroTexto}&page=${pagina}`);
   }
 
   getUsuariosFiltradosExtEliminadosPJ(filtroTexto: string, pagina: number): Observable<any> {
@@ -473,7 +473,7 @@ export class UserService {
     return this.http.get<any>(`${this.baseUrl}/user/user-details-by-token/${token}/`);
   }
 
-  
+
 
   // getUsuariosFiltradosExtEliminados(filtroTexto: string, pagina: number): Observable<any> {
   //   return this.http.get<UserResponse>(`${this.baseUrl}/api/user/external-user-type1-eliminados/?search=${filtroTexto}&page=${pagina}`);

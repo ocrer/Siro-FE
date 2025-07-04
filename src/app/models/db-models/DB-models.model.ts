@@ -213,6 +213,49 @@ export interface Folio {
     tipo_tramite?: string;
 }
 
+export interface FolioReporte {
+  id: string;
+  user_id: number;
+  ethnic_id: number;
+  created_at: string; // ISO 8601 format
+  updated_at: string; // ISO 8601 format
+  correlative: string;
+  status: string;
+  status_siguiente?: TipoStatus
+  status_alternativo?: TipoStatus
+
+  status_anterior: string;
+  historial_status: ElementoHistorial[];
+  etnia?: string;
+  status_detalle?: TipoStatus;
+  solicitante?: Solicitante;
+  solicitantes?: Solicitante[];
+  usuario_asignado?: UsuarioAsignado;
+  solicitantsBucket?: Solicitante[]
+  referencias?: Referencia[];
+  observaciones?: Observacion[];
+  seguimientos?: Seguimiento[];
+  files?: FileStorage[];
+  rates: (RateAmount | undefined)[];
+  residencia?: Residencia;
+  departamento?: string;
+  usuarios_asignados?: number[];
+  cuenta?: CuentaBancaria;
+  movimientos?: Pago[];
+  saldo_inicial?: number;
+  solicitante_address?: Residencia;
+  sede_asignada?: number
+
+  tipo_tramite?: string;
+}
+
+export interface  UsuarioAsignado{
+  id?: string;
+  email?: string;
+  first_name?: string;
+  last_name?: string;
+}
+
 export interface FolioForm {
     id?: string,
     user_id?: number,

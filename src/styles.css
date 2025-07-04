@@ -2,18 +2,18 @@
 @import '@angular/material/prebuilt-themes/indigo-pink.css';
 
 @import "../node_modules/@syncfusion/ej2-base/styles/material.css";
-@import '../node_modules/@syncfusion/ej2-popups/styles/material.css';  
+@import '../node_modules/@syncfusion/ej2-popups/styles/material.css';
 @import '../node_modules/@syncfusion/ej2-navigations/styles/material.css';
 
 @import './assets/styles/syncfusion-theme.css';
 @import '~@fortawesome/fontawesome-free/css/all.min.css';
 
 :root {
-    
+
     --main-lightest: #f4fcff;
     --main-lighter: #d8f5ff;
     --main-light: #87d0eb;
-    --main: #218fb7; 
+    --main: #218fb7;
     --main-1: #0a7ba4;
     --main-2: #0a6a9b;
     --main-3: #045177;
@@ -26,11 +26,11 @@
     --aqua-dark: #357265;
 
     --verde-lighter: #ddf7e5;
-    --verde-light: #9fd2b0; 
+    --verde-light: #9fd2b0;
     --verde: #53b072;
     --verde-1: #3a9f5b;
     --verde-2: #2c815c;
-    
+
     --verde-dark: #3b8d56;
     --verde-text: #132419;
 
@@ -55,7 +55,7 @@
     --secundario-3: #939aa4;
     --secundario-4: #46464b;
     --secundario-text: #616165;
-    
+
 
     --border-light: #9aa8c788;
     --text-light: #727a8d;
@@ -313,16 +313,16 @@ ngx-dropzone:hover {
     display: flex;
     justify-content: space-between;
   }
-  
+
   .maintenance-modal .modal-header {
     background: linear-gradient(135deg, #002c6d 0%, #1b55b8 100%)!important;
     color: white;
     border-bottom: none;
     padding: 20px 25px;
     position: relative;
-    
+
   }
-  
+
   .maintenance-modal .modal-header .icon-container {
     background-color: rgba(255, 255, 255, 0);
     width: 40px;
@@ -333,78 +333,78 @@ ngx-dropzone:hover {
     justify-content: center;
     margin-right: 15px;
     float: left;
-    
+
   }
-  
+
   .maintenance-modal .modal-header .icon-container svg {
     color: rgb(236, 236, 236)!important;
     stroke-width: 1;
   }
-  
+
   .maintenance-modal .modal-header .modal-title {
     font-weight: 600;
     font-size: 1.4rem;
     padding-top: 5px;
-   
+
   }
-  
+
   .maintenance-modal .modal-header .close {
     color: rgb(46, 46, 46);
     opacity: 0;
     text-shadow: none;
     margin-top: -5px;
-   
+
   }
-  
+
   .maintenance-modal .modal-header .close:hover {
     opacity: 1;
   }
-  
+
   .maintenance-modal .modal-body {
     padding: 25px;
     color: #495057;
     font-size: 1rem;
   }
-  
+
   .maintenance-modal .maintenance-text {
     font-size: 1.1rem;
     line-height: 1.6;
     margin-bottom: 20px;
   }
-  
+
   .maintenance-modal .maintenance-details {
     background-color: #f8f9fa;
     border-radius: 8px;
     padding: 15px;
     margin: 20px 0;
   }
-  
+
   .maintenance-modal .maintenance-details p {
     margin-bottom: 10px;
     display: flex;
     align-items: center;
   }
-  
+
   .maintenance-modal .maintenance-details i {
     color: #28a745!important;
     margin-right: 10px;
     font-size: 1.2rem;
   }
-  
+
   .maintenance-modal .thank-you-text {
     font-style: italic;
     text-align: center;
     color: #6c757d;
     margin-top: 15px;
   }
-  
+
   .maintenance-modal .modal-footer {
     border-top: none;
     background-color: #f8f9fa;
     padding: 15px 25px;
     justify-content: center;
   }
-  
+
   .maintenance-modal .btn-understood {
     background: linear-gradient(135deg, #0e4392 0%, #2575fc 100%)!important;
     border: none;
@@ -415,16 +415,16 @@ ngx-dropzone:hover {
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(17, 64, 167, 0.3)!important;
   }
-  
+
   .maintenance-modal .btn-understood:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(17, 64, 167, 0.3);
   }
-  
+
   .maintenance-modal .btn-understood i {
     margin-right: 8px;
   }
-  
+
 
 
 /*ESTILOS INBOX*/
@@ -518,7 +518,7 @@ button.card-titulo.accordion-button.collapsed:hover {
 
 .btn-pagina:hover, .btn-pagina:active {
     border: none;
-    
+
     background-color: #49a7c877;
 }
 
@@ -535,7 +535,7 @@ button.card-titulo.accordion-button.collapsed:hover {
 }
 
 .btn-archivo:hover {
-    background-color: var(--main-light);   
+    background-color: var(--main-light);
 }
 
 .btn-archivo:active {
@@ -654,4 +654,11 @@ button i i {
 
 .e-gantt .e-gantt-splitter{
     width: 100% !important;
+}
+
+.ngb-dp-arrow,
+.ngb-dp-navigation-select {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }

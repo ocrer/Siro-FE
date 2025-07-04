@@ -11,7 +11,7 @@ import { UserFormComponent } from "../user-form/user-form.component";
   styleUrls: ['./user-list-ext.component.scss']
 })
 export class UserListExtComponent {
-  
+
   activeTab: 'externos' | 'eliminados' = 'externos';
   activeTabPJ: 'juridicas' | 'eliminados' = 'juridicas';
 
@@ -19,16 +19,16 @@ export class UserListExtComponent {
   filtroTextoPJ: string = '';
   usuariosExternosFiltrados: any[] = [];
   usuariosExternosFiltradosPJ: any[] = [];
-  usuariosFiltrados: any[] = []; 
-  usuariosFiltradosPJ: any[] = []; 
+  usuariosFiltrados: any[] = [];
+  usuariosFiltradosPJ: any[] = [];
   usuariosFiltradosDel: any[] = [];
   usuariosFiltradosPJDel: any[] = [];
   usuariosSeleccionados: Map<string, boolean> = new Map();
   usuariosSeleccionadosPJ: Map<string, boolean> = new Map();
-  
+
   //usuariosExternos: any[] = [];
   usuariosExternos: UserResponse | null = null;
-  currentPage: number = 1; 
+  currentPage: number = 1;
   nextPage: number | null = null;
   previousPage: number | null = null;
   estadoFiltro: boolean = false;
@@ -80,7 +80,7 @@ export class UserListExtComponent {
       // usuariosdel: this.userService.getUsuariosExtEliminados(1),
       usuariosPJ: this.userService.getUsuariosExternosPJ(1),
       // usuariosPJdel: this.userService.getUsuariosExtEliminadosPJ(1)
-      
+
     })
     .pipe(takeUntil(this.destroy$))
     .subscribe({
@@ -96,7 +96,7 @@ export class UserListExtComponent {
         this.usuariosFiltrados = usuarios.results;
         this.usuariosFiltradosPJ = usuariosPJ.results;
         this.aplicarFiltro(true, 1);
-        
+
         this.isLoading = false;
         this.cdr.detectChanges()
       },
@@ -122,7 +122,7 @@ export class UserListExtComponent {
       this.usuariosFiltrados = data.results;
     });
   }
-  
+
   loadUsuariosIndDel(page: number): void {
     this.userService.getUsuariosExternosEliminados(page).subscribe(data => {
       this.currentPageIndDel = page;
@@ -132,7 +132,7 @@ export class UserListExtComponent {
       this.usuariosFiltradosDel = data.results;
     });
   }
-  
+
   loadUsuariosJur(page: number): void {
     this.userService.getUsuariosExternosPJ(page).subscribe(data => {
       this.currentPageJur = page;
@@ -142,7 +142,7 @@ export class UserListExtComponent {
       this.usuariosFiltradosPJ = data.results;
     });
   }
-  
+
   loadUsuariosJurDel(page: number): void {
     this.userService.getUsuariosExternosEliminadosPJ(page).subscribe(data => {
       this.currentPageJurDel = page;
@@ -152,7 +152,7 @@ export class UserListExtComponent {
       this.usuariosFiltradosPJDel = data.results;
     });
   }
-  
+
 
   openUserForm() {
     const config: MatDialogConfig = {
@@ -182,7 +182,7 @@ export class UserListExtComponent {
       }
     });
   }
-  
+
   // Pagination for individual users
 getUsuariosInd(page: number) {
   this.isLoading = true;
@@ -313,65 +313,65 @@ getUsuariosJurDel(page: number) {
         return estatus; // O podrías devolver 'Desconocido' o cualquier valor por defecto que prefieras
     }
   }
-  
+
   aplicarFiltro(estado: boolean, page: number): void {
     this.estadoFiltro = estado
     if(this.estadoFiltro == true){
       this.currentPage = 1;
     }
     else{
-      console.log('next ',this.nextPage)
+      //console.log('next ',this.nextPage)
         this.currentPage =page
     }
-     // Siempre vuelve a la primera página al aplicar un nuevo filtro
+    // Siempre vuelve a la primera página al aplicar un nuevo filtro
     this.getUsuariosFiltradosExt(this.filtroTexto, this.currentPage);
   }
-  
+
   aplicarFiltroPJ(estado: boolean, page: number): void {
     this.estadoFiltroPJ = estado
     if(this.estadoFiltroPJ == true){
       this.currentPagePJ = 1;
     }
     else{
-      console.log('next ',this.nextPage)
+      //console.log('next ',this.nextPage)
         this.currentPagePJ =page
     }
      // Siempre vuelve a la primera página al aplicar un nuevo filtro
-    this.getUsuariosFiltradosExt(this.filtroTexto, this.currentPage);
+    this.getUsuariosFiltradosExtPJ(this.filtroTextoPJ, this.currentPage);
   }
 
   toggleUsuarioSeleccionado(usuario: any, event: Event) {
     const element = event.target as HTMLInputElement;
-    const isChecked = element.checked; 
-  
+    const isChecked = element.checked;
+
     if (isChecked) {
-      this.usuariosSeleccionados.set(usuario.user_id, isChecked); 
+      this.usuariosSeleccionados.set(usuario.user_id, isChecked);
     } else {
-      this.usuariosSeleccionados.delete(usuario.user_id); 
+      this.usuariosSeleccionados.delete(usuario.user_id);
     }
     console.log(this.usuariosSeleccionados);
   }
 
   toggleUsuarioSeleccionadoPJ(usuario: any, event: Event) {
     const element = event.target as HTMLInputElement;
-    const isChecked = element.checked; 
-  
+    const isChecked = element.checked;
+
     if (isChecked) {
-      this.usuariosSeleccionadosPJ.set(usuario.user_id, isChecked); 
+      this.usuariosSeleccionadosPJ.set(usuario.user_id, isChecked);
     } else {
-      this.usuariosSeleccionadosPJ.delete(usuario.user_id); 
+      this.usuariosSeleccionadosPJ.delete(usuario.user_id);
     }
     console.log(this.usuariosSeleccionadosPJ);
   }
-  
+
   limpiarSeleccion() {
-    this.usuariosSeleccionados.clear(); 
-    this.cdr.detectChanges(); 
+    this.usuariosSeleccionados.clear();
+    this.cdr.detectChanges();
   }
 
   limpiarSeleccionPJ() {
-    this.usuariosSeleccionadosPJ.clear(); 
-    this.cdr.detectChanges(); 
+    this.usuariosSeleccionadosPJ.clear();
+    this.cdr.detectChanges();
   }
 
 getPageNumberFromUrl(url: string | null): number | null {
@@ -544,9 +544,9 @@ activarUsuariosSeleccionados(): void {
   this.usuariosSeleccionados.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "A", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "A",
+          customUser_id: customUserId,
           is_active: true,
           dpi: user.dpi,
           passport: user.passport,
@@ -574,9 +574,9 @@ activarUsuariosSeleccionadosPJ(): void {
   this.usuariosSeleccionadosPJ.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "A", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "A",
+          customUser_id: customUserId,
           is_active: true,
           dpi: user.dpi,
           passport: user.passport,
@@ -605,13 +605,13 @@ desactivarUsuariosSeleccionados(): void {
   this.usuariosSeleccionados.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "D", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "D",
+          customUser_id: customUserId,
           is_active: false,
           dpi: user.dpi,
           passport: user.passport,
-          
+
         };
         this.userService.patchCustomUser(Number(customUserId), userData).pipe(
           switchMap(() => this.userService.updateAccountType(Number(customUserId), userData)),
@@ -635,9 +635,9 @@ desactivarUsuariosSeleccionadosPJ(): void {
   this.usuariosSeleccionadosPJ.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "D", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "D",
+          customUser_id: customUserId,
           is_active: false,
           dpi: user.dpi,
           passport: user.passport,
@@ -664,9 +664,9 @@ eliminarCustomUsuariosSeleccionados(): void {
   this.usuariosSeleccionados.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "E", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "E",
+          customUser_id: customUserId,
           is_active: false,
           dpi: user.dpi,
           passport: user.passport,
@@ -693,9 +693,9 @@ eliminarCustomUsuariosSeleccionadosPJ(): void {
   this.usuariosSeleccionadosPJ.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "E", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "E",
+          customUser_id: customUserId,
           is_active: false,
           dpi: user.dpi,
           passport: user.passport,
@@ -722,9 +722,9 @@ reactivarUsuariosSeleccionados(): void {
   this.usuariosSeleccionados.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "A", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "A",
+          customUser_id: customUserId,
           is_active: true,
           dpi: user.dpi,
           passport: user.passport,
@@ -751,9 +751,9 @@ reactivarUsuariosSeleccionadosPJ(): void {
   this.usuariosSeleccionadosPJ.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "A", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "A",
+          customUser_id: customUserId,
           is_active: true,
           dpi: user.dpi,
           passport: user.passport,
@@ -780,9 +780,9 @@ editarUsuariosSeleccionado(id: number, data: any): void {
   this.usuariosSeleccionados.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "A", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "A",
+          customUser_id: customUserId,
           is_active: true,
           dpi: user.dpi,
           passport: user.passport,
@@ -809,9 +809,9 @@ editarUsuariosSeleccionadoPJ(id: number, data: any): void {
   this.usuariosSeleccionadosPJ.forEach((isSelected, customUserId) => {
     if (isSelected) {
       this.userService.getCustomUserById(Number(customUserId)).subscribe(user => {
-        const userData = { 
-          status: "A", 
-          customUser_id: customUserId, 
+        const userData = {
+          status: "A",
+          customUser_id: customUserId,
           is_active: true,
           dpi: user.dpi,
           passport: user.passport,

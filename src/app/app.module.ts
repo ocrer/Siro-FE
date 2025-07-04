@@ -76,6 +76,7 @@ import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import {ReporteriaComponent} from "./components/reporteria/reporteria.component";
 
 registerLocaleData(localeEs, 'es');
 
@@ -97,6 +98,7 @@ registerLocaleData(localeEs, 'es');
     ModalNotaComponent,
     UserInnerComponent,
     UserListComponent,
+    ReporteriaComponent,
     UserListExtComponent,
     UserCreateComponent,
     BandejaUsuariosComponent,
@@ -160,9 +162,9 @@ registerLocaleData(localeEs, 'es');
     DropListComponent
   ],
   providers: [
-    { 
-      provide: HTTP_INTERCEPTORS, 
-      useClass: JwtInterceptor, 
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: JwtInterceptor,
       multi: true },
       {
         provide: MatDialogRef,

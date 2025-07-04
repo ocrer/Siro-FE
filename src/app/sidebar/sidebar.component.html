@@ -55,12 +55,12 @@
         </div>
       </a>
       <div *ngIf="isSubMenuOpen('crearTramite')">
-        <a (click)="redirectClick('solicitud-arrendamiento')" class="list-group-item list-group-item-action cursor-pointer" 
+        <a (click)="redirectClick('solicitud-arrendamiento')" class="list-group-item list-group-item-action cursor-pointer"
         [ngClass]="{'deshabilitado': currentRoute.includes('/solicitud-arrendamiento')}">
           <div class="d-flex"><i class="fa-solid fa-file-circle-plus ms-2 me-3"></i><div>Solicitud de Arrendamiento</div></div>
         </a>
         <a (click)="redirectClick('cesion')" class="list-group-item list-group-item-action cursor-pointer"
-        [ngClass]="{'deshabilitado': currentRoute.includes('/cesion')}">          
+        [ngClass]="{'deshabilitado': currentRoute.includes('/cesion')}">
           <div class="d-flex"><i class="fa-solid fa-money-bill ms-2 me-3"></i><div>Cesión de derechos y compraventa de mejoras</div></div>
         </a>
         <a (click)="redirectClick('prorroga')" class="list-group-item list-group-item-action cursor-pointer"
@@ -128,6 +128,17 @@
       </div>
     </a>
     -->
+    <a (click)="redirectClick('reporteria')" #targetReporteria class="list-group-item list-group-item-action cursor-pointer"
+       [ngClass]="{'deshabilitado': currentRoute.includes('/reporteria')}">
+      <div class="d-flex w-100 justify-content-start align-items-center">
+        <div *ngIf="collapsed" [ngbTooltip]="'Reporteira'" placement="right" container="body"
+             [positionTarget]="targetReporteria">
+          <span class="fa fa-solid fa-print"></span>
+        </div>
+        <span *ngIf="!collapsed" class="fa fa-solid fa-print me-3"></span>
+        <span class="menu-collapsed">Reporteria</span>
+      </div>
+    </a>
 
     <a #targetSalir class="list-group-item list-group-item-action">
       <div class="d-flex w-100 justify-content-start align-items-center">
