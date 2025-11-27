@@ -13,7 +13,7 @@ export class LoginComponent implements OnInit {
   username!: string;
   password!: string;
   errorMessage: string = '';
-  recaptchaResolved: boolean = false;
+  //recaptchaResolved: boolean = false;
 
   constructor(
     private authService: AuthService,
@@ -46,10 +46,10 @@ export class LoginComponent implements OnInit {
 
   // Resto de tu código existente...
   onLogin() {
-    if (!this.recaptchaResolved) {
-     this.errorMessage = 'Por favor, completa el reCAPTCHA.';
-     return;
-    }
+    //if (!this.recaptchaResolved) {
+     //this.errorMessage = 'Por favor, completa el reCAPTCHA.';
+     //return;
+    
 
     this.authService.login(this.username, this.password).pipe(
       switchMap(() => this.authService.getCurrentUser()),
@@ -73,12 +73,13 @@ export class LoginComponent implements OnInit {
       },
       error: () => this.errorMessage = 'Error final al manejar la autenticación.'
     });
-  }
+  
 
-  handleCaptchaResolved(event: any) {
-    this.recaptchaResolved = true;
+//  handleCaptchaResolved(event: any) {
+   // this.recaptchaResolved = true;
     //console.log('Captcha resuelto:', event);
-  }
+  //}
+}
 }
 
 // Componente para el contenido del modal
